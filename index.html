@@ -24,7 +24,7 @@
     <title>Bhavishya Parjapati | Digital Architect, Master Trader &amp; Founder of Bhvsy OS</title>
     <meta name="title" content="Bhavishya Parjapati | Digital Architect, Master Trader &amp; Founder of Bhvsy OS">
     <meta name="description" content="Official digital headquarters of Bhavishya Parjapati (Bhvsy) — Digital Architect, Master Prop Firm Trader, and Software Builder from Hisar, India. Founder of Bhvsy OS, creator of News Guard, RakshaNet AI Cyber Fraud Shield, and BHVSY Arcade.">
-    <meta name="keywords" content="Bhavishya Parjapati, Bhavishya Prajapati, Bhvsy, Bhvxy, Bhvsy OS, Digital Architect India, Bhavishya Parjapati Hisar, Master Trader India, Prop Firm Trading Tools, News Guard Extension, News Trade Optimizer, RakshaNet Android App, Haryana Ideathon 2026, BHVSY Arcade, Monolith Stack 3D Game, Three.js 3D Tower Stack, Tool Builder for Traders, Cyber Entity, Bhavishya Parjapati Developer, Software Architect Haryana, Trading Terminal, bhavishyaparjapatii@gmail.com">
+    <meta name="keywords" content="Bhavishya Parjapati, Bhavishya Prajapati, Bhvsy, Bhvxy, Bhvsy OS, Digital Architect India, Bhavishya Parjapati Hisar, Master Trader India, Prop Firm Trading Tools, News Guard Extension, News Trade Optimizer, RakshaNet Android App, Haryana Ideathon 2026, BHVSY Arcade, Gravity Pulse 3D Game, Three.js 3D Gravity Conduit, Tool Builder for Traders, Cyber Entity, Bhavishya Parjapati Developer, Software Architect Haryana, Trading Terminal, bhavishyaparjapatii@gmail.com">
     <meta name="author" content="Bhavishya Parjapati">
     <meta name="creator" content="Bhavishya Parjapati">
     <meta name="publisher" content="Bhvsy OS">
@@ -89,7 +89,7 @@
     <meta property="og:locale:alternate" content="en_GB">
     <meta property="og:site_name" content="Bhavishya Parjapati — Bhvsy OS">
     <meta property="og:title" content="Bhavishya Parjapati | Digital Architect &amp; Founder of Bhvsy OS">
-    <meta property="og:description" content="Digital Architect. Master Trader. Cyber Entity. Founder of Bhvsy OS — creator of News Guard, RakshaNet AI Fraud Shield, BHVSY Arcade &amp; Monolith Stack 3D.">
+    <meta property="og:description" content="Digital Architect. Master Trader. Cyber Entity. Founder of Bhvsy OS — creator of News Guard, RakshaNet AI Fraud Shield, BHVSY Arcade &amp; Gravity Pulse 3D.">
     <meta property="og:url" content="https://bhvsy.github.io/">
     <meta property="og:image" content="https://bhvsy.github.io/bhvsy-logo.png">
     <meta property="og:image:secure_url" content="https://bhvsy.github.io/bhvsy-logo.png">
@@ -112,7 +112,7 @@
     <meta name="twitter:domain" content="bhvsy.github.io">
     <meta name="twitter:url" content="https://bhvsy.github.io/">
     <meta name="twitter:title" content="Bhavishya Parjapati | Digital Architect &amp; Founder of Bhvsy OS">
-    <meta name="twitter:description" content="Digital Architect, Master Trader, Founder of Bhvsy OS. Creator of News Guard, RakshaNet, BHVSY Arcade &amp; Monolith Stack 3D.">
+    <meta name="twitter:description" content="Digital Architect, Master Trader, Founder of Bhvsy OS. Creator of News Guard, RakshaNet, BHVSY Arcade &amp; Gravity Pulse 3D.">
     <meta name="twitter:image" content="https://bhvsy.github.io/bhvsy-logo.png">
     <meta name="twitter:image:alt" content="Bhavishya Parjapati — Bhvsy OS">
 
@@ -161,7 +161,7 @@
     <!-- =====================================================================
          MULTI-ENTITY JSON-LD STRUCTURED DATA (@graph)
          Covers Person, Organization, WebSite, WebPage, SoftwareApplications,
-         VideoGame (Monolith Stack 3D), Breadcrumbs, and FAQPage
+         VideoGame (Gravity Pulse 3D), Breadcrumbs, and FAQPage
     ====================================================================== -->
     <script type="application/ld+json">
     {
@@ -270,14 +270,14 @@
         },
         {
           "@type": "VideoGame",
-          "name": "Monolith Stack 3D",
+          "name": "Gravity Pulse 3D",
           "genre": ["Arcade", "3D Action", "Spatial Runner"],
           "playMode": "SinglePlayer",
           "applicationCategory": "Game",
           "operatingSystem": "Web Browser",
-          "url": "https://bhvsy.github.io/#monolith-3d",
+          "url": "https://bhvsy.github.io/#gravity-pulse",
           "author": { "@id": "https://bhvsy.github.io/#person" },
-          "description": "Addictive real-time Three.js 3D architectural tower stacking game embedded on Bhvsy OS with one-tap precision slicing, rising harmonic audio, combo expansion bonuses, and endless high-score climbing."
+          "description": "Real-time Three.js PBR 3D gravity-inversion arcade runner embedded on Bhvsy OS with dual floor/ceiling polarity shifting, kinetic Pulse Surge shockwaves, and procedural audio."
         },
         {
           "@type": "BreadcrumbList",
@@ -305,7 +305,7 @@
               "name": "What products are built under Bhvsy OS?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Bhvsy OS includes News Guard for funded prop firm traders, RakshaNet AI Cyber Fraud Shield for Android, BHVSY Arcade with 33 instant-play web games, Monolith Stack 3D, Trading Terminal, and AI Lab."
+                "text": "Bhvsy OS includes News Guard for funded prop firm traders, RakshaNet AI Cyber Fraud Shield for Android, BHVSY Arcade with 33 instant-play web games, Gravity Pulse 3D, Trading Terminal, and AI Lab."
               }
             }
           ]
@@ -756,174 +756,456 @@
         }
 
         /* =================================================================
-           8. MONOLITH STACK 3D — REAL THREE.JS WEBGL ENDLESS GAME
+           8. GRAVITY PULSE 3D — REAL THREE.JS PBR CONDUIT GAME
         ================================================================== */
-        .ms-section { padding: 72px 0 96px; }
-        .ms-shell {
+        .gp-section { padding: 72px 0 96px; }
+        .gp-viewport {
+            position: relative;
+            width: 100%;
+            height: 580px;
             border-radius: var(--radius-xl);
             overflow: hidden;
-            box-shadow: 0 36px 95px -24px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255,255,255,0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #070a12;
+            box-shadow: 0 36px 95px -24px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            user-select: none;
+            touch-action: none;
         }
-        .ms-topbar {
-            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-            padding: 14px 22px;
-            background: rgba(6, 9, 20, 0.94);
-            border-bottom: 1px solid var(--border-subtle);
+        .gp-viewport--expanded {
+            position: fixed;
+            inset: 0;
+            z-index: 10020;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            border-radius: 0;
+            border: none;
         }
-        .ms-title-group { display: flex; align-items: center; gap: 12px; }
-        .ms-badge-3d {
-            padding: 3px 9px; border-radius: 6px;
-            background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(139, 92, 246, 0.22));
-            border: 1px solid rgba(0, 240, 255, 0.35);
-            font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
-            color: var(--accent-cyan); letter-spacing: 0.1em;
+        .gp-canvas-mount {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
         }
-        .ms-name {
-            font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
-            letter-spacing: 0.04em; color: #fff;
+        .gp-canvas-mount canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
         }
-        .ms-tier {
-            font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
-        }
-
-        .ms-hud-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-        .ms-stat {
-            display: flex; align-items: baseline; gap: 6px;
-            font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
-        }
-        .ms-stat strong { font-size: 1rem; color: #fff; font-weight: 700; }
-        .ms-stat--accent strong { color: var(--accent-cyan); }
-        .ms-stat--gold strong { color: var(--accent-amber); }
-
-        .ms-controls-top { display: flex; align-items: center; gap: 8px; }
-        .ms-icon-btn {
-            padding: 6px 11px; border-radius: 8px;
-            background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle);
-            color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.7rem;
-            cursor: pointer; transition: all 0.2s ease;
-        }
-        .ms-icon-btn:hover { color: #fff; border-color: rgba(0, 240, 255, 0.4); background: rgba(0, 240, 255, 0.08); }
-
-        .ms-stage {
-            position: relative; width: 100%; height: 520px;
-            background: radial-gradient(ellipse at 50% 25%, #0c1228 0%, #050712 65%, #03040a 100%);
-            overflow: hidden; user-select: none; touch-action: none; cursor: pointer;
-        }
-        #monolithMount {
-            position: absolute; inset: 0; width: 100%; height: 100%;
-        }
-        #monolithMount canvas {
-            display: block; width: 100% !important; height: 100% !important;
-        }
-
-        /* Giant Translucent Live Score Watermark */
-        .ms-live-score {
-            position: absolute; top: 22px; left: 50%; transform: translateX(-50%);
-            z-index: 3; pointer-events: none; text-align: center;
-            opacity: 0; transition: opacity 0.35s ease;
-        }
-        .ms-live-score.active { opacity: 1; }
-        .ms-live-num {
-            font-family: var(--font-display); font-size: clamp(3rem, 6vw, 4.4rem);
-            font-weight: 700; line-height: 1; letter-spacing: -0.04em;
-            color: rgba(255, 255, 255, 0.92);
-            text-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
-            transition: transform 0.16s var(--ease-out-expo);
-        }
-        .ms-live-num.pop { transform: scale(1.16); }
-        .ms-live-callout {
-            margin-top: 6px; font-family: var(--font-mono); font-size: 0.76rem;
-            font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-            color: var(--accent-cyan); min-height: 1.2em;
-            opacity: 0; transform: translateY(6px);
-            transition: opacity 0.22s ease, transform 0.22s ease;
-        }
-        .ms-live-callout.show { opacity: 1; transform: translateY(0); }
-        .ms-live-callout.gold { color: var(--accent-amber); text-shadow: 0 0 18px rgba(245, 158, 11, 0.6); }
-
-        /* Bottom Streak & Hint HUD */
-        .ms-bottom-hud {
-            position: absolute; bottom: 16px; left: 20px; right: 20px; z-index: 3;
-            display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        .gp-overlay-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
             pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 28px 34px;
         }
-        .ms-streak-wrap {
-            display: flex; align-items: center; gap: 10px;
-            padding: 8px 14px; border-radius: 10px;
-            background: rgba(4, 6, 15, 0.72); backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        .gp-hud-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 24px;
         }
-        .ms-streak-label {
-            font-family: var(--font-mono); font-size: 0.66rem; color: var(--accent-amber);
-            letter-spacing: 0.1em; font-weight: 600;
+        .gp-scrim-left {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(90deg, rgba(5, 8, 17, 0.92) 0%, rgba(5, 8, 17, 0.56) 52%, transparent 100%);
         }
-        .ms-streak-pips { display: flex; gap: 5px; }
-        .ms-pip {
-            width: 14px; height: 5px; border-radius: 99px;
-            background: rgba(255, 255, 255, 0.12);
-            transition: background 0.25s ease, box-shadow 0.25s ease;
+        .gp-scrim-bottom {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 92px;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(0deg, rgba(5, 8, 17, 0.92) 0%, rgba(5, 8, 17, 0.55) 55%, transparent 100%);
         }
-        .ms-pip.lit {
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-amber));
-            box-shadow: 0 0 10px rgba(0, 240, 255, 0.55);
+        .gp-row-between {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
         }
-        .ms-hint-pill {
-            padding: 7px 13px; border-radius: 10px;
-            background: rgba(4, 6, 15, 0.72); backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-secondary);
+        .gp-row-bottom {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
         }
-
-        /* Start / Game Over Glass Overlay */
-        .ms-overlay {
-            position: absolute; inset: 0; z-index: 5;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            text-align: center; padding: 24px;
-            background: radial-gradient(circle at center, rgba(4, 6, 16, 0.35) 0%, rgba(4, 5, 10, 0.78) 100%);
-            backdrop-filter: blur(4px);
-            transition: opacity 0.32s ease, visibility 0.32s ease;
+        .gp-kicker-line {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #e2e8f0;
         }
-        .ms-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .ms-overlay-tag {
-            font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent-cyan);
-            letter-spacing: 0.24em; text-transform: uppercase; margin-bottom: 10px;
-        }
-        .ms-overlay-title {
-            font-family: var(--font-display); font-size: clamp(1.9rem, 4.2vw, 3rem);
-            font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; color: #fff;
-        }
-        .ms-overlay-desc {
-            font-size: 0.92rem; color: var(--text-secondary); max-width: 470px;
-            margin-bottom: 22px; line-height: 1.65;
-        }
-        .ms-result-row {
-            display: none; gap: 24px; margin-bottom: 22px;
-            padding: 13px 24px; border-radius: 14px;
-            background: rgba(11, 15, 29, 0.82); border: 1px solid var(--border-subtle);
+        .gp-kicker-sep { margin: 0 8px; color: #64748b; }
+        .gp-kicker-best {
             font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            color: #7dd3fc;
         }
-        .ms-result-row.show { display: flex; }
-        .ms-res-item span { display: block; font-size: 0.64rem; color: var(--text-muted); letter-spacing: 0.1em; }
-        .ms-res-item strong { font-size: 1.3rem; color: var(--accent-cyan); }
-
-        .ms-launch-btn {
-            padding: 14px 34px; border-radius: 12px; border: none; cursor: pointer;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
-            color: #03040a; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
-            letter-spacing: 0.14em; text-transform: uppercase;
-            box-shadow: 0 12px 32px -6px rgba(0, 240, 255, 0.45);
-            transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
+        .gp-icon-row {
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        .ms-launch-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -6px rgba(0, 240, 255, 0.6); }
-
-        .ms-footer-bar {
-            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-            padding: 12px 22px; background: rgba(6, 9, 20, 0.94);
-            border-top: 1px solid var(--border-subtle);
-            font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);
+        .gp-icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(8, 12, 21, 0.92);
+            color: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
         }
-        .ms-legend { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-        .ms-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+        .gp-icon-btn:hover {
+            border-color: rgba(56, 189, 248, 0.55);
+            color: #7dd3fc;
+        }
+        .gp-title-center {
+            margin: auto 0;
+            max-width: 440px;
+        }
+        .gp-emblem-svg {
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+            display: block;
+        }
+        .gp-cta-row {
+            pointer-events: auto;
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+        .gp-btn-start {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: none;
+            background: #38bdf8;
+            color: #020617;
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+        .gp-btn-start:hover { background: #7dd3fc; }
+        .gp-btn-start:active { transform: scale(0.98); }
+        .gp-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(11, 16, 27, 0.9);
+            color: #f1f5f9;
+            font-family: var(--font-body);
+            font-size: 0.86rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+        .gp-btn-secondary:hover {
+            border-color: rgba(255, 255, 255, 0.34);
+            color: #fff;
+        }
+        .gp-hint-line {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            color: #e2e8f0;
+        }
+        .gp-hud-box {
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(8, 12, 21, 0.88);
+            padding: 10px 15px;
+        }
+        .gp-hud-label {
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+        .gp-hud-score-row {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+        .gp-hud-score {
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 1.85rem;
+            font-weight: 700;
+            line-height: 1.05;
+            color: #f8fafc;
+        }
+        .gp-hud-combo {
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #fbbf24;
+        }
+        .gp-hud-sub {
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 0.68rem;
+            color: #94a3b8;
+        }
+        .gp-hud-speed { color: #7dd3fc; font-weight: 600; }
+        .gp-center-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .gp-vector-box {
+            border-radius: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            background: rgba(8, 12, 21, 0.88);
+            padding: 8px 16px;
+            text-align: center;
+            transition: border-color 0.25s ease;
+        }
+        .gp-vector-box--ceiling {
+            border-color: rgba(251, 191, 36, 0.36);
+        }
+        .gp-vector-val {
+            margin-top: 2px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #7dd3fc;
+        }
+        .gp-vector-val--ceiling { color: #fcd34d; }
+        .gp-callout {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background: rgba(8, 12, 21, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #7dd3fc;
+            animation: gpCalloutPop 0.22s ease-out both;
+        }
+        .gp-callout--gold {
+            border-color: rgba(251, 191, 36, 0.55);
+            color: #fcd34d;
+        }
+        .gp-callout--crimson {
+            border-color: rgba(251, 113, 133, 0.6);
+            color: #fda4af;
+        }
+        @keyframes gpCalloutPop {
+            from { opacity: 0; transform: translateY(-6px) scale(0.94); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .gp-shields-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .gp-shields-count {
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #7dd3fc;
+        }
+        .gp-shields-pips {
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .gp-shield-svg { width: 20px; height: 20px; flex-shrink: 0; }
+        .gp-pulse-box { width: 224px; }
+        .gp-pulse-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 0.64rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+        .gp-pulse-track {
+            margin-top: 7px;
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: #1e293b;
+            overflow: hidden;
+        }
+        .gp-pulse-fill {
+            height: 100%;
+            width: 100%;
+            transform-origin: left center;
+            background: #38bdf8;
+            transition: transform 0.15s ease;
+        }
+        .gp-pulse-fill--ready { background: #fbbf24; }
+        .gp-action-bar {
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .gp-ctrl-btn {
+            height: 42px;
+            padding: 0 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: rgba(8, 12, 21, 0.92);
+            color: #7dd3fc;
+            font-family: var(--font-body);
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .gp-ctrl-btn:hover { background: rgba(56, 189, 248, 0.16); }
+        .gp-ctrl-btn--surge-ready {
+            border-color: #fbbf24;
+            background: #fbbf24;
+            color: #020617;
+        }
+        .gp-ctrl-btn--surge-ready:hover { background: #fcd34d; }
+        .gp-ctrl-btn--disabled {
+            border-color: rgba(255, 255, 255, 0.1);
+            background: rgba(8, 12, 21, 0.8);
+            color: #64748b;
+            cursor: not-allowed;
+        }
+        .gp-ctrl-btn--mobile-only { display: none; }
+        .gp-modal-backdrop {
+            position: absolute;
+            inset: 0;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(5, 7, 13, 0.8);
+        }
+        .gp-modal-card {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: #0c111d;
+            padding: 26px 24px;
+            text-align: center;
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.78);
+        }
+        .gp-modal-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #38bdf8;
+        }
+        .gp-modal-kicker--amber { color: #fbbf24; }
+        .gp-modal-title {
+            margin-top: 6px;
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .gp-modal-stats {
+            margin-top: 18px;
+            padding: 16px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .gp-modal-stats--two { grid-template-columns: repeat(2, 1fr); }
+        .gp-modal-stat-lbl { font-size: 0.7rem; color: #94a3b8; }
+        .gp-modal-stat-val {
+            margin-top: 2px;
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .gp-modal-stat-val--sky { color: #7dd3fc; }
+        .gp-modal-meta {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 0.72rem;
+            color: #94a3b8;
+        }
+        .gp-modal-actions {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .gp-modal-actions-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .gp-modal-grid2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
 
         /* =================================================================
            9. ABOUT SECTION
@@ -1276,8 +1558,11 @@
             .nav-links a { padding: 12px 14px; font-size: 0.95rem; }
             body.menu-open { overflow: hidden; }
 
-            .ms-stage { height: 420px; }
-            .ms-hint-pill { display: none; }
+            .gp-viewport { height: 480px; }
+            .gp-overlay-layer { padding: 20px; }
+            .gp-hud-layer { padding: 14px; }
+            .gp-vector-box { display: none; }
+            .gp-ctrl-btn--mobile-only { display: inline-flex; }
             .hero-metrics { grid-template-columns: repeat(2, 1fr); }
             .arsenal-grid { grid-template-columns: 1fr; }
             .arsenal-card--span2 { grid-column: span 1; }
@@ -1286,7 +1571,8 @@
         @media (max-width: 520px) {
             .sd-col--left, .sd-col--right { grid-template-columns: 1fr; }
             .section-block { padding: 68px 0; }
-            .ms-stage { height: 380px; }
+            .gp-viewport { height: 440px; }
+            .gp-pulse-box { width: 100%; }
             .footer-inner { flex-direction: column; text-align: center; }
             .footer-links { justify-content: center; }
         }
@@ -1300,9 +1586,8 @@
             }
         }
     </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
-<body>
+<body data-state="title">
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- LOADER & PROGRESS -->
@@ -1335,7 +1620,7 @@
 
                 <ul class="nav-links" id="navLinks" role="menubar">
                     <li role="none"><a href="#hero" role="menuitem">Home</a></li>
-                    <li role="none"><a href="#monolith-3d" class="nav-pulse-link" role="menuitem">Monolith Stack 3D</a></li>
+                    <li role="none"><a href="#gravity-pulse" class="nav-pulse-link" role="menuitem">Gravity Pulse 3D</a></li>
                     <li role="none"><a href="#about-section" role="menuitem">About</a></li>
                     <li role="none"><a href="#launches" role="menuitem">Launches</a></li>
                     <li role="none"><a href="#projects" role="menuitem">Arsenal</a></li>
@@ -1420,96 +1705,24 @@
                 </div>
             </div>
 
-            <a href="#monolith-3d" class="scroll-cue" aria-label="Scroll to Monolith Stack 3D">
-                <span>Scroll to Monolith Stack 3D</span>
+            <a href="#gravity-pulse" class="scroll-cue" aria-label="Scroll to Gravity Pulse 3D">
+                <span>Scroll to Gravity Pulse 3D</span>
                 <span class="scroll-cue-line"></span>
             </a>
         </section>
 
         <!-- ===============================================================
-             MONOLITH STACK 3D — REAL THREE.JS WEBGL ENDLESS GAME
+             GRAVITY PULSE 3D — REAL THREE.JS PBR WEBGL GAME
         ================================================================ -->
-        <section class="ms-section" id="monolith-3d" aria-label="Monolith Stack 3D Endless WebGL Game">
+        <section class="gp-section" id="gravity-pulse" aria-label="Gravity Pulse 3D WebGL Game">
             <div class="container">
                 <header class="section-head reveal">
                     <div class="section-kicker">Real-Time Three.js WebGL</div>
-                    <h2 class="section-title">Monolith <span class="gradient-text">Stack 3D</span></h2>
-                    <p class="section-sub">One tap. Endless precision. Stack luminous 3D architectural slabs as high as you can — chain 5 Perfect drops to expand your tower and climb forever.</p>
+                    <h2 class="section-title">Gravity <span class="gradient-text">Pulse 3D</span></h2>
+                    <p class="section-sub">Invert magnetic polarity across a dual-track 3D architectural conduit. Collect resonance crystals, charge the Pulse Surge, and shatter barriers in real time.</p>
                 </header>
 
-                <div class="ms-shell spotlight-card reveal reveal-d1">
-                    <!-- Top Telemetry Bar -->
-                    <div class="ms-topbar">
-                        <div class="ms-title-group">
-                            <span class="ms-badge-3d">THREE.JS 3D</span>
-                            <span class="ms-name">MONOLITH STACK</span>
-                            <span class="ms-tier" id="msTier">ALTITUDE · FOUNDATION</span>
-                        </div>
-
-                        <div class="ms-hud-bar">
-                            <div class="ms-stat ms-stat--accent">HEIGHT <strong id="msScore">0</strong></div>
-                            <div class="ms-stat ms-stat--gold">STREAK <strong id="msStreak">0</strong></div>
-                            <div class="ms-stat">BEST <strong id="msBest">0</strong></div>
-                            <div class="ms-controls-top">
-                                <button type="button" class="ms-icon-btn" id="msSoundBtn" aria-label="Toggle harmonic audio">AUDIO: ON</button>
-                                <button type="button" class="ms-icon-btn" id="msResetBtn" aria-label="Restart Monolith Stack 3D">RESET</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Real 3D WebGL Viewport -->
-                    <div class="ms-stage" id="msStage">
-                        <div id="monolithMount" aria-label="Monolith Stack 3D WebGL Viewport"></div>
-
-                        <!-- Live Translucent Score Overlay -->
-                        <div class="ms-live-score" id="msLiveScore">
-                            <div class="ms-live-num" id="msLiveNum">0</div>
-                            <div class="ms-live-callout" id="msCallout"></div>
-                        </div>
-
-                        <!-- Bottom Streak Expansion Meter -->
-                        <div class="ms-bottom-hud">
-                            <div class="ms-streak-wrap">
-                                <span class="ms-streak-label">EXPAND BONUS (5×)</span>
-                                <div class="ms-streak-pips" id="msPips">
-                                    <span class="ms-pip"></span>
-                                    <span class="ms-pip"></span>
-                                    <span class="ms-pip"></span>
-                                    <span class="ms-pip"></span>
-                                    <span class="ms-pip"></span>
-                                </div>
-                            </div>
-                            <div class="ms-hint-pill">DROP SLAB: Click / Tap Anywhere / Spacebar</div>
-                        </div>
-
-                        <!-- Start / Monument Showcase Overlay -->
-                        <div class="ms-overlay" id="msOverlay">
-                            <div class="ms-overlay-tag" id="msOverlayTag">ENDLESS 3D ARCHITECTURE</div>
-                            <h3 class="ms-overlay-title" id="msOverlayTitle">MONOLITH STACK 3D</h3>
-                            <p class="ms-overlay-desc" id="msOverlayDesc">
-                                Tap or press <strong>Space</strong> when the sliding 3D slab aligns cleanly above your tower. Overhangs slice off with real 3D gravity — land <strong>5 Perfects in a row</strong> to widen your slab back out.
-                            </p>
-
-                            <div class="ms-result-row" id="msResultRow">
-                                <div class="ms-res-item"><span>HEIGHT</span><strong id="msFinalScore">0</strong></div>
-                                <div class="ms-res-item"><span>BEST STREAK</span><strong id="msFinalStreak">0</strong></div>
-                                <div class="ms-res-item"><span>ALL-TIME BEST</span><strong id="msFinalBest">0</strong></div>
-                            </div>
-
-                            <button type="button" class="ms-launch-btn" id="msLaunchBtn">Tap to Build →</button>
-                        </div>
-                    </div>
-
-                    <!-- Footer Legend -->
-                    <div class="ms-footer-bar">
-                        <div class="ms-legend">
-                            <span><span class="ms-dot" style="background:#00f0ff;box-shadow:0 0 8px #00f0ff"></span>One-Tap Controls (PC &amp; Mobile)</span>
-                            <span><span class="ms-dot" style="background:#fbbf24;box-shadow:0 0 8px #fbbf24"></span>5× Perfect Streak Expands Platform</span>
-                            <span><span class="ms-dot" style="background:#a855f7;box-shadow:0 0 8px #a855f7"></span>Rising Pentatonic Synth Audio</span>
-                        </div>
-                        <span>WebGL 3D · 60 FPS · Auto-Pause Offscreen</span>
-                    </div>
-                </div>
+                <div id="gravity-pulse-root" class="reveal reveal-d1"></div>
             </div>
         </section>
 
@@ -1842,7 +2055,7 @@
                     <div class="footer-meta">Hisar, Haryana, India · bhavishyaparjapatii@gmail.com</div>
                 </div>
                 <div class="footer-links">
-                    <a href="#monolith-3d">Monolith Stack 3D</a>
+                    <a href="#gravity-pulse">Gravity Pulse 3D</a>
                     <a href="https://bhvsy.github.io/Pages/">All 22 Repos</a>
                     <a href="about-identity.html">Identity</a>
                     <a href="downloads.html">Downloads</a>
@@ -1868,7 +2081,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <!-- =================================================================
-         CORE INTERACTIVITY + REAL-TIME THREE.JS MONOLITH STACK 3D ENGINE
+         CORE INTERACTIVITY (UNTOUCHED)
     ================================================================== -->
     <script>
     (function () {
@@ -2076,7 +2289,7 @@
         const cmdInput = document.getElementById('cmdInput');
         const cmdList = document.getElementById('cmdList');
         const cmdItems = [
-            { name: 'Play Monolith Stack 3D', tag: 'GAME', action: () => { document.getElementById('monolith-3d').scrollIntoView({ behavior: 'smooth' }); } },
+            { name: 'Play Gravity Pulse 3D', tag: 'GAME', action: () => { document.getElementById('gravity-pulse').scrollIntoView({ behavior: 'smooth' }); } },
             { name: 'Explore BHVSY Arcade (33 Games)', tag: 'LINK', url: 'https://bhvsy.github.io/Games/' },
             { name: 'Explore RakshaNet AI Shield', tag: 'LINK', url: 'https://bhvsy.github.io/RakshaNet/' },
             { name: 'Explore News Guard Extension', tag: 'LINK', url: 'https://bhvsy.github.io/NewsGuard/' },
@@ -2122,663 +2335,10 @@
             }
             if (e.key === 'Escape') { closeCmd(); setMenu(false); }
         });
-
-        /* ===============================================================
-           12. MONOLITH STACK 3D — REAL THREE.JS WEBGL ENDLESS ENGINE
-           Isometric 3D Lighting & Shadows, Real 3D Slab Slicing Physics,
-           Expanding Glow Waves, 5x Streak Platform Growth, Pentatonic Synth
-        ================================================================ */
-        (function initMonolithStack3D() {
-            const stage = document.getElementById('msStage');
-            const mount = document.getElementById('monolithMount');
-            if (!stage || !mount) return;
-
-            const uiScore = document.getElementById('msScore');
-            const uiStreak = document.getElementById('msStreak');
-            const uiBest = document.getElementById('msBest');
-            const uiTier = document.getElementById('msTier');
-            const liveWrap = document.getElementById('msLiveScore');
-            const liveNum = document.getElementById('msLiveNum');
-            const calloutEl = document.getElementById('msCallout');
-            const pips = document.querySelectorAll('#msPips .ms-pip');
-            const overlay = document.getElementById('msOverlay');
-            const ovTag = document.getElementById('msOverlayTag');
-            const ovTitle = document.getElementById('msOverlayTitle');
-            const ovDesc = document.getElementById('msOverlayDesc');
-            const resRow = document.getElementById('msResultRow');
-            const resScore = document.getElementById('msFinalScore');
-            const resStreak = document.getElementById('msFinalStreak');
-            const resBest = document.getElementById('msFinalBest');
-            const launchBtn = document.getElementById('msLaunchBtn');
-            const soundBtn = document.getElementById('msSoundBtn');
-            const resetBtn = document.getElementById('msResetBtn');
-
-            if (typeof window.THREE === 'undefined') {
-                ovTag.textContent = 'WEBGL LIBRARY LOADING';
-                ovDesc.textContent = 'Please ensure internet connectivity to load Three.js WebGL 3D engine.';
-                return;
-            }
-
-            /* Procedural Pentatonic Synth Audio (Addictive Rising Harmonics) */
-            let audioEnabled = true;
-            let audioCtx = null;
-            const SCALE = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66];
-
-            function playSynth(freq, duration, type, vol, slideTo) {
-                if (!audioEnabled) return;
-                try {
-                    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                    if (audioCtx.state === 'suspended') audioCtx.resume();
-                    const now = audioCtx.currentTime;
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = type || 'triangle';
-                    osc.frequency.setValueAtTime(freq, now);
-                    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
-                    gain.gain.setValueAtTime(0.001, now);
-                    gain.gain.linearRampToValueAtTime(vol || 0.11, now + 0.015);
-                    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-                    osc.connect(gain); gain.connect(audioCtx.destination);
-                    osc.start(now); osc.stop(now + duration + 0.02);
-                } catch (e) {}
-            }
-
-            function playPerfectChord(streakCount, isExpand) {
-                const idx = Math.min(SCALE.length - 1, (streakCount - 1) % SCALE.length);
-                const base = SCALE[idx];
-                playSynth(base, 0.34, 'sine', 0.12);
-                playSynth(base * 1.5, 0.36, 'triangle', 0.06);
-                if (isExpand) {
-                    setTimeout(() => playSynth(base * 2, 0.45, 'sine', 0.10), 65);
-                }
-            }
-
-            soundBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                audioEnabled = !audioEnabled;
-                soundBtn.textContent = 'AUDIO: ' + (audioEnabled ? 'ON' : 'OFF');
-            });
-
-            /* Three.js Scene, Orthographic Architectural Camera & Shadows */
-            const scene = new THREE.Scene();
-
-            let width = mount.clientWidth || 800;
-            let height = mount.clientHeight || 520;
-            let viewSize = 11.5;
-
-            const aspect = width / height;
-            const camera = new THREE.OrthographicCamera(
-                -viewSize * aspect / 2, viewSize * aspect / 2,
-                viewSize / 2, -viewSize / 2,
-                -40, 120
-            );
-            camera.position.set(14, 15, 14);
-            camera.lookAt(0, 0, 0);
-
-            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-            renderer.setSize(width, height);
-            renderer.shadowMap.enabled = true;
-            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-            renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.12;
-            mount.appendChild(renderer.domElement);
-
-            /* Studio 3-Point Architectural Lighting */
-            const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.85);
-            scene.add(hemiLight);
-
-            const dirLight = new THREE.DirectionalLight(0xffffff, 1.05);
-            dirLight.position.set(12, 26, 10);
-            dirLight.castShadow = true;
-            dirLight.shadow.mapSize.width = 1024;
-            dirLight.shadow.mapSize.height = 1024;
-            dirLight.shadow.camera.near = 1;
-            dirLight.shadow.camera.far = 80;
-            const dCam = 12;
-            dirLight.shadow.camera.left = -dCam;
-            dirLight.shadow.camera.right = dCam;
-            dirLight.shadow.camera.top = dCam;
-            dirLight.shadow.camera.bottom = -dCam;
-            scene.add(dirLight);
-            scene.add(dirLight.target);
-
-            const rimLight = new THREE.DirectionalLight(0x00f0ff, 0.55);
-            rimLight.position.set(-14, 12, -12);
-            scene.add(rimLight);
-
-            /* Ambient 3D Floating Star Dust */
-            const starGeo = new THREE.BufferGeometry();
-            const starCount = 160;
-            const starPos = new Float32Array(starCount * 3);
-            for (let i = 0; i < starCount; i++) {
-                starPos[i * 3] = (Math.random() - 0.5) * 42;
-                starPos[i * 3 + 1] = Math.random() * 80 - 10;
-                starPos[i * 3 + 2] = (Math.random() - 0.5) * 42;
-            }
-            starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-            const starMat = new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.14, transparent: true, opacity: 0.65 });
-            const starField = new THREE.Points(starGeo, starMat);
-            scene.add(starField);
-
-            /* Game Constants & State */
-            const BLOCK_H = 0.68;
-            const BASE_SIZE = 4.2;
-            const PERFECT_TOLERANCE = 0.24; // Forgiving & super satisfying!
-            const MAX_SWING = 5.4;
-            const STORAGE_KEY = 'bhvsy_monolith_stack_best';
-
-            let bestScore = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10) || 0;
-            uiBest.textContent = bestScore;
-
-            let state = 'idle'; // idle | playing | gameover
-            let inView = true;
-            let score = 0;
-            let streak = 0;
-            let bestStreak = 0;
-            let hueSeed = 192; // Starts on Bhvsy OS electric cyan
-
-            const stackGroup = new THREE.Group();
-            const debrisGroup = new THREE.Group();
-            const fxGroup = new THREE.Group();
-            scene.add(stackGroup);
-            scene.add(debrisGroup);
-            scene.add(fxGroup);
-
-            let stacked = [];
-            let activeBlock = null;
-            let debris = [];
-            let rings = [];
-            let sparks = [];
-
-            let camTargetY = 2.5;
-            let camCurrentY = 2.5;
-            let camZoomTarget = 1;
-            let camZoomCurrent = 1;
-            let orbitAngle = Math.PI / 4;
-            let calloutTimer = null;
-
-            function getTierName(level) {
-                if (level < 8) return 'ALTITUDE · FOUNDATION';
-                if (level < 18) return 'ALTITUDE · SKYLINE';
-                if (level < 30) return 'ALTITUDE · STRATOSPHERE';
-                if (level < 45) return 'ALTITUDE · ORBITAL';
-                return 'ALTITUDE · SOVEREIGN APEX';
-            }
-
-            function showCallout(text, isGold) {
-                calloutEl.textContent = text;
-                calloutEl.className = 'ms-live-callout show' + (isGold ? ' gold' : '');
-                clearTimeout(calloutTimer);
-                calloutTimer = setTimeout(() => calloutEl.classList.remove('show'), 950);
-            }
-
-            function updatePips(count) {
-                const mod = count === 0 ? 0 : ((count - 1) % 5) + 1;
-                pips.forEach((p, i) => p.classList.toggle('lit', i < mod));
-            }
-
-            function makeBlockColor(index) {
-                const hue = (hueSeed + index * 9) % 360;
-                return new THREE.Color().setHSL(hue / 360, 0.78, 0.56);
-            }
-
-            function createSlabMesh(w, h, d, color) {
-                const geo = new THREE.BoxGeometry(w, h, d);
-                const mat = new THREE.MeshStandardMaterial({
-                    color: color,
-                    roughness: 0.24,
-                    metalness: 0.28,
-                    emissive: color.clone().multiplyScalar(0.18)
-                });
-                const mesh = new THREE.Mesh(geo, mat);
-                mesh.castShadow = true;
-                mesh.receiveShadow = true;
-
-                // Crisp glowing architectural edge wireframe
-                const edges = new THREE.EdgesGeometry(geo);
-                const line = new THREE.LineSegments(
-                    edges,
-                    new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.28 })
-                );
-                mesh.add(line);
-                return mesh;
-            }
-
-            function spawnPerfectWave(x, y, z, w, d, isGold) {
-                const geo = new THREE.PlaneGeometry(w + 0.15, d + 0.15);
-                const edges = new THREE.EdgesGeometry(geo);
-                const mat = new THREE.LineBasicMaterial({
-                    color: isGold ? 0xfbbf24 : 0x00f0ff,
-                    transparent: true,
-                    opacity: 0.95
-                });
-                const ring = new THREE.LineSegments(edges, mat);
-                ring.rotation.x = -Math.PI / 2;
-                ring.position.set(x, y - BLOCK_H / 2 + 0.02, z);
-                fxGroup.add(ring);
-                rings.push({ mesh: ring, life: 1 });
-                geo.dispose();
-
-                // Luminous particle burst around edges
-                const pCount = isGold ? 22 : 12;
-                const pColor = isGold ? 0xfbbf24 : 0x67e8f9;
-                for (let i = 0; i < pCount; i++) {
-                    const pGeo = new THREE.BoxGeometry(0.14, 0.14, 0.14);
-                    const pMat = new THREE.MeshBasicMaterial({ color: pColor, transparent: true, opacity: 1 });
-                    const pMesh = new THREE.Mesh(pGeo, pMat);
-                    const ang = Math.random() * Math.PI * 2;
-                    pMesh.position.set(x + Math.cos(ang) * (w * 0.45), y, z + Math.sin(ang) * (d * 0.45));
-                    fxGroup.add(pMesh);
-                    sparks.push({
-                        mesh: pMesh,
-                        vx: Math.cos(ang) * (0.04 + Math.random() * 0.08),
-                        vy: 0.05 + Math.random() * 0.09,
-                        vz: Math.sin(ang) * (0.04 + Math.random() * 0.08),
-                        life: 1
-                    });
-                }
-            }
-
-            function clearGroup(group) {
-                while (group.children.length) {
-                    const obj = group.children[0];
-                    group.remove(obj);
-                    if (obj.geometry) obj.geometry.dispose();
-                    if (obj.material) {
-                        if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
-                        else obj.material.dispose();
-                    }
-                }
-            }
-
-            function buildFoundation() {
-                clearGroup(stackGroup);
-                clearGroup(debrisGroup);
-                clearGroup(fxGroup);
-                stacked = [];
-                debris = [];
-                rings = [];
-                sparks = [];
-                activeBlock = null;
-
-                // Deep architectural monolith pedestal
-                const pedH = 4.6;
-                const pedColor = new THREE.Color(0x0f172a);
-                const ped = createSlabMesh(BASE_SIZE, pedH, BASE_SIZE, pedColor);
-                ped.position.set(0, -pedH / 2, 0);
-                stackGroup.add(ped);
-
-                // Base starter slab (index 0)
-                const baseColor = makeBlockColor(0);
-                const baseSlab = createSlabMesh(BASE_SIZE, BLOCK_H, BASE_SIZE, baseColor);
-                baseSlab.position.set(0, BLOCK_H / 2, 0);
-                stackGroup.add(baseSlab);
-                stacked.push({ mesh: baseSlab, x: 0, y: BLOCK_H / 2, z: 0, w: BASE_SIZE, d: BASE_SIZE });
-
-                camTargetY = 2.6;
-                camCurrentY = 2.6;
-                camZoomTarget = 1;
-                camZoomCurrent = 1;
-                orbitAngle = Math.PI / 4;
-            }
-
-            function spawnNextBlock() {
-                const top = stacked[stacked.length - 1];
-                const level = stacked.length;
-                const axis = level % 2 === 1 ? 'x' : 'z';
-                const color = makeBlockColor(level);
-                const mesh = createSlabMesh(top.w, BLOCK_H, top.d, color);
-
-                const y = top.y + BLOCK_H;
-                const startDir = level % 4 < 2 ? -1 : 1;
-                const x = axis === 'x' ? startDir * MAX_SWING : top.x;
-                const z = axis === 'z' ? startDir * MAX_SWING : top.z;
-                mesh.position.set(x, y, z);
-                stackGroup.add(mesh);
-
-                // Smooth, fair speed curve: comfortable early, exhilarating later
-                const speed = Math.min(0.145, 0.068 + level * 0.0018);
-
-                activeBlock = {
-                    mesh, axis, dir: -startDir, speed,
-                    x, y, z, w: top.w, d: top.d, color
-                };
-
-                camTargetY = y + 1.8;
-                dirLight.position.set(12, y + 24, 10);
-                dirLight.target.position.set(0, y, 0);
-            }
-
-            function spawnFallingPiece(x, y, z, w, d, color, pushAxis, pushSign) {
-                const mesh = createSlabMesh(w, BLOCK_H, d, color);
-                mesh.position.set(x, y, z);
-                debrisGroup.add(mesh);
-                debris.push({
-                    mesh,
-                    vx: pushAxis === 'x' ? pushSign * 0.045 : 0,
-                    vy: -0.02,
-                    vz: pushAxis === 'z' ? pushSign * 0.045 : 0,
-                    rx: pushAxis === 'z' ? pushSign * 0.045 : 0,
-                    rz: pushAxis === 'x' ? -pushSign * 0.045 : 0,
-                    life: 1.8
-                });
-            }
-
-            function placeActiveBlock() {
-                if (state !== 'playing' || !activeBlock) return;
-
-                const top = stacked[stacked.length - 1];
-                const cur = activeBlock;
-                const axis = cur.axis;
-                const delta = axis === 'x' ? (cur.x - top.x) : (cur.z - top.z);
-                const absDelta = Math.abs(delta);
-                const size = axis === 'x' ? cur.w : cur.d;
-
-                // Complete miss -> drop entire active block & showcase monument
-                if (absDelta >= size) {
-                    stackGroup.remove(cur.mesh);
-                    spawnFallingPiece(cur.x, cur.y, cur.z, cur.w, cur.d, cur.color, axis, delta >= 0 ? 1 : -1);
-                    activeBlock = null;
-                    endGame();
-                    return;
-                }
-
-                // Remove moving mesh and replace with exact placed/sliced slab
-                stackGroup.remove(cur.mesh);
-
-                let newW = cur.w, newD = cur.d, newX = cur.x, newZ = cur.z;
-
-                if (absDelta <= PERFECT_TOLERANCE) {
-                    // PERFECT SNAP!
-                    newX = top.x;
-                    newZ = top.z;
-                    streak++;
-                    bestStreak = Math.max(bestStreak, streak);
-
-                    const isExpand = streak > 0 && streak % 5 === 0;
-                    if (isExpand) {
-                        newW = Math.min(BASE_SIZE, newW + 0.42);
-                        newD = Math.min(BASE_SIZE, newD + 0.42);
-                        showCallout('PERFECT ×' + streak + ' · PLATFORM EXPANDED', true);
-                    } else {
-                        showCallout(streak > 1 ? ('PERFECT ×' + streak) : 'PERFECT!', false);
-                    }
-
-                    const placed = createSlabMesh(newW, BLOCK_H, newD, cur.color);
-                    placed.position.set(newX, cur.y, newZ);
-                    stackGroup.add(placed);
-                    stacked.push({ mesh: placed, x: newX, y: cur.y, z: newZ, w: newW, d: newD });
-
-                    spawnPerfectWave(newX, cur.y, newZ, newW, newD, isExpand);
-                    playPerfectChord(streak, isExpand);
-                } else {
-                    // CLEAN 3D OVERHANG SLICE
-                    streak = 0;
-                    const overlap = size - absDelta;
-                    const cutSize = absDelta;
-                    const sign = delta >= 0 ? 1 : -1;
-
-                    if (axis === 'x') {
-                        newW = overlap;
-                        newX = top.x + delta / 2;
-                        const cutX = newX + sign * (overlap / 2 + cutSize / 2);
-                        spawnFallingPiece(cutX, cur.y, newZ, cutSize, cur.d, cur.color, 'x', sign);
-                    } else {
-                        newD = overlap;
-                        newZ = top.z + delta / 2;
-                        const cutZ = newZ + sign * (overlap / 2 + cutSize / 2);
-                        spawnFallingPiece(newX, cur.y, cutZ, cur.w, cutSize, cur.color, 'z', sign);
-                    }
-
-                    const placed = createSlabMesh(newW, BLOCK_H, newD, cur.color);
-                    placed.position.set(newX, cur.y, newZ);
-                    stackGroup.add(placed);
-                    stacked.push({ mesh: placed, x: newX, y: cur.y, z: newZ, w: newW, d: newD });
-
-                    playSynth(210 + Math.min(score * 7, 360), 0.16, 'triangle', 0.09, 175);
-                }
-
-                // Update HUD
-                score++;
-                uiScore.textContent = score;
-                uiStreak.textContent = streak;
-                uiTier.textContent = getTierName(score);
-                liveNum.textContent = score;
-                liveNum.classList.remove('pop');
-                void liveNum.offsetWidth;
-                liveNum.classList.add('pop');
-                updatePips(streak);
-
-                if (score > bestScore) {
-                    bestScore = score;
-                    localStorage.setItem(STORAGE_KEY, String(bestScore));
-                    uiBest.textContent = bestScore;
-                }
-
-                spawnNextBlock();
-            }
-
-            function startGame() {
-                hueSeed = Math.floor(175 + Math.random() * 90);
-                buildFoundation();
-                state = 'playing';
-                score = 0;
-                streak = 0;
-                bestStreak = 0;
-                uiScore.textContent = '0';
-                uiStreak.textContent = '0';
-                uiTier.textContent = getTierName(0);
-                liveNum.textContent = '0';
-                updatePips(0);
-
-                overlay.classList.add('hidden');
-                resRow.classList.remove('show');
-                liveWrap.classList.add('active');
-                spawnNextBlock();
-                playSynth(330, 0.22, 'sine', 0.09, 520);
-            }
-
-            function endGame() {
-                state = 'gameover';
-                liveWrap.classList.remove('active');
-                playSynth(220, 0.35, 'sawtooth', 0.07, 92);
-
-                // Gracefully zoom out to admire the entire 3D tower
-                const towerHeight = stacked.length * BLOCK_H;
-                camTargetY = towerHeight * 0.52;
-                camZoomTarget = Math.max(0.45, Math.min(1, 9.5 / Math.max(9.5, towerHeight + 5)));
-
-                ovTag.textContent = 'MONUMENT COMPLETE';
-                ovTitle.textContent = score >= bestScore && score > 0 ? 'NEW RECORD: ' + score : 'HEIGHT: ' + score;
-                ovDesc.textContent = 'Your 3D monolith stands in orbit. Tap anywhere or press Space to stack an even taller tower.';
-                resScore.textContent = score;
-                resStreak.textContent = bestStreak;
-                resBest.textContent = bestScore;
-                resRow.classList.add('show');
-                launchBtn.textContent = 'Stack Again →';
-                overlay.classList.remove('hidden');
-            }
-
-            /* Preview Idle Monument Before First Play */
-            function buildIdleShowcase() {
-                buildFoundation();
-                for (let i = 1; i <= 6; i++) {
-                    const s = BASE_SIZE - i * 0.22;
-                    const slab = createSlabMesh(s, BLOCK_H, s, makeBlockColor(i));
-                    slab.position.set(0, BLOCK_H / 2 + i * BLOCK_H, 0);
-                    stackGroup.add(slab);
-                }
-                camTargetY = 3.2;
-                camCurrentY = 3.2;
-            }
-            buildIdleShowcase();
-
-            /* Responsive Resize */
-            function handleResize() {
-                width = mount.clientWidth || 800;
-                height = mount.clientHeight || 520;
-                const asp = width / height;
-                viewSize = width < 560 ? 13.5 : 11.2;
-                camera.left = -viewSize * asp / 2;
-                camera.right = viewSize * asp / 2;
-                camera.top = viewSize / 2;
-                camera.bottom = -viewSize / 2;
-                camera.updateProjectionMatrix();
-                renderer.setSize(width, height);
-            }
-            window.addEventListener('resize', handleResize);
-            handleResize();
-
-            /* Auto-Pause Offscreen for Battery & 60fps Optimization */
-            if ('IntersectionObserver' in window) {
-                new IntersectionObserver((entries) => {
-                    inView = entries[0].isIntersecting;
-                }, { threshold: 0.05 }).observe(stage);
-            }
-
-            /* Unified One-Tap Input (Mouse, Touch & Spacebar — Zero Double-Fire) */
-            let lastTapTime = 0;
-            function handleAction(e) {
-                if (e && e.target && e.target.closest('button')) return;
-                const now = performance.now();
-                if (now - lastTapTime < 90) return;
-                lastTapTime = now;
-
-                if (state === 'playing') {
-                    placeActiveBlock();
-                } else {
-                    startGame();
-                }
-            }
-
-            stage.addEventListener('pointerdown', (e) => {
-                if (e.target.closest('button')) return;
-                e.preventDefault();
-                handleAction(e);
-            });
-
-            launchBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                startGame();
-            });
-            resetBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                startGame();
-            });
-
-            window.addEventListener('keydown', (e) => {
-                if (e.code === 'Space' && inView && !cmdBackdrop.classList.contains('open')) {
-                    if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-                    e.preventDefault();
-                    handleAction();
-                }
-            });
-
-            /* 60 FPS Render & Physics Loop */
-            let prevTime = performance.now();
-            function animate(now) {
-                requestAnimationFrame(animate);
-                if (!inView) { prevTime = now; return; }
-
-                const dt = Math.min(2.2, (now - prevTime) / 16.667);
-                prevTime = now;
-
-                // Move Active Sliding 3D Slab
-                if (state === 'playing' && activeBlock) {
-                    const step = activeBlock.speed * activeBlock.dir * dt;
-                    if (activeBlock.axis === 'x') {
-                        activeBlock.x += step;
-                        if (activeBlock.x > MAX_SWING) { activeBlock.x = MAX_SWING; activeBlock.dir = -1; }
-                        if (activeBlock.x < -MAX_SWING) { activeBlock.x = -MAX_SWING; activeBlock.dir = 1; }
-                        activeBlock.mesh.position.x = activeBlock.x;
-                    } else {
-                        activeBlock.z += step;
-                        if (activeBlock.z > MAX_SWING) { activeBlock.z = MAX_SWING; activeBlock.dir = -1; }
-                        if (activeBlock.z < -MAX_SWING) { activeBlock.z = -MAX_SWING; activeBlock.dir = 1; }
-                        activeBlock.mesh.position.z = activeBlock.z;
-                    }
-                }
-
-                // Update Falling Sliced 3D Debris
-                for (let i = debris.length - 1; i >= 0; i--) {
-                    const d = debris[i];
-                    d.vy -= 0.011 * dt;
-                    d.mesh.position.x += d.vx * dt;
-                    d.mesh.position.y += d.vy * dt;
-                    d.mesh.position.z += d.vz * dt;
-                    d.mesh.rotation.x += d.rx * dt;
-                    d.mesh.rotation.z += d.rz * dt;
-                    d.life -= 0.016 * dt;
-                    if (d.life <= 0 || d.mesh.position.y < camCurrentY - 22) {
-                        debrisGroup.remove(d.mesh);
-                        d.mesh.geometry.dispose();
-                        d.mesh.material.dispose();
-                        debris.splice(i, 1);
-                    }
-                }
-
-                // Update Expanding Perfect Glow Rings
-                for (let i = rings.length - 1; i >= 0; i--) {
-                    const r = rings[i];
-                    r.life -= 0.032 * dt;
-                    const s = 1 + (1 - r.life) * 0.65;
-                    r.mesh.scale.set(s, s, 1);
-                    r.mesh.material.opacity = Math.max(0, r.life);
-                    if (r.life <= 0) {
-                        fxGroup.remove(r.mesh);
-                        r.mesh.geometry.dispose();
-                        r.mesh.material.dispose();
-                        rings.splice(i, 1);
-                    }
-                }
-
-                // Update Sparks
-                for (let i = sparks.length - 1; i >= 0; i--) {
-                    const spk = sparks[i];
-                    spk.life -= 0.035 * dt;
-                    spk.vy -= 0.004 * dt;
-                    spk.mesh.position.x += spk.vx * dt;
-                    spk.mesh.position.y += spk.vy * dt;
-                    spk.mesh.position.z += spk.vz * dt;
-                    spk.mesh.rotation.x += 0.12 * dt;
-                    spk.mesh.rotation.y += 0.12 * dt;
-                    spk.mesh.scale.setScalar(Math.max(0.01, spk.life));
-                    spk.mesh.material.opacity = Math.max(0, spk.life);
-                    if (spk.life <= 0) {
-                        fxGroup.remove(spk.mesh);
-                        spk.mesh.geometry.dispose();
-                        spk.mesh.material.dispose();
-                        sparks.splice(i, 1);
-                    }
-                }
-
-                // Smooth Spring Camera Follow + Gentle Monument Showcase Rotation
-                camCurrentY += (camTargetY - camCurrentY) * 0.08 * dt;
-                camZoomCurrent += (camZoomTarget - camZoomCurrent) * 0.07 * dt;
-                camera.zoom = camZoomCurrent;
-                camera.updateProjectionMatrix();
-
-                if (state !== 'playing') {
-                    orbitAngle += 0.0045 * dt;
-                } else {
-                    // Gently return to crisp isometric 45-degree angle during gameplay
-                    const targetAng = Math.PI / 4;
-                    const diff = Math.atan2(Math.sin(targetAng - orbitAngle), Math.cos(targetAng - orbitAngle));
-                    orbitAngle += diff * 0.08 * dt;
-                }
-
-                const rad = 20;
-                camera.position.set(Math.cos(orbitAngle) * rad, camCurrentY + 12.5, Math.sin(orbitAngle) * rad);
-                camera.lookAt(0, camCurrentY, 0);
-
-                starField.rotation.y += 0.0006 * dt;
-                renderer.render(scene, camera);
-            }
-
-            requestAnimationFrame(animate);
-        })();
     })();
     </script>
+
+    <!-- Mount Gravity Pulse 3D Engine -->
+    <script defer src="./gravity-pulse.js"></script>
 </body>
 </html>
