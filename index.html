@@ -339,6 +339,14 @@
             .project-card--wide{padding:18px 16px}
         }
 
+        /* BHVSY Arcade additions */
+        .launch-card--games{border-color:rgba(236,72,153,.26);background:linear-gradient(135deg,rgba(236,72,153,.07),rgba(139,92,246,.06) 55%,rgba(245,158,11,.05))}
+        .launch-card--games:hover{border-color:rgba(236,72,153,.45)}
+        .launch-card--games::before{background:linear-gradient(90deg,transparent,var(--accent-pink),transparent)}
+        .launch-card--games .launch-icon{background:rgba(236,72,153,.1);border-color:rgba(236,72,153,.24)}
+        .launch-card--games .launch-title a:hover{color:var(--accent-pink)}
+        .launch-link--arcade{color:var(--accent-pink)}
+
         /* DEMON SECTION */
         .demon{padding:100px 24px;text-align:center;position:relative}
         .demon::before{content:'';position:absolute;top:50%;left:50%;width:50%;max-width:500px;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,0,110,.05) 0%,transparent 70%);pointer-events:none;animation:demonPulse 4s ease-in-out infinite}
@@ -472,6 +480,7 @@
                     <li role="none"><a href="#projects" role="menuitem">Projects</a></li>
                     <li role="none"><a href="#connect" role="menuitem">Connect</a></li>
                     <li role="none"><a href="#about-section" role="menuitem">About</a></li>
+                    <li role="none"><a href="https://bhvsy.github.io/Games/" role="menuitem">Arcade</a></li>
                     <li role="none" class="nav-cta"><a href="login.html" role="menuitem">Login</a></li>
                 </ul>
                 <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -491,6 +500,7 @@
                     <div class="hero-actions">
                         <a href="#connect" class="btn-primary">Connect Now →</a>
                         <a href="#about-section" class="btn-secondary">Learn More</a>
+                        <a href="https://bhvsy.github.io/Games/" class="btn-secondary">Arcade →</a>
                     </div>
                     <div class="hero-stats">
                         <div class="hero-stat"><div class="hero-stat-value">100%</div><div class="hero-stat-label">Uptime</div></div>
@@ -643,9 +653,24 @@
             </div>
         </section>
 
-        <!-- RAKSHANET + NEWS GUARD LAUNCHES -->
-        <section class="launch">
+        <!-- BHVSY ARCADE + RAKSHANET + NEWS GUARD LAUNCHES -->
+        <section class="launch" id="arcade">
             <div class="container">
+                <div class="launch-card launch-card--games reveal">
+                    <div class="launch-icon">🎮</div>
+                    <div class="launch-content">
+                        <div class="launch-badge"><span class="launch-badge-dot"></span>New · 33 Instant-Play Games</div>
+                        <h3 class="launch-title"><a href="https://bhvsy.github.io/Games/">BHVSY ARCADE — 33 Instant-Play Web Games</a></h3>
+                        <p class="launch-desc">A zero-download HTML5 gaming hub with 33 playable arcade, classic, puzzle and psychological games. Native Canvas and strategy games running at 60fps, with procedural audio and achievements — open it in any browser and start playing instantly.</p>
+                        <div class="launch-actions">
+                            <a href="https://bhvsy.github.io/Games/" class="launch-link launch-link--arcade">
+                                Play the Arcade
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="launch-card launch-card--raksha reveal">
                     <div class="launch-icon">📱</div>
                     <div class="launch-content">
@@ -690,6 +715,7 @@
                 </header>
                 <div class="projects-grid">
                     <a href="https://bhvsy.github.io/RakshaNet/" class="project-card project-card--wide reveal"><div class="project-icon">📱</div><div class="project-card-text"><div class="project-name">RakshaNet</div><div class="project-sub">AI cyber fraud shield · Android app</div></div></a>
+                    <a href="https://bhvsy.github.io/Games/" class="project-card project-card--wide reveal"><div class="project-icon">🎮</div><div class="project-card-text"><div class="project-name">BHVSY Arcade</div><div class="project-sub">33 instant-play web games · No download</div></div></a>
                     <a href="https://bhvsy.github.io/NewsGuard" class="project-card reveal reveal-delay-1"><div class="project-icon">🛡️</div><div class="project-name">News Guard</div></a>
                     <a href="https://bhvsy.github.io/my-setup/" class="project-card reveal reveal-delay-1"><div class="project-icon">🖥️</div><div class="project-name">My Setup</div></a>
                     <a href="https://bhvsy.github.io/trading-terminal/" class="project-card reveal reveal-delay-2"><div class="project-icon">📊</div><div class="project-name">Trading</div></a>
@@ -720,7 +746,7 @@
 
     <div style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">
         <h2>About Bhavishya Parjapati</h2>
-        <p>Bhavishya Parjapati (Bhavishya Prajapati) is India's Digital Architect, a master trader, founder and owner of Bhvsy OS. A tool builder for traders who created News Guard — a great tool for traders and news trade optimizer — and RakshaNet, an AI cyber fraud shield Android app for the Government of Haryana Ideathon 2026. Contact: bhavishyaparjapatii@gmail.com.</p>
+        <p>Bhavishya Parjapati (Bhavishya Prajapati) is India's Digital Architect, a master trader, founder and owner of Bhvsy OS. A tool builder for traders who created News Guard — a great tool for traders and news trade optimizer — and RakshaNet, an AI cyber fraud shield Android app for the Government of Haryana Ideathon 2026, and BHVSY Arcade, a zero-download hub of 33 instant-play HTML5 web games. Contact: bhavishyaparjapatii@gmail.com.</p>
     </div>
 
     <script>
