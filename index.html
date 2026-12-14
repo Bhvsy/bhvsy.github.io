@@ -771,10 +771,24 @@
             user-select: none;
             touch-action: none;
         }
+        body.gp-fullscreen-active {
+            overflow: hidden !important;
+        }
+        body.gp-fullscreen-active .gp-section {
+            z-index: 100050 !important;
+        }
+        body.gp-fullscreen-active .navbar,
+        body.gp-fullscreen-active .scroll-progress {
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
         .gp-viewport--expanded {
             position: fixed;
-            inset: 0;
-            z-index: 10020;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 100060;
             width: 100vw;
             height: 100vh;
             height: 100dvh;
@@ -1722,7 +1736,7 @@
                     <p class="section-sub">Invert magnetic polarity across a dual-track 3D architectural conduit. Collect resonance crystals, charge the Pulse Surge, and shatter barriers in real time.</p>
                 </header>
 
-                <div id="gravity-pulse-root" class="reveal reveal-d1"></div>
+                <div id="gravity-pulse-root"></div>
             </div>
         </section>
 
