@@ -6,6 +6,9 @@
 User-agent: *
 Allow: /
 
+# Sitemap location (IMPORTANT for SEO)
+Sitemap: https://bhvsy.github.io/sitemap.xml
+
 # 🛑 SECURITY: Block private AI OS files from Google
 Disallow: /login.html
 Disallow: /protected.html
@@ -15,8 +18,6 @@ Disallow: /999.html
 # (Replace "future-os" with the actual name of your second repo)
 Disallow: /future-os/ 
 
-# Sitemap location (IMPORTANT for SEO)
-Sitemap: https://bhvsy.github.io/sitemap.xml
 
 # Crawl delay (Respected by Bing)
 Crawl-delay: 1
