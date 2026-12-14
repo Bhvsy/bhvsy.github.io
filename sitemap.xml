@@ -3,20 +3,127 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+  <!-- Main Website & Architectural Sitemap Hub -->
   <url>
     <loc>https://bhvsy.github.io/</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://bhvsy.github.io/the-entity/</loc>
+    <loc>https://bhvsy.github.io/Pages/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+
+  <!-- 01 OS & CORE -->
+  <url>
+    <loc>https://bhvsy.github.io/BhvsyOS/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/Bhvsy/</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://bhvsy.github.io/system-updates/</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
+
+  <!-- 02 TOOLS -->
+  <url>
+    <loc>https://bhvsy.github.io/24Tools/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/Base64/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/LookUP/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/BorrowBox/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+
+  <!-- 03 SECURITY -->
+  <url>
+    <loc>https://bhvsy.github.io/RakshaNet/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/Hack/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/NewsGuard/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/RiskMatrix/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/the-vault/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+
+  <!-- 04 FINANCE -->
+  <url>
+    <loc>https://bhvsy.github.io/trading-terminal/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/CryptoCenter/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+
+  <!-- 05 AI & TECH -->
+  <url>
+    <loc>https://bhvsy.github.io/ai-nexus/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
   <url>
     <loc>https://bhvsy.github.io/Future/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/the-entity/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+
+  <!-- 06 GAMES & MORE -->
+  <url>
+    <loc>https://bhvsy.github.io/Games/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/Verdant/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/my-setup/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/TheUltimateGuide/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+
+  <!-- Standalone Public HTML Pages in Root Repository -->
+  <url>
+    <loc>https://bhvsy.github.io/about-identity.html</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/discord.html</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/downloads.html</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://bhvsy.github.io/duolingo.html</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>
