@@ -10,1075 +10,428 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    /* ═══ INSTAGRAM-INSPIRED THEME TOKENS ═══ */
-    :root,
-    [data-theme="dark"] {
-      --bg-app:          #000000;
-      --bg-shell:        rgba(12, 12, 16, 0.9);
-      --bg-header:       rgba(10, 10, 14, 0.92);
-      --bg-composer:     rgba(16, 16, 22, 0.95);
-      --bg-input:        #16161e;
-      --bg-received:     #26262e;
-      --bg-deleted:      rgba(255, 255, 255, 0.04);
-      --bg-pill:         rgba(28, 28, 38, 0.98);
-      --bg-hover:        rgba(255, 255, 255, 0.08);
-      --border:          rgba(255, 255, 255, 0.09);
-      --border-strong:   rgba(255, 255, 255, 0.16);
-      --text-primary:    #fafafa;
-      --text-secondary:  #a1a1aa;
-      --text-dim:        #71717a;
-      --sent-grad:       linear-gradient(135deg, #5b51d8 0%, #9b30ff 48%, #e1306c 100%);
-      --sent-glow:       rgba(168, 85, 247, 0.26);
-      --accent:          #c084fc;
-      --accent-pink:     #f472b6;
-      --accent-edit:     #38bdf8;
-      --online-green:    #22c55e;
-      --shadow-float:    0 14px 36px rgba(0, 0, 0, 0.65);
-      --aurora-1:        rgba(139, 92, 246, 0.14);
-      --aurora-2:        rgba(236, 72, 153, 0.11);
+    :root, [data-theme="dark"] {
+      --bg-app: #000000;
+      --bg-shell: rgba(12, 12, 16, 0.9);
+      --bg-header: rgba(10, 10, 14, 0.93);
+      --bg-composer: rgba(16, 16, 22, 0.96);
+      --bg-input: #16161e;
+      --bg-received: #26262e;
+      --bg-deleted: rgba(255, 255, 255, 0.04);
+      --bg-pill: rgba(28, 28, 38, 0.98);
+      --bg-hover: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-dim: #71717a;
+      --sent-grad: linear-gradient(135deg, #5b51d8 0%, #9b30ff 48%, #e1306c 100%);
+      --sent-glow: rgba(168, 85, 247, 0.26);
+      --accent: #c084fc;
+      --accent-pink: #f472b6;
+      --accent-edit: #38bdf8;
+      --online-green: #22c55e;
+      --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.65);
+      --aurora-1: rgba(139, 92, 246, 0.14);
+      --aurora-2: rgba(236, 72, 153, 0.11);
     }
 
     [data-theme="light"] {
-      --bg-app:          #f5f5f7;
-      --bg-shell:        rgba(255, 255, 255, 0.95);
-      --bg-header:       rgba(255, 255, 255, 0.94);
-      --bg-composer:     rgba(255, 255, 255, 0.96);
-      --bg-input:        #f1f1f4;
-      --bg-received:     #efefef;
-      --bg-deleted:      rgba(0, 0, 0, 0.035);
-      --bg-pill:         rgba(255, 255, 255, 0.99);
-      --bg-hover:        rgba(0, 0, 0, 0.06);
-      --border:          rgba(0, 0, 0, 0.08);
-      --border-strong:   rgba(0, 0, 0, 0.14);
-      --text-primary:    #111114;
-      --text-secondary:  #65676b;
-      --text-dim:        #8e8e93;
-      --sent-grad:       linear-gradient(135deg, #5b51d8 0%, #8b5cf6 50%, #e1306c 100%);
-      --sent-glow:       rgba(139, 92, 246, 0.22);
-      --accent:          #7c3aed;
-      --accent-pink:     #db2777;
-      --accent-edit:     #0284c7;
-      --online-green:    #16a34a;
-      --shadow-float:    0 12px 32px rgba(0, 0, 0, 0.14);
-      --aurora-1:        rgba(168, 85, 247, 0.09);
-      --aurora-2:        rgba(244, 114, 182, 0.09);
+      --bg-app: #f5f5f7;
+      --bg-shell: rgba(255, 255, 255, 0.95);
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-composer: rgba(255, 255, 255, 0.96);
+      --bg-input: #f1f1f4;
+      --bg-received: #efefef;
+      --bg-deleted: rgba(0, 0, 0, 0.035);
+      --bg-pill: rgba(255, 255, 255, 0.99);
+      --bg-hover: rgba(0, 0, 0, 0.06);
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --text-primary: #111114;
+      --text-secondary: #65676b;
+      --text-dim: #8e8e93;
+      --sent-grad: linear-gradient(135deg, #5b51d8 0%, #8b5cf6 50%, #e1306c 100%);
+      --sent-glow: rgba(139, 92, 246, 0.22);
+      --accent: #7c3aed;
+      --accent-pink: #db2777;
+      --accent-edit: #0284c7;
+      --online-green: #16a34a;
+      --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.14);
+      --aurora-1: rgba(168, 85, 247, 0.09);
+      --aurora-2: rgba(244, 114, 182, 0.09);
     }
 
     html, body {
-      height: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      background: var(--bg-app);
-      color: var(--text-primary);
+      height: 100%; height: 100dvh; overflow: hidden;
+      background: var(--bg-app); color: var(--text-primary);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
       transition: background 0.35s ease, color 0.25s ease;
     }
 
-    /* ═══ AMBIENT STARLIGHT & GPU FX LAYER ═══ */
-    #starCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
+    #starCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     .aurora-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle 520px at 18% 12%, var(--aurora-1), transparent 70%),
-        radial-gradient(circle 500px at 84% 86%, var(--aurora-2), transparent 70%);
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(circle 520px at 18% 12%, var(--aurora-1), transparent 70%),
+                  radial-gradient(circle 500px at 84% 86%, var(--aurora-2), transparent 70%);
     }
 
-    /* GPU-Accelerated Particle Layer (Zero PC Canvas Lag) */
-    #fxLayer {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      pointer-events: none;
-      overflow: hidden;
-      contain: strict;
-    }
-
+    /* GPU Particle FX Layer */
+    #fxLayer { position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden; contain: strict; }
     .fx-particle {
-      position: absolute;
-      left: 0;
-      top: 0;
-      line-height: 1;
-      user-select: none;
-      pointer-events: none;
+      position: absolute; left: 0; top: 0; line-height: 1; user-select: none; pointer-events: none;
       will-change: transform, opacity;
       font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
     }
-
-    .fx-particle.float-up {
-      animation: fxFloatUp var(--dur, 1.8s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-    }
+    .fx-particle.float-up { animation: fxFloatUp var(--dur, 1.7s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
     @keyframes fxFloatUp {
-      0% {
-        transform: translate3d(var(--x0), var(--y0), 0) scale(0.55) rotate(0deg);
-        opacity: 0;
-      }
-      14% { opacity: 1; }
-      78% { opacity: 0.92; }
-      100% {
-        transform: translate3d(var(--x1), var(--y1), 0) scale(1.15) rotate(var(--rot));
-        opacity: 0;
-      }
+      0%   { transform: translate3d(var(--x0), var(--y0), 0) scale(0.55) rotate(0deg); opacity: 0; }
+      14%  { opacity: 1; }
+      78%  { opacity: 0.92; }
+      100% { transform: translate3d(var(--x1), var(--y1), 0) scale(1.15) rotate(var(--rot)); opacity: 0; }
     }
-
-    .fx-particle.burst-out {
-      animation: fxBurstOut var(--dur, 1.4s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .fx-particle.burst-out { animation: fxBurstOut var(--dur, 1.35s) cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes fxBurstOut {
-      0% {
-        transform: translate3d(var(--x0), var(--y0), 0) scale(0.35) rotate(0deg);
-        opacity: 0;
-      }
-      18% { opacity: 1; }
-      100% {
-        transform: translate3d(var(--x1), var(--y1), 0) scale(1.2) rotate(var(--rot));
-        opacity: 0;
-      }
+      0%   { transform: translate3d(var(--x0), var(--y0), 0) scale(0.35) rotate(0deg); opacity: 0; }
+      18%  { opacity: 1; }
+      100% { transform: translate3d(var(--x1), var(--y1), 0) scale(1.2) rotate(var(--rot)); opacity: 0; }
     }
 
-    /* ═══ HEARTBEAT FULL-SCREEN PULSE WAVE ═══ */
+    /* Heartbeat Pulse Wave */
     .pulse-wave-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 75;
-      pointer-events: none;
-      opacity: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: fixed; inset: 0; z-index: 75; pointer-events: none; opacity: 0;
+      display: flex; align-items: center; justify-content: center;
       background: radial-gradient(circle at center, rgba(236, 72, 153, 0.22), rgba(139, 92, 246, 0.12) 45%, transparent 72%);
       will-change: opacity, transform;
     }
-    .pulse-wave-overlay.active {
-      animation: pulseWash 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .pulse-wave-overlay.active { animation: pulseWash 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes pulseWash {
-      0%   { opacity: 0; transform: scale(0.9); }
-      25%  { opacity: 1; transform: scale(1.02); }
-      55%  { opacity: 0.75; transform: scale(0.99); }
-      100% { opacity: 0; transform: scale(1.08); }
+      0% { opacity: 0; transform: scale(0.9); } 25% { opacity: 1; transform: scale(1.02); }
+      55% { opacity: 0.75; transform: scale(0.99); } 100% { opacity: 0; transform: scale(1.08); }
     }
     .pulse-ring {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      border: 2px solid rgba(244, 114, 182, 0.65);
-      box-shadow: 0 0 42px rgba(236, 72, 153, 0.45);
-      will-change: transform, opacity;
-      animation: ringExpand 1.4s ease-out infinite;
+      width: 110px; height: 110px; border-radius: 50%;
+      border: 2px solid rgba(244, 114, 182, 0.65); box-shadow: 0 0 42px rgba(236, 72, 153, 0.45);
+      will-change: transform, opacity; animation: ringExpand 1.4s ease-out infinite;
     }
-    @keyframes ringExpand {
-      0%   { transform: scale(0.5); opacity: 0.9; }
-      100% { transform: scale(3.6); opacity: 0; }
-    }
+    @keyframes ringExpand { 0% { transform: scale(0.5); opacity: 0.9; } 100% { transform: scale(3.6); opacity: 0; } }
 
-    /* ═══ AUTH GATE & POST-LOGIN WELCOME VEIL ═══ */
+    /* Auth Gate & Welcome Veil */
     .gate-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: #000000;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      text-align: center;
-      padding: 24px;
+      position: fixed; inset: 0; z-index: 120; background: #000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; text-align: center; padding: 24px;
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
     }
-    .gate-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
+    .gate-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .gate-orb {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
+      width: 72px; height: 72px; border-radius: 50%;
       background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      color: #fff;
-      box-shadow: 0 0 44px rgba(168, 85, 247, 0.5);
-      animation: orbBreath 2.4s ease-in-out infinite;
+      display: flex; align-items: center; justify-content: center; font-size: 28px; color: #fff;
+      box-shadow: 0 0 44px rgba(168, 85, 247, 0.5); animation: orbBreath 2.4s ease-in-out infinite;
     }
-    @keyframes orbBreath {
-      0%, 100% { transform: scale(1); }
-      50%      { transform: scale(1.07); }
-    }
-
+    @keyframes orbBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
     .gate-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.4px;
-      background: linear-gradient(135deg, #ffffff 15%, #e9d5ff 60%, #fbcfe8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.4px;
+      background: linear-gradient(135deg, #fff 15%, #e9d5ff 60%, #fbcfe8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      opacity: 0; transform: translateY(10px); transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .gate-title.show { opacity: 1; transform: translateY(0); }
+    .gate-sub { font-size: 13px; color: #a1a1aa; letter-spacing: 0.4px; }
 
-    .gate-sub {
-      font-size: 13px;
-      color: #a1a1aa;
-      letter-spacing: 0.4px;
-    }
-
-    /* ═══ APP SHELL ═══ */
-    .app-wrap {
-      position: relative;
-      z-index: 2;
-      height: 100%;
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-    }
-
+    /* App Shell */
+    .app-wrap { position: relative; z-index: 2; height: 100%; width: 100%; display: flex; justify-content: center; align-items: center; padding: 16px; }
     .chat-shell {
-      width: 100%;
-      max-width: 780px;
-      height: 100%;
-      background: var(--bg-shell);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      position: relative;
+      width: 100%; max-width: 780px; height: 100%;
+      background: var(--bg-shell); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 26px;
+      display: flex; flex-direction: column; overflow: hidden; position: relative;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
-      transition: background 0.35s ease, border-color 0.25s ease;
     }
 
-    /* ═══ HEADER ═══ */
+    /* Header */
     .chat-header {
-      padding: 14px 20px;
-      background: var(--bg-header);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      z-index: 20;
+      padding: 13px 18px; background: var(--bg-header); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 20;
     }
-
-    .peer-profile {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      min-width: 0;
-    }
-
+    .peer-profile { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .avatar-ring {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      padding: 2.5px;
+      width: 44px; height: 44px; border-radius: 50%; padding: 2.5px; flex-shrink: 0; position: relative;
       background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-      position: relative;
-      flex-shrink: 0;
       box-shadow: 0 0 16px rgba(225, 48, 108, 0.25);
     }
-
     .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: var(--bg-app);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-primary);
-      border: 2px solid var(--bg-app);
+      width: 100%; height: 100%; border-radius: 50%; background: var(--bg-app);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800;
+      color: var(--text-primary); border: 2px solid var(--bg-app);
     }
-
     .status-dot {
-      position: absolute;
-      bottom: 1px;
-      right: 1px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--text-dim);
-      border: 2.5px solid var(--bg-app);
-      transition: background 0.3s ease, box-shadow 0.3s ease;
+      position: absolute; bottom: 1px; right: 1px; width: 12px; height: 12px; border-radius: 50%;
+      background: var(--text-dim); border: 2.5px solid var(--bg-app); transition: background 0.3s ease;
     }
-    .status-dot.online {
-      background: var(--online-green);
-      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
-    }
+    .status-dot.online { background: var(--online-green); box-shadow: 0 0 10px rgba(34, 197, 94, 0.7); }
 
     .peer-info { min-width: 0; }
-    .peer-name-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
+    .peer-name-row { display: flex; align-items: center; gap: 7px; }
     .peer-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .peer-tag {
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
+      font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(236, 72, 153, 0.16));
-      color: var(--accent-pink);
-      white-space: nowrap;
+      color: var(--accent-pink); white-space: nowrap;
     }
-    .peer-status {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 1px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .peer-status { font-size: 12px; color: var(--text-secondary); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
+    /* Ping Online Pill Button (Visible ONLY on peer side) */
+    .ping-online-btn {
+      display: none; align-items: center; gap: 6px; height: 34px; padding: 0 13px;
+      border-radius: 999px; border: 1px solid rgba(244, 114, 182, 0.45);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(236, 72, 153, 0.24));
+      color: var(--text-primary); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; box-shadow: 0 4px 14px rgba(236, 72, 153, 0.22);
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
+    .ping-online-btn.visible { display: inline-flex; }
+    .ping-online-btn:hover:not(:disabled) { transform: scale(1.05); }
+    .ping-online-btn:active:not(:disabled) { transform: scale(0.95); }
+    .ping-online-btn:disabled { opacity: 0.72; cursor: default; }
+    .ping-online-btn.sent { background: rgba(34, 197, 94, 0.22); border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
+    .ping-online-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-primary);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      width: 36px; height: 36px; border-radius: 50%; border: none; background: transparent;
+      color: var(--text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center;
+      position: relative; transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
     }
-    .icon-btn:hover {
-      background: var(--bg-hover);
-      transform: scale(1.07);
-    }
+    .icon-btn:hover { background: var(--bg-hover); transform: scale(1.07); }
     .icon-btn:active { transform: scale(0.94); }
-    .icon-btn svg {
-      width: 19px;
-      height: 19px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .icon-btn.danger:hover {
-      color: #f43f5e;
-      background: rgba(244, 63, 94, 0.12);
-    }
+    .icon-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-btn.danger:hover { color: #f43f5e; background: rgba(244, 63, 94, 0.12); }
+    .icon-btn.notify-active { color: var(--online-green); }
+    .icon-btn.notify-off { color: #fbbf24; }
 
-    /* ═══ LIVE REACTION / PULSE NOTIFICATION TOAST ═══ */
+    /* One-Tap Chrome Alert Enable Bar (Visible ONLY to receiver when permission isn't granted) */
+    .alert-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 18px; background: linear-gradient(90deg, rgba(139, 92, 246, 0.18), rgba(236, 72, 153, 0.16));
+      border-bottom: 1px solid rgba(192, 132, 252, 0.25); font-size: 12.5px; color: var(--text-primary);
+    }
+    .alert-banner.show { display: flex; }
+    .alert-banner-btn {
+      padding: 6px 13px; border-radius: 999px; border: none; background: var(--sent-grad);
+      color: #fff; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .alert-banner-btn:hover { filter: brightness(1.08); }
+
+    /* Live Toast */
     .live-toast {
-      position: absolute;
-      top: 78px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-18px) scale(0.92);
-      z-index: 45;
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: var(--bg-pill);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-float);
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      max-width: calc(100% - 32px);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.34s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.3s ease;
+      position: absolute; top: 76px; left: 50%; transform: translateX(-50%) translateY(-18px) scale(0.92);
+      z-index: 45; padding: 9px 16px; border-radius: 999px; background: var(--bg-pill);
+      border: 1px solid var(--border-strong); box-shadow: var(--shadow-float);
+      font-size: 12.5px; font-weight: 500; color: var(--text-primary);
+      max-width: calc(100% - 32px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      opacity: 0; pointer-events: none; transition: transform 0.34s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.3s ease;
     }
-    .live-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
-    }
+    .live-toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 
-    /* ═══ MESSAGE FEED ═══ */
+    /* Message Feed */
     .chat-feed {
-      flex: 1;
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding: 18px 18px 20px;
-      display: flex;
-      flex-direction: column;
-      scroll-behavior: smooth;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(168, 85, 247, 0.28) transparent;
+      flex: 1; overflow-y: auto; overflow-x: hidden; padding: 18px 18px 20px;
+      display: flex; flex-direction: column; scroll-behavior: smooth;
+      scrollbar-width: thin; scrollbar-color: rgba(168, 85, 247, 0.28) transparent;
     }
     .chat-feed::-webkit-scrollbar { width: 5px; }
-    .chat-feed::-webkit-scrollbar-thumb {
-      background: rgba(168, 85, 247, 0.25);
-      border-radius: 999px;
-    }
+    .chat-feed::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.25); border-radius: 999px; }
 
-    .feed-intro {
-      text-align: center;
-      padding: 22px 16px 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
+    .feed-intro { text-align: center; padding: 20px 16px 26px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .feed-intro-avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: var(--sent-grad);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 26px;
-      font-weight: 800;
-      color: #fff;
+      width: 66px; height: 66px; border-radius: 50%; background: var(--sent-grad);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; color: #fff;
       box-shadow: 0 10px 28px var(--sent-glow);
     }
-    .feed-intro h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-    }
-    .feed-intro p {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      max-width: 280px;
-      line-height: 1.45;
-    }
+    .feed-intro h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700; }
+    .feed-intro p { font-size: 12.5px; color: var(--text-secondary); max-width: 280px; line-height: 1.45; }
+    .date-divider { text-align: center; margin: 16px 0 12px; font-size: 11px; font-weight: 600; color: var(--text-dim); }
 
-    .date-divider {
-      text-align: center;
-      margin: 16px 0 12px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-dim);
-      letter-spacing: 0.4px;
-    }
-
-    /* ═══ MESSAGE ROWS & INSTAGRAM BUBBLE GROUPING ═══ */
-    .msg-row {
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 10px;
-      position: relative;
-      max-width: 100%;
-    }
+    /* Message Bubbles */
+    .msg-row { display: flex; flex-direction: column; margin-bottom: 10px; position: relative; max-width: 100%; }
     .msg-row.grouped { margin-top: -6px; }
     .msg-row.has-reactions { margin-bottom: 22px; }
     .msg-row.mine { align-items: flex-end; }
     .msg-row.theirs { align-items: flex-start; }
+    .msg-row.animate-in { animation: msgPopIn 0.3s cubic-bezier(0.22, 1.28, 0.36, 1) both; }
+    @keyframes msgPopIn { 0% { opacity: 0; transform: translateY(12px) scale(0.94); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    .msg-row.highlight-flash .msg-bubble { box-shadow: 0 0 0 3px var(--accent-pink), 0 0 24px rgba(236, 72, 153, 0.45); }
+    .msg-row.is-editing-target .msg-bubble { box-shadow: 0 0 0 2.5px var(--accent-edit), 0 0 20px rgba(56, 189, 248, 0.35); }
 
-    .msg-row.animate-in {
-      animation: msgPopIn 0.32s cubic-bezier(0.22, 1.28, 0.36, 1) both;
-    }
-    @keyframes msgPopIn {
-      0%   { opacity: 0; transform: translateY(12px) scale(0.94); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .msg-row.highlight-flash .msg-bubble {
-      box-shadow: 0 0 0 3px var(--accent-pink), 0 0 24px rgba(236, 72, 153, 0.45);
-    }
-
-    .msg-row.is-editing-target .msg-bubble {
-      box-shadow: 0 0 0 2.5px var(--accent-edit), 0 0 20px rgba(56, 189, 248, 0.35);
-    }
-
-    /* Quoted Reply Snippet */
     .reply-quote {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      padding: 6px 12px;
-      margin-bottom: 4px;
-      border-radius: 14px;
-      background: var(--bg-hover);
-      border-left: 2.5px solid var(--accent);
-      max-width: 72%;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 11.5px; color: var(--text-secondary); padding: 6px 12px; margin-bottom: 4px;
+      border-radius: 14px; background: var(--bg-hover); border-left: 2.5px solid var(--accent);
+      max-width: 72%; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .reply-quote strong { color: var(--text-primary); font-weight: 600; margin-right: 4px; }
 
-    .bubble-line {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      max-width: 84%;
-      position: relative;
-    }
+    .bubble-line { display: flex; align-items: center; gap: 8px; max-width: 84%; position: relative; }
     .msg-row.mine .bubble-line { flex-direction: row-reverse; }
 
     .msg-bubble {
-      position: relative;
-      padding: 10px 15px;
-      border-radius: 22px;
-      font-size: 14.5px;
-      line-height: 1.45;
-      word-wrap: break-word;
-      overflow-wrap: anywhere;
-      cursor: pointer;
-      user-select: text;
-      touch-action: manipulation;
-      transition: transform 0.16s ease, box-shadow 0.22s ease;
+      position: relative; padding: 10px 15px; border-radius: 22px; font-size: 14.5px; line-height: 1.45;
+      word-wrap: break-word; overflow-wrap: anywhere; cursor: pointer; user-select: text;
+      touch-action: manipulation; transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
     .msg-bubble:active { transform: scale(0.97); }
-
-    .msg-row.mine .msg-bubble {
-      background: var(--sent-grad);
-      color: #ffffff;
-      box-shadow: 0 6px 20px -6px var(--sent-glow);
-      border-bottom-right-radius: 6px;
-    }
+    .msg-row.mine .msg-bubble { background: var(--sent-grad); color: #fff; box-shadow: 0 6px 20px -6px var(--sent-glow); border-bottom-right-radius: 6px; }
     .msg-row.mine.grouped .msg-bubble { border-top-right-radius: 6px; }
-
-    .msg-row.theirs .msg-bubble {
-      background: var(--bg-received);
-      color: var(--text-primary);
-      border-bottom-left-radius: 6px;
-    }
+    .msg-row.theirs .msg-bubble { background: var(--bg-received); color: var(--text-primary); border-bottom-left-radius: 6px; }
     .msg-row.theirs.grouped .msg-bubble { border-top-left-radius: 6px; }
 
-    /* Soft-Deleted Message Trace Bubble */
     .msg-bubble.deleted-bubble {
-      background: var(--bg-deleted) !important;
-      color: var(--text-dim) !important;
-      border: 1px dashed var(--border-strong);
-      box-shadow: none !important;
-      font-style: italic;
-      font-size: 13px;
-      padding: 9px 14px;
-      cursor: default;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      user-select: none;
+      background: var(--bg-deleted) !important; color: var(--text-dim) !important;
+      border: 1px dashed var(--border-strong); box-shadow: none !important;
+      font-style: italic; font-size: 13px; padding: 9px 14px; cursor: default;
+      display: inline-flex; align-items: center; gap: 7px; user-select: none;
     }
     .msg-bubble.deleted-bubble:active { transform: none; }
-    .msg-bubble.deleted-bubble svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      opacity: 0.7;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+    .msg-bubble.deleted-bubble svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.7; fill: none; stroke: currentColor; stroke-width: 2; }
 
-    /* Jumbo Emoji-Only Bubble */
-    .msg-bubble.jumbo-emoji {
-      background: transparent !important;
-      box-shadow: none !important;
-      padding: 4px 6px;
-      font-size: 38px;
-      line-height: 1.15;
-      animation: jumboBounce 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
-    }
-    @keyframes jumboBounce {
-      0%   { transform: scale(0.55) rotate(-5deg); }
-      60%  { transform: scale(1.14) rotate(2deg); }
-      100% { transform: scale(1) rotate(0); }
-    }
+    .msg-bubble.jumbo-emoji { background: transparent !important; box-shadow: none !important; padding: 4px 6px; font-size: 38px; line-height: 1.15; }
 
-    /* Double-Tap Burst Heart on Bubble */
     .burst-heart {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%) scale(0);
-      font-size: 40px;
-      pointer-events: none;
-      z-index: 25;
-      will-change: transform, opacity;
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0);
+      font-size: 40px; pointer-events: none; z-index: 25; will-change: transform, opacity;
       animation: heartBurstPop 0.65s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
     }
     @keyframes heartBurstPop {
-      0%   { transform: translate(-50%, -50%) scale(0) rotate(-12deg); opacity: 0; }
-      35%  { transform: translate(-50%, -65%) scale(1.3) rotate(6deg); opacity: 1; }
+      0% { transform: translate(-50%, -50%) scale(0) rotate(-12deg); opacity: 0; }
+      35% { transform: translate(-50%, -65%) scale(1.3) rotate(6deg); opacity: 1; }
       100% { transform: translate(-50%, -115%) scale(0.75); opacity: 0; }
     }
 
-    /* Hover / Quick Action Buttons beside Bubble */
-    .msg-actions {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      opacity: 0;
-      transform: scale(0.92);
-      transition: opacity 0.18s ease, transform 0.18s ease;
-      flex-shrink: 0;
-    }
-    .msg-row:hover .msg-actions,
-    .msg-row.actions-open .msg-actions {
-      opacity: 1;
-      transform: scale(1);
-    }
-
+    /* Quick Actions beside Bubble */
+    .msg-actions { display: flex; align-items: center; gap: 2px; opacity: 0; transform: scale(0.92); transition: opacity 0.18s ease, transform 0.18s ease; flex-shrink: 0; }
+    .msg-row:hover .msg-actions, .msg-row.actions-open .msg-actions { opacity: 1; transform: scale(1); }
     .act-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--text-dim);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
+      width: 28px; height: 28px; border-radius: 50%; border: none; background: transparent;
+      color: var(--text-dim); cursor: pointer; display: flex; align-items: center; justify-content: center;
       transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
     }
-    .act-btn:hover {
-      background: var(--bg-hover);
-      color: var(--text-primary);
-      transform: scale(1.12);
-    }
+    .act-btn:hover { background: var(--bg-hover); color: var(--text-primary); transform: scale(1.12); }
     .act-btn.edit:hover { color: var(--accent-edit); }
-    .act-btn.del:hover  { color: #f43f5e; }
-    .act-btn svg {
-      width: 15px;
-      height: 15px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+    .act-btn.del:hover { color: #f43f5e; }
+    .act-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* ═══ EXPANDABLE INSTAGRAM REACTION PICKER PILL ═══ */
+    /* Expandable Reaction Picker */
     .react-picker {
-      position: absolute;
-      bottom: calc(100% + 8px);
-      z-index: 50;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 22px;
-      background: var(--bg-pill);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-float);
-      max-width: min(336px, calc(100vw - 24px));
+      position: absolute; bottom: calc(100% + 8px); z-index: 50;
+      display: flex; flex-direction: column; gap: 6px; padding: 6px 10px;
+      border-radius: 22px; background: var(--bg-pill); border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-float); max-width: min(336px, calc(100vw - 24px));
       animation: pickerSpring 0.24s cubic-bezier(0.22, 1.4, 0.36, 1) both;
     }
-    .react-picker.open-below {
-      bottom: auto;
-      top: calc(100% + 8px);
-    }
+    .react-picker.open-below { bottom: auto; top: calc(100% + 8px); }
     .msg-row.mine .react-picker { right: 0; }
     .msg-row.theirs .react-picker { left: 0; }
-    @keyframes pickerSpring {
-      0%   { opacity: 0; transform: translateY(6px) scale(0.84); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .react-quick-row {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-    }
-
+    @keyframes pickerSpring { 0% { opacity: 0; transform: translateY(6px) scale(0.84); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    .react-quick-row { display: flex; align-items: center; gap: 3px; }
     .react-more-grid {
-      display: none;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 3px;
-      padding-top: 6px;
-      border-top: 1px solid var(--border);
-      max-height: 168px;
-      overflow-y: auto;
-      scrollbar-width: thin;
+      display: none; grid-template-columns: repeat(8, 1fr); gap: 3px;
+      padding-top: 6px; border-top: 1px solid var(--border); max-height: 168px; overflow-y: auto; scrollbar-width: thin;
     }
     .react-picker.expanded .react-more-grid { display: grid; }
-
     .react-opt {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      font-size: 19px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 34px; height: 34px; border-radius: 50%; border: none; background: transparent;
+      font-size: 19px; cursor: pointer; display: flex; align-items: center; justify-content: center;
       transition: transform 0.16s cubic-bezier(0.22, 1.5, 0.36, 1), background 0.14s;
     }
-    .react-opt:hover {
-      transform: scale(1.36) translateY(-3px);
-      background: var(--bg-hover);
-    }
-    .react-opt.selected {
-      background: rgba(168, 85, 247, 0.25);
-      transform: scale(1.1);
-    }
-    .react-opt.more-toggle {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      background: var(--bg-hover);
-    }
-    .react-opt.more-toggle:hover {
-      transform: scale(1.12);
-      color: var(--text-primary);
-    }
+    .react-opt:hover { transform: scale(1.36) translateY(-3px); background: var(--bg-hover); }
+    .react-opt.selected { background: rgba(168, 85, 247, 0.25); transform: scale(1.1); }
+    .react-opt.more-toggle { font-size: 16px; font-weight: 700; color: var(--text-secondary); background: var(--bg-hover); }
 
-    /* Attached Reaction Badges on Corner of Bubble */
-    .reaction-strip {
-      position: absolute;
-      bottom: -15px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      z-index: 5;
-    }
+    /* Reaction Badges */
+    .reaction-strip { position: absolute; bottom: -15px; display: flex; align-items: center; gap: 4px; z-index: 5; }
     .msg-row.mine .reaction-strip { right: 10px; }
     .msg-row.theirs .reaction-strip { left: 10px; }
-
     .reaction-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--bg-pill);
-      border: 1.5px solid var(--bg-app);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
-      font-size: 13px;
-      cursor: pointer;
-      animation: badgePop 0.3s cubic-bezier(0.22, 1.5, 0.36, 1);
-      transition: transform 0.15s ease;
+      display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px;
+      background: var(--bg-pill); border: 1.5px solid var(--bg-app); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+      font-size: 13px; cursor: pointer; animation: badgePop 0.3s cubic-bezier(0.22, 1.5, 0.36, 1);
     }
     .reaction-badge:hover { transform: scale(1.15); }
-    .reaction-badge .r-who {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-    @keyframes badgePop {
-      0%   { transform: scale(0); }
-      70%  { transform: scale(1.22); }
-      100% { transform: scale(1); }
-    }
+    .reaction-badge .r-who { font-size: 10px; font-weight: 600; color: var(--text-secondary); }
+    @keyframes badgePop { 0% { transform: scale(0); } 70% { transform: scale(1.22); } 100% { transform: scale(1); } }
 
-    /* Meta Footer under Bubble (Edited Sign + Time + Seen) */
-    .msg-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 4px;
-      padding: 0 4px;
-      font-size: 10.5px;
-      color: var(--text-dim);
-    }
+    .msg-meta { display: flex; align-items: center; gap: 6px; margin-top: 4px; padding: 0 4px; font-size: 10.5px; color: var(--text-dim); }
     .msg-row.has-reactions .msg-meta { margin-top: 16px; }
+    .edited-badge { font-size: 10px; font-weight: 600; color: var(--accent-edit); background: rgba(56, 189, 248, 0.12); padding: 1px 6px; border-radius: 999px; }
+    .seen-label { font-weight: 600; color: var(--accent); }
 
-    .edited-badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--accent-edit);
-      background: rgba(56, 189, 248, 0.12);
-      padding: 1px 6px;
-      border-radius: 999px;
-      letter-spacing: 0.2px;
-    }
-
-    .seen-label {
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    /* ═══ TYPING INDICATOR ═══ */
-    .typing-row {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      margin: 4px 0 8px;
-    }
+    /* Typing Indicator */
+    .typing-row { display: none; align-items: center; gap: 8px; margin: 4px 0 8px; }
     .typing-row.show { display: flex; }
-
-    .typing-bubble {
-      padding: 12px 16px;
-      border-radius: 22px;
-      border-bottom-left-radius: 6px;
-      background: var(--bg-received);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .typing-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--text-secondary);
-      animation: igDotBounce 1.3s ease-in-out infinite;
-    }
+    .typing-bubble { padding: 12px 16px; border-radius: 22px; border-bottom-left-radius: 6px; background: var(--bg-received); display: flex; align-items: center; gap: 5px; }
+    .typing-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-secondary); animation: igDotBounce 1.3s ease-in-out infinite; }
     .typing-dot:nth-child(2) { animation-delay: 0.16s; }
     .typing-dot:nth-child(3) { animation-delay: 0.32s; }
-    @keyframes igDotBounce {
-      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
-      30%           { transform: translateY(-5px); opacity: 1; }
-    }
+    @keyframes igDotBounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-5px); opacity: 1; } }
 
-    /* Scroll-to-Bottom Pill */
     .scroll-pill {
-      position: absolute;
-      bottom: 92px;
-      left: 50%;
-      transform: translateX(-50%) translateY(14px);
-      z-index: 30;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-pill);
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: var(--shadow-float);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.22s ease, opacity 0.22s ease;
+      position: absolute; bottom: 92px; left: 50%; transform: translateX(-50%) translateY(14px); z-index: 30;
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-pill);
+      color: var(--text-primary); font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-float);
+      opacity: 0; pointer-events: none; transition: transform 0.22s ease, opacity 0.22s ease;
     }
-    .scroll-pill.show {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
-    }
+    .scroll-pill.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
 
-    /* ═══ REPLY & EDIT MODE BANNER ═══ */
-    .mode-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 18px;
-      background: var(--bg-header);
-      border-top: 1px solid var(--border);
-    }
+    /* Mode Bar & Emoji Tray */
+    .mode-bar { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px; background: var(--bg-header); border-top: 1px solid var(--border); }
     .mode-bar.show { display: flex; }
-
-    .mode-bar-info {
-      min-width: 0;
-      border-left: 3px solid var(--accent-pink);
-      padding-left: 10px;
-    }
+    .mode-bar-info { min-width: 0; border-left: 3px solid var(--accent-pink); padding-left: 10px; }
     .mode-bar.edit-mode .mode-bar-info { border-left-color: var(--accent-edit); }
-
     .mode-bar-title { font-size: 11.5px; font-weight: 600; color: var(--accent-pink); }
     .mode-bar.edit-mode .mode-bar-title { color: var(--accent-edit); }
+    .mode-bar-text { font-size: 12.5px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .mode-bar-text {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Quick Emoji Tray */
-    .emoji-tray {
-      display: none;
-      padding: 10px 14px;
-      background: var(--bg-header);
-      border-top: 1px solid var(--border);
-      gap: 5px;
-      flex-wrap: wrap;
-      justify-content: center;
-      max-height: 132px;
-      overflow-y: auto;
-    }
+    .emoji-tray { display: none; padding: 10px 14px; background: var(--bg-header); border-top: 1px solid var(--border); gap: 5px; flex-wrap: wrap; justify-content: center; max-height: 132px; overflow-y: auto; }
     .emoji-tray.show { display: flex; }
-    .tray-emoji {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: none;
-      background: transparent;
-      font-size: 21px;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.14s;
-    }
-    .tray-emoji:hover {
-      background: var(--bg-hover);
-      transform: scale(1.24);
-    }
+    .tray-emoji { width: 36px; height: 36px; border-radius: 10px; border: none; background: transparent; font-size: 21px; cursor: pointer; transition: transform 0.15s ease, background 0.14s; }
+    .tray-emoji:hover { background: var(--bg-hover); transform: scale(1.24); }
 
-    /* ═══ COMPOSER BAR ═══ */
-    .composer-wrap {
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-      background: var(--bg-composer);
-      border-top: 1px solid var(--border);
-      z-index: 20;
-    }
-
-    .composer-pill {
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      padding: 6px 8px 6px 10px;
-      border-radius: 28px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      transition: border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-    .composer-pill:focus-within {
-      border-color: rgba(168, 85, 247, 0.55);
-      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.14);
-    }
-    .composer-pill.editing {
-      border-color: rgba(56, 189, 248, 0.6);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
-    }
-
-    .comp-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
-    }
-    .comp-btn:hover {
-      color: var(--text-primary);
-      background: var(--bg-hover);
-      transform: scale(1.1);
-    }
+    /* Composer */
+    .composer-wrap { padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--bg-composer); border-top: 1px solid var(--border); z-index: 20; }
+    .composer-pill { display: flex; align-items: flex-end; gap: 8px; padding: 6px 8px 6px 10px; border-radius: 28px; background: var(--bg-input); border: 1px solid var(--border); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .composer-pill:focus-within { border-color: rgba(168, 85, 247, 0.55); box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.14); }
+    .composer-pill.editing { border-color: rgba(56, 189, 248, 0.6); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14); }
+    .comp-btn { width: 36px; height: 36px; border-radius: 50%; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease; }
+    .comp-btn:hover { color: var(--text-primary); background: var(--bg-hover); transform: scale(1.1); }
     .comp-btn.pulse-btn { color: var(--accent-pink); }
-    .comp-btn.pulse-btn:hover {
-      background: rgba(236, 72, 153, 0.14);
-      transform: scale(1.16);
-    }
-    .comp-btn svg {
-      width: 20px;
-      height: 20px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+    .comp-btn.pulse-btn:hover { background: rgba(236, 72, 153, 0.14); transform: scale(1.16); }
+    .comp-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
-    #msgInput {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 16px;
-      line-height: 1.4;
-      padding: 7px 4px;
-      max-height: 112px;
-      resize: none;
-      outline: none;
-    }
+    #msgInput { flex: 1; background: transparent; border: none; color: var(--text-primary); font-family: inherit; font-size: 16px; line-height: 1.4; padding: 7px 4px; max-height: 112px; resize: none; outline: none; }
     #msgInput::placeholder { color: var(--text-dim); font-size: 14.5px; }
 
-    .send-action {
-      height: 36px;
-      min-width: 36px;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      background: transparent;
-      color: var(--accent-pink);
-      flex-shrink: 0;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
+    .send-action { height: 36px; min-width: 36px; padding: 0 10px; border-radius: 999px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 20px; background: transparent; color: var(--accent-pink); flex-shrink: 0; transition: transform 0.2s ease, background 0.2s ease; }
     .send-action:hover { transform: scale(1.12); }
     .send-action:active { transform: scale(0.92); }
-    .send-action.has-text {
-      background: var(--sent-grad);
-      color: #ffffff;
-      padding: 0 16px;
-      font-size: 13.5px;
-      font-weight: 700;
-      box-shadow: 0 6px 16px var(--sent-glow);
-    }
-    .send-action.save-mode {
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #ffffff;
-      padding: 0 16px;
-      font-size: 13.5px;
-      font-weight: 700;
-      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.3);
-    }
+    .send-action.has-text { background: var(--sent-grad); color: #fff; padding: 0 16px; font-size: 13.5px; font-weight: 700; box-shadow: 0 6px 16px var(--sent-glow); }
+    .send-action.save-mode { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; padding: 0 16px; font-size: 13.5px; font-weight: 700; }
 
-    /* ═══ MOBILE FULL-BLEED APP FEEL ═══ */
     @media (max-width: 640px) {
       .app-wrap { padding: 0; }
-      .chat-shell {
-        max-width: 100%;
-        border-radius: 0;
-        border: none;
-      }
-      .chat-header { padding: 12px 14px; }
+      .chat-shell { max-width: 100%; border-radius: 0; border: none; }
+      .chat-header { padding: 11px 12px; }
       .chat-feed { padding: 14px 12px 18px; }
       .bubble-line { max-width: 90%; }
       .msg-actions { opacity: 0.72; transform: scale(1); }
@@ -1092,18 +445,17 @@
   <div class="pulse-wave-overlay" id="pulseOverlay"><div class="pulse-ring"></div></div>
   <div id="fxLayer"></div>
 
-  <!-- POST-LOGIN WELCOME / AUTH GATE -->
+  <!-- POST-LOGIN WELCOME GATE -->
   <div class="gate-screen" id="gateScreen">
-    <div class="gate-orb" id="gateOrb">✦</div>
+    <div class="gate-orb">✦</div>
     <div class="gate-title" id="gateTitle"></div>
     <div class="gate-sub" id="gateSub">Verifying encrypted session...</div>
   </div>
 
-  <!-- MAIN CHAT APPLICATION -->
+  <!-- CHAT SHELL -->
   <div class="app-wrap">
     <div class="chat-shell">
 
-      <!-- HEADER -->
       <header class="chat-header">
         <div class="peer-profile">
           <div class="avatar-ring">
@@ -1120,52 +472,43 @@
         </div>
 
         <div class="header-actions">
-          <button class="icon-btn" id="soundToggle" title="Toggle subtle chimes" aria-label="Toggle sound">
-            <svg id="soundOnIcon" viewBox="0 0 24 24">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-            </svg>
-            <svg id="soundOffIcon" viewBox="0 0 24 24" style="display:none;">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <line x1="23" y1="9" x2="17" y2="15" />
-              <line x1="17" y1="9" x2="23" y2="15" />
-            </svg>
+          <!-- Peer "I'm Online" Ping Button (Hidden on receiver account) -->
+          <button class="ping-online-btn" id="pingOnlineBtn" title="Send an online alert">
+            <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="pingBtnLabel">I'm online</span>
           </button>
 
-          <button class="icon-btn" id="themeToggle" title="Switch Dark / Light theme" aria-label="Toggle theme">
-            <svg id="sunIcon" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="5" />
-              <line x1="12" y1="1" x2="12" y2="3" />
-              <line x1="12" y1="21" x2="12" y2="23" />
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-              <line x1="1" y1="12" x2="3" y2="12" />
-              <line x1="21" y1="12" x2="23" y2="12" />
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-            </svg>
-            <svg id="moonIcon" viewBox="0 0 24 24" style="display:none;">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-            </svg>
+          <!-- Receiver Chrome Notification Status / Test Bell (Hidden on peer account) -->
+          <button class="icon-btn" id="notifyBellBtn" style="display:none;" title="Chrome notifications" aria-label="Chrome notifications">
+            <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </button>
+
+          <button class="icon-btn" id="soundToggle" title="Toggle chimes" aria-label="Toggle sound">
+            <svg id="soundOnIcon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg id="soundOffIcon" viewBox="0 0 24 24" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+
+          <button class="icon-btn" id="themeToggle" title="Dark / Light theme" aria-label="Toggle theme">
+            <svg id="sunIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="moonIcon" viewBox="0 0 24 24" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
 
           <button class="icon-btn danger" id="logoutBtn" title="Sign out" aria-label="Sign out">
-            <svg viewBox="0 0 24 24">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-              <polyline points="16 17 21 12 16 7" />
-              <line x1="21" y1="12" x2="9" y2="12" />
-            </svg>
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
           </button>
         </div>
       </header>
 
-      <!-- LIVE REACTION / PULSE NOTIFICATION TOAST -->
+      <!-- ONE-TAP CHROME NOTIFICATION PERMISSION BAR (RECEIVER ONLY) -->
+      <div class="alert-banner" id="alertBanner">
+        <span>🔔 Enable Chrome notifications so you never miss a message</span>
+        <button class="alert-banner-btn" id="enableAlertsBtn">Allow</button>
+      </div>
+
       <div class="live-toast" id="liveToast"></div>
 
-      <!-- MESSAGE FEED -->
       <main class="chat-feed" id="chatFeed">
-        <div class="feed-intro" id="feedIntro">
+        <div class="feed-intro">
           <div class="feed-intro-avatar" id="introAvatar">✦</div>
           <h3 id="introName">Private Space</h3>
           <p id="introSubtitle">End-to-end private channel</p>
@@ -1173,60 +516,42 @@
         <div id="messagesList"></div>
         <div class="typing-row" id="typingRow">
           <div class="typing-bubble">
-            <span class="typing-dot"></span>
-            <span class="typing-dot"></span>
-            <span class="typing-dot"></span>
+            <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
           </div>
         </div>
       </main>
 
-      <!-- SCROLL TO LATEST -->
       <button class="scroll-pill" id="scrollPill">↓ New messages</button>
 
-      <!-- REPLY / EDIT MODE PREVIEW BAR -->
       <div class="mode-bar" id="modeBar">
         <div class="mode-bar-info">
           <div class="mode-bar-title" id="modeBarTitle">Replying</div>
           <div class="mode-bar-text" id="modeBarText"></div>
         </div>
         <button class="icon-btn" id="cancelModeBtn" aria-label="Cancel">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
-      <!-- QUICK EMOJI TRAY -->
       <div class="emoji-tray" id="emojiTray"></div>
 
-      <!-- COMPOSER -->
       <footer class="composer-wrap">
         <div class="composer-pill" id="composerPill">
-          <button class="comp-btn" id="emojiToggleBtn" title="Emojis" aria-label="Open emoji tray">
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-              <line x1="9" y1="9" x2="9.01" y2="9" />
-              <line x1="15" y1="9" x2="15.01" y2="9" />
-            </svg>
+          <button class="comp-btn" id="emojiToggleBtn" title="Emojis" aria-label="Emojis">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
           </button>
-
-          <button class="comp-btn pulse-btn" id="pulseBtn" title="Send a live heartbeat wave" aria-label="Send pulse">
-            <svg viewBox="0 0 24 24">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-            </svg>
+          <button class="comp-btn pulse-btn" id="pulseBtn" title="Send heartbeat wave" aria-label="Send pulse">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </button>
-
           <textarea id="msgInput" rows="1" placeholder="Message..." autocomplete="off"></textarea>
-
           <button class="send-action" id="sendActionBtn" aria-label="Send">❤️</button>
         </div>
       </footer>
-
     </div>
   </div>
 
-  <!-- ═══ OPTIMIZED STARFIELD, GPU PARTICLE FX, AUDIO & THEME ENGINE ═══ -->
+  <!-- ═══ THEME, AUDIO, STARFIELD & GPU PARTICLE ENGINE ═══ -->
   <script>
-    /* 1. THEME SYSTEM (DARK DEFAULT) */
     const htmlEl = document.documentElement;
     const themeMeta = document.getElementById('themeMeta');
     const sunIcon = document.getElementById('sunIcon');
@@ -1244,12 +569,9 @@
       themeMeta.setAttribute('content', cachedIsDark ? '#000000' : '#ffffff');
     }
     applyTheme(localStorage.getItem('relay_theme') || 'dark');
+    document.getElementById('themeToggle').addEventListener('click', () => applyTheme(cachedIsDark ? 'light' : 'dark'));
 
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      applyTheme(cachedIsDark ? 'light' : 'dark');
-    });
-
-    /* 2. SUBTLE WEB AUDIO CHIMES */
+    /* Audio Chimes */
     let soundEnabled = localStorage.getItem('relay_sound') !== 'off';
     const soundOnIcon = document.getElementById('soundOnIcon');
     const soundOffIcon = document.getElementById('soundOffIcon');
@@ -1260,7 +582,6 @@
       soundOffIcon.style.display = soundEnabled ? 'none' : 'block';
     }
     syncSoundIcon();
-
     document.getElementById('soundToggle').addEventListener('click', () => {
       soundEnabled = !soundEnabled;
       localStorage.setItem('relay_sound', soundEnabled ? 'on' : 'off');
@@ -1275,96 +596,66 @@
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-
+        osc.connect(gain); gain.connect(audioCtx.destination);
         if (type === 'send') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
-          gain.gain.setValueAtTime(0.055, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.type = 'sine'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+          gain.gain.setValueAtTime(0.055, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
           osc.start(now); osc.stop(now + 0.12);
-        } else if (type === 'receive') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(660, now);
-          osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
-          gain.gain.setValueAtTime(0.06, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-          osc.start(now); osc.stop(now + 0.19);
+        } else if (type === 'receive' || type === 'ping') {
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(660, now); osc.frequency.exponentialRampToValueAtTime(990, now + 0.14);
+          gain.gain.setValueAtTime(type === 'ping' ? 0.11 : 0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now); osc.stop(now + 0.25);
         } else if (type === 'react') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(820, now);
-          osc.frequency.exponentialRampToValueAtTime(1180, now + 0.09);
-          gain.gain.setValueAtTime(0.05, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.type = 'sine'; osc.frequency.setValueAtTime(820, now); osc.frequency.exponentialRampToValueAtTime(1180, now + 0.09);
+          gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
           osc.start(now); osc.stop(now + 0.15);
         } else if (type === 'pulse') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.exponentialRampToValueAtTime(150, now + 0.25);
-          gain.gain.setValueAtTime(0.09, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.type = 'sine'; osc.frequency.setValueAtTime(220, now); osc.frequency.exponentialRampToValueAtTime(150, now + 0.25);
+          gain.gain.setValueAtTime(0.09, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
           osc.start(now); osc.stop(now + 0.36);
         }
       } catch (e) {}
     };
 
-    /* 3. LOW-CPU TWINKLING STARFIELD (CACHED COLOR + 28FPS CAP + TAB-PAUSE) */
+    /* Low-CPU Starfield */
     (function () {
       const cvs = document.getElementById('starCanvas');
       const ctx = cvs.getContext('2d');
       let w, h, stars = [], lastDraw = 0;
-
       function init() {
-        w = cvs.width = window.innerWidth;
-        h = cvs.height = window.innerHeight;
+        w = cvs.width = window.innerWidth; h = cvs.height = window.innerHeight;
         const count = Math.min(40, Math.floor((w * h) / 28000));
         stars = Array.from({ length: count }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: Math.random() * 1.35 + 0.35,
-          phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.035 + 0.014,
-          dy: -(Math.random() * 0.22 + 0.06)
+          x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.35 + 0.35,
+          phase: Math.random() * Math.PI * 2, speed: Math.random() * 0.035 + 0.014, dy: -(Math.random() * 0.22 + 0.06)
         }));
       }
       window.addEventListener('resize', init);
-
       function draw(ts) {
         requestAnimationFrame(draw);
         if (document.hidden || ts - lastDraw < 36) return;
         lastDraw = ts;
-
         ctx.clearRect(0, 0, w, h);
         const mult = cachedIsDark ? 0.68 : 0.28;
-
         for (let i = 0; i < stars.length; i++) {
-          const s = stars[i];
-          s.phase += s.speed;
-          s.y += s.dy;
+          const s = stars[i]; s.phase += s.speed; s.y += s.dy;
           if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
           const alpha = (0.18 + 0.52 * (0.5 + 0.5 * Math.sin(s.phase))) * mult;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${cachedStarRGB}, ${alpha.toFixed(2)})`;
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${cachedStarRGB}, ${alpha.toFixed(2)})`; ctx.fill();
         }
       }
-      init();
-      requestAnimationFrame(draw);
+      init(); requestAnimationFrame(draw);
     })();
 
-    /* 4. SILKY 60FPS GPU-ACCELERATED CSS PARTICLE ENGINE (NO PC LAG) */
+    /* GPU CSS Particle FX */
     (function () {
       const fxLayer = document.getElementById('fxLayer');
       let lastBurstMs = 0;
-
       window.launchMagicFX = function (kind) {
         const now = Date.now();
         if (now - lastBurstMs < 240) return;
         lastBurstMs = now;
-
         const sets = {
           hearts: ['❤️', '💖', '✨', '💕', '🫀', '💝'],
           kiss:   ['💋', '😘', '💖', '🩷', '✨'],
@@ -1375,53 +666,42 @@
         const glyphs = sets[kind] || sets.hearts;
         const isPulse = kind === 'pulse';
         const count = isPulse ? 16 : 12;
-        const w = window.innerWidth;
-        const h = window.innerHeight;
+        const w = window.innerWidth, h = window.innerHeight;
         const frag = document.createDocumentFragment();
-
         for (let i = 0; i < count; i++) {
           const el = document.createElement('span');
           el.className = 'fx-particle ' + (isPulse ? 'burst-out' : 'float-up');
           el.textContent = glyphs[i % glyphs.length];
           el.style.fontSize = (Math.random() * 12 + 19).toFixed(0) + 'px';
-
           if (isPulse) {
             const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
             const dist = Math.min(w, h) * (0.28 + Math.random() * 0.22);
-            el.style.setProperty('--x0', (w / 2) + 'px');
-            el.style.setProperty('--y0', (h / 2) + 'px');
+            el.style.setProperty('--x0', (w / 2) + 'px'); el.style.setProperty('--y0', (h / 2) + 'px');
             el.style.setProperty('--x1', (w / 2 + Math.cos(angle) * dist).toFixed(0) + 'px');
             el.style.setProperty('--y1', (h / 2 + Math.sin(angle) * dist).toFixed(0) + 'px');
             el.style.setProperty('--dur', (1.1 + Math.random() * 0.45).toFixed(2) + 's');
           } else {
             const startX = w * (0.14 + Math.random() * 0.72);
-            const driftX = (Math.random() - 0.5) * 110;
-            const startY = h - 30 + Math.random() * 45;
-            const endY = h * (0.12 + Math.random() * 0.3);
             el.style.setProperty('--x0', startX.toFixed(0) + 'px');
-            el.style.setProperty('--y0', startY.toFixed(0) + 'px');
-            el.style.setProperty('--x1', (startX + driftX).toFixed(0) + 'px');
-            el.style.setProperty('--y1', endY.toFixed(0) + 'px');
+            el.style.setProperty('--y0', (h - 30 + Math.random() * 45).toFixed(0) + 'px');
+            el.style.setProperty('--x1', (startX + (Math.random() - 0.5) * 110).toFixed(0) + 'px');
+            el.style.setProperty('--y1', (h * (0.12 + Math.random() * 0.3)).toFixed(0) + 'px');
             el.style.setProperty('--dur', (1.45 + Math.random() * 0.55).toFixed(2) + 's');
           }
-
           el.style.setProperty('--rot', ((Math.random() - 0.5) * 34).toFixed(0) + 'deg');
           el.style.animationDelay = (i * 0.035).toFixed(2) + 's';
           el.addEventListener('animationend', () => el.remove(), { once: true });
           frag.appendChild(el);
         }
-
         fxLayer.appendChild(frag);
       };
     })();
   </script>
 
-  <!-- ═══ ISOLATED FIREBASE CHAT ENGINE ═══ -->
+  <!-- ═══ FIREBASE CHAT + NATIVE CHROME NOTIFICATION ENGINE ═══ -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
-    import {
-      getAuth, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence
-    } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+    import { getAuth, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
     import {
       getFirestore, collection, doc, getDoc, addDoc, setDoc, updateDoc, deleteField,
       onSnapshot, query, orderBy, limitToLast, serverTimestamp
@@ -1436,22 +716,21 @@
       appId: "1:336463317198:web:357ef0c9a0b6f24e20e89f"
     };
 
+    /* ONLY this UID receives Chrome alerts; the other UID sees the "I'm online" ping button */
+    const NOTIFY_RECEIVER_UID = "544iJQ8DtGNuDqfyqUUoJEyZpni2";
+
     const app = initializeApp(relayFirebaseConfig, 'relayNode');
     const auth = getAuth(app);
     const db = getFirestore(app);
-
-    /* Ensure permanent local persistence until manual Sign Out */
     setPersistence(auth, browserLocalPersistence).catch(() => {});
 
-    /* EXPANDED INTIMATE & EXPRESSIVE REACTIONS */
     const QUICK_REACTIONS = ['❤️', '😘', '💋', '🥰', '🥺', '😂', '🔥'];
     const EXTRA_REACTIONS = [
       '😍', '🫀', '💖', '💕', '💝', '🫶', '🫂', '🤗',
       '🫠', '🤭', '😳', '🥹', '😭', '😮', '😢', '✨',
       '🌙', '🌹', '🦋', '🤍', '💘', '😈', '👀', '🙌',
-      '👍', '🎀', '💫', '❤️‍🔥', '💞', '💓', '😘', '💋'
+      '👍', '🎀', '💫', '❤️‍🔥', '💞', '💓'
     ];
-
     const QUICK_EMOJIS = [
       '❤️', '😘', '💋', '🫀', '💝', '🥰', '😍', '🥺',
       '🫂', '🫶', '🫠', '🥹', '✨', '🌙', '😂', '🔥',
@@ -1461,6 +740,8 @@
     let currentUid = null;
     let peerUid = null;
     let usersMap = {};
+    let baseDocTitle = 'Direct Node';
+    let unreadCount = 0;
     let replyState = null;
     let editState = null;
     let openPickerMsgId = null;
@@ -1468,12 +749,15 @@
     let bootStarted = false;
     let prevMsgs = new Map();
     let peerLastReadMs = 0;
+    let peerWasOnline = null;
+    let lastOnlineAlertMs = 0;
     let typingTimeout = null;
     let isCurrentlyTyping = false;
     const pageBootTime = Date.now();
     let lastPulseHandled = 0;
+    let lastPingHandled = 0;
+    let swReg = null;
 
-    /* DOM REFS */
     const gateScreen = document.getElementById('gateScreen');
     const gateTitle = document.getElementById('gateTitle');
     const gateSub = document.getElementById('gateSub');
@@ -1490,42 +774,132 @@
     const modeBarText = document.getElementById('modeBarText');
     const emojiTray = document.getElementById('emojiTray');
     const pulseOverlay = document.getElementById('pulseOverlay');
+    const alertBanner = document.getElementById('alertBanner');
+    const enableAlertsBtn = document.getElementById('enableAlertsBtn');
+    const notifyBellBtn = document.getElementById('notifyBellBtn');
+    const pingOnlineBtn = document.getElementById('pingOnlineBtn');
+    const pingBtnLabel = document.getElementById('pingBtnLabel');
+
+    const isReceiver = () => currentUid === NOTIFY_RECEIVER_UID;
+
+    /* ═══ NATIVE CHROME NOTIFICATION ENGINE (ONE-WAY FOR RECEIVER ONLY) ═══ */
+    async function initChromeNotifications() {
+      if (!isReceiver() || !('Notification' in window)) return;
+
+      /* Optional sw.js support so Android Chrome can also show system notifications */
+      if ('serviceWorker' in navigator) {
+        try { swReg = await navigator.serviceWorker.register('./sw.js'); } catch (e) {}
+      }
+
+      notifyBellBtn.style.display = 'flex';
+      syncNotificationUI();
+    }
+
+    function syncNotificationUI() {
+      if (!isReceiver() || !('Notification' in window)) return;
+      const perm = Notification.permission;
+      notifyBellBtn.classList.remove('notify-active', 'notify-off');
+
+      if (perm === 'granted') {
+        alertBanner.classList.remove('show');
+        notifyBellBtn.classList.add('notify-active');
+        notifyBellBtn.title = 'Chrome alerts ON (click to test)';
+      } else {
+        notifyBellBtn.classList.add('notify-off');
+        notifyBellBtn.title = 'Enable Chrome alerts';
+        if (perm === 'default') alertBanner.classList.add('show');
+        else alertBanner.classList.remove('show');
+      }
+    }
+
+    async function requestChromePermission() {
+      if (!('Notification' in window)) {
+        showToast('Browser does not support notifications');
+        return;
+      }
+      if (Notification.permission === 'denied') {
+        showToast('Blocked in Chrome settings — click lock icon in address bar to allow');
+        return;
+      }
+      const res = await Notification.requestPermission();
+      syncNotificationUI();
+      if (res === 'granted') {
+        fireChromeNotification('Alerts Active', 'You will get instant Chrome notifications here.', 'test-alert', true);
+      }
+    }
+
+    enableAlertsBtn.addEventListener('click', requestChromePermission);
+    notifyBellBtn.addEventListener('click', () => {
+      if (Notification.permission === 'granted') {
+        fireChromeNotification('Test Notification', 'Chrome alerts are working properly.', 'test-alert', true);
+      } else {
+        requestChromePermission();
+      }
+    });
+
+    async function fireChromeNotification(title, body, tag = 'msg', forceEvenIfFocused = false) {
+      if (!isReceiver() || !('Notification' in window)) return;
+
+      /* Update tab title badge whenever tab is hidden or unfocused */
+      if (document.hidden || !document.hasFocus()) {
+        unreadCount++;
+        document.title = `(${unreadCount}) ${title}`;
+      }
+
+      if (Notification.permission !== 'granted') return;
+      if (!forceEvenIfFocused && !document.hidden && document.hasFocus()) return;
+
+      const options = {
+        body,
+        icon: '/apple-touch-icon.png',
+        badge: '/favicon-32x32.png',
+        tag: `${tag}-${Date.now()}`,
+        renotify: true,
+        requireInteraction: true,
+        vibrate: [180, 90, 180]
+      };
+
+      try {
+        const reg = swReg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration());
+        if (reg && reg.showNotification) {
+          await reg.showNotification(title, options);
+          return;
+        }
+      } catch (e) {}
+
+      try {
+        const n = new Notification(title, options);
+        n.onclick = () => {
+          window.focus();
+          n.close();
+        };
+      } catch (e) {}
+    }
+
+    function clearUnreadTitle() {
+      unreadCount = 0;
+      document.title = baseDocTitle;
+    }
+    window.addEventListener('focus', clearUnreadTitle);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) clearUnreadTitle(); });
 
     /* BUILD QUICK EMOJI TRAY */
     QUICK_EMOJIS.forEach((em) => {
       const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'tray-emoji';
-      b.textContent = em;
-      b.addEventListener('click', () => {
-        msgInput.value += em;
-        updateComposerState();
-        msgInput.focus();
-      });
+      b.type = 'button'; b.className = 'tray-emoji'; b.textContent = em;
+      b.addEventListener('click', () => { msgInput.value += em; updateComposerState(); msgInput.focus(); });
       emojiTray.appendChild(b);
     });
-
-    document.getElementById('emojiToggleBtn').addEventListener('click', () => {
-      emojiTray.classList.toggle('show');
-    });
+    document.getElementById('emojiToggleBtn').addEventListener('click', () => emojiTray.classList.toggle('show'));
 
     function escapeHTML(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;')
-        .replace(/\n/g, '<br>');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;').replace(/\n/g, '<br>');
     }
-
     function isOnlyEmojis(str) {
-      const stripped = str.trim();
-      if (!stripped || stripped.length > 14) return false;
-      const withoutEmoji = stripped.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s]/gu, '');
-      return withoutEmoji.length === 0;
+      const s = str.trim();
+      if (!s || s.length > 14) return false;
+      return s.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s]/gu, '').length === 0;
     }
-
     function detectMagicFX(text) {
       if (/[💋😘]/.test(text)) return 'kiss';
       if (/[❤️💖💕💘🩷🫶🌹🫀💝🫂🥰😍💞💓]/.test(text)) return 'hearts';
@@ -1555,30 +929,21 @@
       if (!ts || !ts.toDate) return '';
       return ts.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
-
     function formatDateGroup(ts) {
       if (!ts || !ts.toDate) return 'Today';
-      const d = ts.toDate();
-      const today = new Date();
-      const yest = new Date();
+      const d = ts.toDate(), today = new Date(), yest = new Date();
       yest.setDate(today.getDate() - 1);
       if (d.toDateString() === today.toDateString()) return 'Today';
       if (d.toDateString() === yest.toDateString()) return 'Yesterday';
       return d.toLocaleDateString([], { day: 'numeric', month: 'short', year: d.getFullYear() !== today.getFullYear() ? 'numeric' : undefined });
     }
 
-    function isNearBottom() {
-      return chatFeed.scrollHeight - chatFeed.scrollTop - chatFeed.clientHeight < 130;
-    }
-
+    function isNearBottom() { return chatFeed.scrollHeight - chatFeed.scrollTop - chatFeed.clientHeight < 130; }
     function scrollToBottom(instant = false) {
       chatFeed.scrollTo({ top: chatFeed.scrollHeight, behavior: instant ? 'auto' : 'smooth' });
       scrollPill.classList.remove('show');
     }
-
-    chatFeed.addEventListener('scroll', () => {
-      if (isNearBottom()) scrollPill.classList.remove('show');
-    });
+    chatFeed.addEventListener('scroll', () => { if (isNearBottom()) scrollPill.classList.remove('show'); });
     scrollPill.addEventListener('click', () => scrollToBottom(false));
 
     function applyConfigToUI(cfg) {
@@ -1588,31 +953,27 @@
       if (cfg) {
         usersMap = cfg.users || {};
         if (cfg.roomSubtitle) roomSubtitle = cfg.roomSubtitle;
-
         const allUids = Object.keys(usersMap);
         peerUid = allUids.find((u) => u !== currentUid) || null;
-
         const myProfile = usersMap[currentUid] || {};
         const peerProfile = peerUid ? (usersMap[peerUid] || {}) : {};
-
         if (myProfile.welcome) welcomeLine = myProfile.welcome;
 
         const pName = peerProfile.name || 'Connected';
-        document.title = `✦ ${pName}`;
+        baseDocTitle = `✦ ${pName}`;
+        document.title = baseDocTitle;
         document.getElementById('peerName').textContent = pName;
         document.getElementById('peerInitial').textContent = pName.charAt(0).toUpperCase();
         document.getElementById('introAvatar').textContent = pName.charAt(0).toUpperCase();
         document.getElementById('introName').textContent = pName;
         document.getElementById('introSubtitle').textContent = roomSubtitle;
-
         if (peerProfile.tag) {
           const tagEl = document.getElementById('peerTag');
           tagEl.textContent = peerProfile.tag;
           tagEl.style.display = 'inline-block';
         }
       } else {
-        const fallbackName = getName(currentUid);
-        welcomeLine = `Welcome, ${fallbackName} ✨`;
+        welcomeLine = `Welcome, ${getName(currentUid)} ✨`;
         document.getElementById('peerName').textContent = 'Direct Channel';
       }
 
@@ -1621,13 +982,9 @@
       requestAnimationFrame(() => gateTitle.classList.add('show'));
     }
 
-    /* ═══ PERSISTENT AUTH VERIFICATION (NO AUTO-LOGOUT ON NETWORK HICCUP) ═══ */
+    /* ═══ PERSISTENT AUTH & INITIALIZATION ═══ */
     onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        window.location.href = 'login.html';
-        return;
-      }
-
+      if (!user) { window.location.href = 'login.html'; return; }
       if (bootStarted && currentUid === user.uid) return;
       bootStarted = true;
       currentUid = user.uid;
@@ -1640,76 +997,111 @@
           localStorage.setItem('relay_cfg_cache', JSON.stringify(cfg));
         }
       } catch (err) {
-        /* ONLY sign out if Firestore rules explicitly reject this UID */
         if (err && err.code === 'permission-denied') {
           await signOut(auth);
           window.location.href = 'login.html';
           return;
         }
-        /* Network blip? Use cached config and stay logged in! */
-        try {
-          const cached = localStorage.getItem('relay_cfg_cache');
-          if (cached) cfg = JSON.parse(cached);
-        } catch (e) {}
+        try { const c = localStorage.getItem('relay_cfg_cache'); if (c) cfg = JSON.parse(c); } catch (e) {}
       }
 
       applyConfigToUI(cfg);
       window.launchMagicFX('stars');
 
-      setTimeout(() => {
-        gateScreen.classList.add('hidden');
-      }, 1350);
+      if (isReceiver()) {
+        initChromeNotifications();
+      } else {
+        pingOnlineBtn.classList.add('visible');
+      }
+
+      setTimeout(() => gateScreen.classList.add('hidden'), 1300);
 
       initPresence();
       initPulseListener();
+      initPingListener();
       initMessages();
     });
 
-    /* ═══ PRESENCE, TYPING & SEEN RECEIPTS ═══ */
+    /* ═══ PEER "I'M ONLINE" PING BUTTON (RINGS RECEIVER'S CHROME) ═══ */
+    pingOnlineBtn.addEventListener('click', async () => {
+      if (!currentUid || pingOnlineBtn.disabled) return;
+      pingOnlineBtn.disabled = true;
+      const now = Date.now();
+      lastPingHandled = now;
+
+      try {
+        await setDoc(doc(db, 'meta', 'ping'), { senderUid: currentUid, sentAt: now });
+        pingOnlineBtn.classList.add('sent');
+        pingBtnLabel.textContent = 'Notified ✓';
+        window.playChime('send');
+        window.launchMagicFX('stars');
+        showToast(`Sent an online alert to ${getName(peerUid)}`);
+      } catch (e) {
+        showToast('Could not send alert.');
+      }
+
+      setTimeout(() => {
+        pingOnlineBtn.classList.remove('sent');
+        pingBtnLabel.textContent = "I'm online";
+        pingOnlineBtn.disabled = false;
+      }, 8000);
+    });
+
+    function initPingListener() {
+      onSnapshot(doc(db, 'meta', 'ping'), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (!data.sentAt || data.sentAt <= pageBootTime || data.sentAt === lastPingHandled) return;
+        lastPingHandled = data.sentAt;
+        if (data.senderUid === currentUid) return;
+
+        const senderName = getName(data.senderUid);
+        window.playChime('ping');
+        window.launchMagicFX('hearts');
+        showToast(`🔔 ${senderName} is online right now ✨`);
+        fireChromeNotification(`${senderName} is online ✨`, 'Tap to open chat right now', 'online-ping', true);
+      });
+    }
+
+    /* ═══ PRESENCE, TYPING & SEEN ═══ */
     function initPresence() {
       const myPresRef = doc(db, 'presence', currentUid);
-
-      const updateMyPresence = (fields) => {
-        setDoc(myPresRef, { ...fields, lastSeen: serverTimestamp() }, { merge: true }).catch(() => {});
-      };
+      const updateMyPresence = (fields) => setDoc(myPresRef, { ...fields, lastSeen: serverTimestamp() }, { merge: true }).catch(() => {});
 
       updateMyPresence({ online: true, isTyping: false, lastReadAt: serverTimestamp() });
-
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-          updateMyPresence({ online: true, lastReadAt: serverTimestamp() });
-        } else {
-          updateMyPresence({ online: false, isTyping: false });
-        }
+        if (document.visibilityState === 'visible') updateMyPresence({ online: true, lastReadAt: serverTimestamp() });
+        else updateMyPresence({ online: false, isTyping: false });
       });
-
-      window.addEventListener('beforeunload', () => {
-        updateMyPresence({ online: false, isTyping: false });
-      });
+      window.addEventListener('beforeunload', () => updateMyPresence({ online: false, isTyping: false }));
 
       onSnapshot(collection(db, 'presence'), (snap) => {
         snap.forEach((docSnap) => {
           if (docSnap.id === currentUid) return;
           if (!peerUid) peerUid = docSnap.id;
           const p = docSnap.data();
-
           const dot = document.getElementById('peerStatusDot');
           const statusTxt = document.getElementById('peerStatusText');
 
+          /* Notify receiver automatically when peer switches from offline -> online */
+          if (peerWasOnline === false && p.online === true) {
+            const now = Date.now();
+            if (now - lastOnlineAlertMs > 120000) {
+              lastOnlineAlertMs = now;
+              const pName = getName(docSnap.id);
+              fireChromeNotification(`${pName} came online ✨`, 'Active in chat now', 'peer-online', false);
+            }
+          }
+          peerWasOnline = Boolean(p.online);
+
           if (p.isTyping) {
-            dot.classList.add('online');
-            statusTxt.textContent = 'Typing...';
+            dot.classList.add('online'); statusTxt.textContent = 'Typing...';
             typingRow.classList.add('show');
             if (isNearBottom()) scrollToBottom(false);
           } else {
             typingRow.classList.remove('show');
-            if (p.online) {
-              dot.classList.add('online');
-              statusTxt.textContent = 'Active now';
-            } else {
-              dot.classList.remove('online');
-              statusTxt.textContent = p.lastSeen ? `Last seen ${formatTime(p.lastSeen)}` : 'Offline';
-            }
+            if (p.online) { dot.classList.add('online'); statusTxt.textContent = 'Active now'; }
+            else { dot.classList.remove('online'); statusTxt.textContent = p.lastSeen ? `Last seen ${formatTime(p.lastSeen)}` : 'Offline'; }
           }
 
           if (p.lastReadAt && p.lastReadAt.toMillis) {
@@ -1724,14 +1116,13 @@
       if (!currentUid || document.visibilityState !== 'visible') return;
       setDoc(doc(db, 'presence', currentUid), { lastReadAt: serverTimestamp() }, { merge: true }).catch(() => {});
     }
-
     function setTypingState(active) {
       if (!currentUid || isCurrentlyTyping === active) return;
       isCurrentlyTyping = active;
       setDoc(doc(db, 'presence', currentUid), { isTyping: active, online: true }, { merge: true }).catch(() => {});
     }
 
-    /* ═══ LIVE SYNCHRONIZED HEARTBEAT PULSE ═══ */
+    /* ═══ HEARTBEAT PULSE ═══ */
     function triggerVisualPulse(senderName) {
       pulseOverlay.classList.remove('active');
       void pulseOverlay.offsetWidth;
@@ -1747,8 +1138,10 @@
         const data = snap.data();
         if (!data.sentAt || data.sentAt <= pageBootTime || data.sentAt === lastPulseHandled) return;
         lastPulseHandled = data.sentAt;
-        const senderLabel = data.senderUid === currentUid ? 'You' : getName(data.senderUid);
+        const fromMe = data.senderUid === currentUid;
+        const senderLabel = fromMe ? 'You' : getName(data.senderUid);
         triggerVisualPulse(senderLabel);
+        if (!fromMe) fireChromeNotification(senderLabel, 'Sent you a heartbeat 💖', 'pulse', false);
       });
     }
 
@@ -1756,22 +1149,16 @@
       const now = Date.now();
       lastPulseHandled = now;
       triggerVisualPulse('You');
-      try {
-        await setDoc(doc(db, 'meta', 'pulse'), {
-          senderUid: currentUid,
-          sentAt: now
-        });
-      } catch (e) {}
+      try { await setDoc(doc(db, 'meta', 'pulse'), { senderUid: currentUid, sentAt: now }); } catch (e) {}
     });
 
-    /* ═══ MESSAGES, EDITS, SOFT-DELETES & LIVE REACTIONS ═══ */
+    /* ═══ MESSAGES, EDITS, SOFT-DELETES & REACTIONS ═══ */
     function initMessages() {
       const q = query(collection(db, 'messages'), orderBy('timestamp', 'asc'), limitToLast(160));
-
       onSnapshot(q, (snapshot) => {
         const wasNearBottom = isNearBottom();
         const docs = [];
-        let incomingAdded = false;
+        let incomingMsg = null;
         let newPartnerReaction = null;
 
         snapshot.forEach((docSnap) => {
@@ -1782,7 +1169,7 @@
             const old = prevMsgs.get(docSnap.id);
             if (!old) {
               if (data.senderUid !== currentUid && !data.deleted) {
-                incomingAdded = true;
+                incomingMsg = data;
                 window.playChime('receive');
                 const fx = detectMagicFX(data.text || '');
                 if (fx) window.launchMagicFX(fx);
@@ -1799,18 +1186,22 @@
           }
         });
 
+        if (incomingMsg) {
+          const senderName = getName(incomingMsg.senderUid);
+          fireChromeNotification(senderName, incomingMsg.text || 'New message', 'new-msg', false);
+        }
+
         if (newPartnerReaction) {
-          const preview = newPartnerReaction.text.length > 26
-            ? newPartnerReaction.text.slice(0, 26) + '…'
-            : newPartnerReaction.text;
-          showToast(`${getName(newPartnerReaction.uid)} reacted ${newPartnerReaction.emoji} to "${preview}"`);
+          const senderName = getName(newPartnerReaction.uid);
+          const preview = newPartnerReaction.text.length > 26 ? newPartnerReaction.text.slice(0, 26) + '…' : newPartnerReaction.text;
+          showToast(`${senderName} reacted ${newPartnerReaction.emoji} to "${preview}"`);
           window.playChime('react');
           const fx = detectMagicFX(newPartnerReaction.emoji);
           if (fx) window.launchMagicFX(fx);
+          fireChromeNotification(senderName, `Reacted ${newPartnerReaction.emoji} to "${preview}"`, 'react', false);
         }
 
         renderMessages(docs, !initialLoaded);
-
         prevMsgs = new Map(docs.map((d) => [d.id, d.data]));
 
         if (!initialLoaded) {
@@ -1818,20 +1209,16 @@
           scrollToBottom(true);
           markAsRead();
         } else {
-          if (incomingAdded) markAsRead();
-          if (wasNearBottom || !incomingAdded) {
-            scrollToBottom(false);
-          } else if (incomingAdded) {
-            scrollPill.classList.add('show');
-          }
+          if (incomingMsg) markAsRead();
+          if (wasNearBottom || !incomingMsg) scrollToBottom(false);
+          else scrollPill.classList.add('show');
         }
       });
     }
 
     function renderMessages(docs, isFirstRender) {
       messagesList.innerHTML = '';
-      let lastDateLabel = '';
-      let lastSender = null;
+      let lastDateLabel = '', lastSender = null;
 
       docs.forEach((item, idx) => {
         const { id, data } = item;
@@ -1842,11 +1229,9 @@
 
         if (dateLabel !== lastDateLabel) {
           const div = document.createElement('div');
-          div.className = 'date-divider';
-          div.textContent = dateLabel;
+          div.className = 'date-divider'; div.textContent = dateLabel;
           messagesList.appendChild(div);
-          lastDateLabel = dateLabel;
-          lastSender = null;
+          lastDateLabel = dateLabel; lastSender = null;
         }
 
         const reactions = isDeleted ? {} : (data.reactions || {});
@@ -1858,9 +1243,7 @@
         const row = document.createElement('div');
         row.className = `msg-row ${isMine ? 'mine' : 'theirs'}${grouped ? ' grouped' : ''}${reactionEntries.length ? ' has-reactions' : ''}${isBrandNew ? ' animate-in' : ''}${isEditingThis ? ' is-editing-target' : ''}`;
         row.dataset.id = id;
-        if (data.timestamp && data.timestamp.toMillis) {
-          row.dataset.ts = data.timestamp.toMillis();
-        }
+        if (data.timestamp && data.timestamp.toMillis) row.dataset.ts = data.timestamp.toMillis();
 
         if (!isDeleted && data.replyTo && data.replyTo.text) {
           const qDiv = document.createElement('div');
@@ -1873,39 +1256,26 @@
 
         const line = document.createElement('div');
         line.className = 'bubble-line';
-
         const bubble = document.createElement('div');
 
         if (isDeleted) {
           bubble.className = 'msg-bubble deleted-bubble';
           const whoDeleted = isMine ? 'You' : getName(data.senderUid);
-          bubble.innerHTML = `
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-            </svg>
-            <span>${escapeHTML(whoDeleted)} deleted this message</span>
-          `;
+          bubble.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg><span>${escapeHTML(whoDeleted)} deleted this message</span>`;
           line.appendChild(bubble);
         } else {
-          const jumbo = isOnlyEmojis(data.text || '');
-          bubble.className = 'msg-bubble' + (jumbo ? ' jumbo-emoji' : '');
+          bubble.className = 'msg-bubble' + (isOnlyEmojis(data.text || '') ? ' jumbo-emoji' : '');
           bubble.innerHTML = escapeHTML(data.text || '');
 
           let lastTap = 0;
           bubble.addEventListener('touchend', (e) => {
             const now = Date.now();
             if (now - lastTap < 300 && now - lastTap > 0) {
-              e.preventDefault();
-              triggerHeartBurstOnBubble(bubble);
-              toggleReaction(id, '❤️', reactions);
+              e.preventDefault(); triggerHeartBurstOnBubble(bubble); toggleReaction(id, '❤️', reactions);
             }
             lastTap = now;
           });
-          bubble.addEventListener('dblclick', () => {
-            triggerHeartBurstOnBubble(bubble);
-            toggleReaction(id, '❤️', reactions);
-          });
+          bubble.addEventListener('dblclick', () => { triggerHeartBurstOnBubble(bubble); toggleReaction(id, '❤️', reactions); });
 
           if (reactionEntries.length) {
             const strip = document.createElement('div');
@@ -1930,58 +1300,35 @@
           actions.className = 'msg-actions';
 
           const reactBtn = document.createElement('button');
-          reactBtn.className = 'act-btn';
-          reactBtn.title = 'React to message';
+          reactBtn.className = 'act-btn'; reactBtn.title = 'React';
           reactBtn.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
-          reactBtn.addEventListener('click', (ev) => {
-            ev.stopPropagation();
-            openReactionPicker(row, id, reactions);
-          });
+          reactBtn.addEventListener('click', (ev) => { ev.stopPropagation(); openReactionPicker(row, id, reactions); });
 
           const replyBtn = document.createElement('button');
-          replyBtn.className = 'act-btn';
-          replyBtn.title = 'Reply';
+          replyBtn.className = 'act-btn'; replyBtn.title = 'Reply';
           replyBtn.innerHTML = `<svg viewBox="0 0 24 24"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>`;
-          replyBtn.addEventListener('click', (ev) => {
-            ev.stopPropagation();
-            startReply(id, data.text, data.senderUid);
-          });
+          replyBtn.addEventListener('click', (ev) => { ev.stopPropagation(); startReply(id, data.text, data.senderUid); });
 
           actions.appendChild(reactBtn);
           actions.appendChild(replyBtn);
 
           if (isMine) {
             const editBtn = document.createElement('button');
-            editBtn.className = 'act-btn edit';
-            editBtn.title = 'Edit message';
+            editBtn.className = 'act-btn edit'; editBtn.title = 'Edit';
             editBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
-            editBtn.addEventListener('click', (ev) => {
-              ev.stopPropagation();
-              startEdit(id, data.text || '');
-            });
+            editBtn.addEventListener('click', (ev) => { ev.stopPropagation(); startEdit(id, data.text || ''); });
 
             const delBtn = document.createElement('button');
-            delBtn.className = 'act-btn del';
-            delBtn.title = 'Delete message';
+            delBtn.className = 'act-btn del'; delBtn.title = 'Delete';
             delBtn.innerHTML = `<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`;
             delBtn.addEventListener('click', async (ev) => {
               ev.stopPropagation();
               if (!confirm('Delete this message? A deleted notice will remain in the chat.')) return;
               if (editState && editState.id === id) clearModeBar();
               try {
-                await updateDoc(doc(db, 'messages', id), {
-                  deleted: true,
-                  deletedAt: serverTimestamp(),
-                  deletedBy: currentUid,
-                  text: '',
-                  reactions: {},
-                  replyTo: null
-                });
-              } catch (e) {
-                showToast('Could not delete message.');
-              }
+                await updateDoc(doc(db, 'messages', id), { deleted: true, deletedAt: serverTimestamp(), deletedBy: currentUid, text: '', reactions: {}, replyTo: null });
+              } catch (e) { showToast('Could not delete message.'); }
             });
-
             actions.appendChild(editBtn);
             actions.appendChild(delBtn);
           }
@@ -1999,8 +1346,8 @@
           meta.className = 'msg-meta';
           const parts = [];
           if (isEdited) parts.push(`<span class="edited-badge">Edited</span>`);
-          const timeStr = formatTime(data.timestamp);
-          if (timeStr) parts.push(`<span>${timeStr}</span>`);
+          const t = formatTime(data.timestamp);
+          if (t) parts.push(`<span>${t}</span>`);
           meta.innerHTML = parts.join('');
           row.appendChild(meta);
         }
@@ -2021,22 +1368,16 @@
       const msgTs = Number(lastMine.dataset.ts || 0);
       if (msgTs && peerLastReadMs >= msgTs) {
         let meta = lastMine.querySelector('.msg-meta');
-        if (!meta) {
-          meta = document.createElement('div');
-          meta.className = 'msg-meta';
-          lastMine.appendChild(meta);
-        }
+        if (!meta) { meta = document.createElement('div'); meta.className = 'msg-meta'; lastMine.appendChild(meta); }
         const seen = document.createElement('span');
-        seen.className = 'seen-label';
-        seen.textContent = '· Seen';
+        seen.className = 'seen-label'; seen.textContent = '· Seen';
         meta.appendChild(seen);
       }
     }
 
     function triggerHeartBurstOnBubble(bubbleEl) {
       const heart = document.createElement('span');
-      heart.className = 'burst-heart';
-      heart.textContent = '❤️';
+      heart.className = 'burst-heart'; heart.textContent = '❤️';
       bubbleEl.appendChild(heart);
       window.playChime('react');
       setTimeout(() => heart.remove(), 680);
@@ -2047,24 +1388,17 @@
       document.querySelectorAll('.msg-row.actions-open').forEach((r) => r.classList.remove('actions-open'));
       openPickerMsgId = null;
     }
-
     document.addEventListener('click', closeOpenPickers);
 
     function openReactionPicker(row, msgId, currentReactions) {
-      if (openPickerMsgId === msgId) {
-        closeOpenPickers();
-        return;
-      }
+      if (openPickerMsgId === msgId) { closeOpenPickers(); return; }
       closeOpenPickers();
       openPickerMsgId = msgId;
       row.classList.add('actions-open');
 
       const picker = document.createElement('div');
       picker.className = 'react-picker';
-
-      /* Open downward if bubble is close to the top of the viewport */
-      const rect = row.getBoundingClientRect();
-      if (rect.top < 210) picker.classList.add('open-below');
+      if (row.getBoundingClientRect().top < 210) picker.classList.add('open-below');
 
       const myCurrent = currentReactions[currentUid] || null;
       const quickRow = document.createElement('div');
@@ -2075,25 +1409,17 @@
         b.type = 'button';
         b.className = 'react-opt' + (myCurrent === em ? ' selected' : '');
         b.textContent = em;
-        b.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          closeOpenPickers();
-          toggleReaction(msgId, em, currentReactions);
-        });
+        b.addEventListener('click', (ev) => { ev.stopPropagation(); closeOpenPickers(); toggleReaction(msgId, em, currentReactions); });
         return b;
       };
 
       QUICK_REACTIONS.forEach((em) => quickRow.appendChild(makeOptBtn(em)));
 
       const moreBtn = document.createElement('button');
-      moreBtn.type = 'button';
-      moreBtn.className = 'react-opt more-toggle';
-      moreBtn.title = 'More reactions';
-      moreBtn.textContent = '+';
+      moreBtn.type = 'button'; moreBtn.className = 'react-opt more-toggle'; moreBtn.textContent = '+';
       moreBtn.addEventListener('click', (ev) => {
         ev.stopPropagation();
-        const isExp = picker.classList.toggle('expanded');
-        moreBtn.textContent = isExp ? '−' : '+';
+        moreBtn.textContent = picker.classList.toggle('expanded') ? '−' : '+';
       });
       quickRow.appendChild(moreBtn);
       picker.appendChild(quickRow);
@@ -2101,11 +1427,7 @@
       const moreGrid = document.createElement('div');
       moreGrid.className = 'react-more-grid';
       const seen = new Set(QUICK_REACTIONS);
-      EXTRA_REACTIONS.forEach((em) => {
-        if (seen.has(em)) return;
-        seen.add(em);
-        moreGrid.appendChild(makeOptBtn(em));
-      });
+      EXTRA_REACTIONS.forEach((em) => { if (!seen.has(em)) { seen.add(em); moreGrid.appendChild(makeOptBtn(em)); } });
       picker.appendChild(moreGrid);
 
       picker.addEventListener('click', (ev) => ev.stopPropagation());
@@ -2113,10 +1435,9 @@
     }
 
     async function toggleReaction(msgId, emoji, currentReactions) {
-      const myCurrent = currentReactions[currentUid];
       const msgRef = doc(db, 'messages', msgId);
       try {
-        if (myCurrent === emoji) {
+        if (currentReactions[currentUid] === emoji) {
           await updateDoc(msgRef, { [`reactions.${currentUid}`]: deleteField() });
         } else {
           window.playChime('react');
@@ -2127,31 +1448,24 @@
       } catch (e) {}
     }
 
-    /* ═══ REPLY & EDIT MODE CONTROLS ═══ */
-    function clearModeBar(clearInputIfEditing = true) {
+    /* Reply & Edit Controls */
+    function clearModeBar(clearInput = true) {
       const wasEditing = Boolean(editState);
-      replyState = null;
-      editState = null;
+      replyState = null; editState = null;
       modeBar.classList.remove('show', 'edit-mode');
       composerPill.classList.remove('editing');
       document.querySelectorAll('.msg-row.is-editing-target').forEach((r) => r.classList.remove('is-editing-target'));
-      if (wasEditing && clearInputIfEditing) {
-        msgInput.value = '';
-      }
+      if (wasEditing && clearInput) msgInput.value = '';
       updateComposerState();
     }
-
     function startReply(id, text, senderUid) {
       clearModeBar(true);
       replyState = { id, text, senderUid };
-      const who = senderUid === currentUid ? 'yourself' : getName(senderUid);
-      modeBarTitle.textContent = `Replying to ${who}`;
+      modeBarTitle.textContent = `Replying to ${senderUid === currentUid ? 'yourself' : getName(senderUid)}`;
       modeBarText.textContent = text;
-      modeBar.classList.remove('edit-mode');
-      modeBar.classList.add('show');
+      modeBar.classList.remove('edit-mode'); modeBar.classList.add('show');
       msgInput.focus();
     }
-
     function startEdit(id, text) {
       clearModeBar(false);
       editState = { id, originalText: text };
@@ -2159,14 +1473,13 @@
       modeBarText.textContent = text;
       modeBar.classList.add('edit-mode', 'show');
       composerPill.classList.add('editing');
-      const targetRow = messagesList.querySelector(`.msg-row[data-id="${id}"]`);
-      if (targetRow) targetRow.classList.add('is-editing-target');
+      const r = messagesList.querySelector(`.msg-row[data-id="${id}"]`);
+      if (r) r.classList.add('is-editing-target');
       msgInput.value = text;
       updateComposerState();
       msgInput.focus();
       msgInput.setSelectionRange(msgInput.value.length, msgInput.value.length);
     }
-
     document.getElementById('cancelModeBtn').addEventListener('click', () => clearModeBar(true));
 
     function jumpToMessage(id) {
@@ -2177,23 +1490,15 @@
       setTimeout(() => target.classList.remove('highlight-flash'), 1200);
     }
 
-    /* ═══ COMPOSER, SENDING & SAVING EDITS ═══ */
+    /* Composer & Sending */
     function updateComposerState() {
       msgInput.style.height = 'auto';
       msgInput.style.height = Math.min(112, msgInput.scrollHeight) + 'px';
-
       const hasText = msgInput.value.trim().length > 0;
       sendActionBtn.classList.remove('has-text', 'save-mode');
-
-      if (editState) {
-        sendActionBtn.classList.add('save-mode');
-        sendActionBtn.textContent = 'Save';
-      } else if (hasText) {
-        sendActionBtn.classList.add('has-text');
-        sendActionBtn.textContent = 'Send';
-      } else {
-        sendActionBtn.textContent = '❤️';
-      }
+      if (editState) { sendActionBtn.classList.add('save-mode'); sendActionBtn.textContent = 'Save'; }
+      else if (hasText) { sendActionBtn.classList.add('has-text'); sendActionBtn.textContent = 'Send'; }
+      else { sendActionBtn.textContent = '❤️'; }
     }
 
     msgInput.addEventListener('input', () => {
@@ -2204,54 +1509,29 @@
         typingTimeout = setTimeout(() => setTypingState(false), 2400);
       }
     });
-
     msgInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && (editState || replyState)) {
-        e.preventDefault();
-        clearModeBar(true);
-        return;
-      }
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        handleComposerSubmit();
-      }
+      if (e.key === 'Escape' && (editState || replyState)) { e.preventDefault(); clearModeBar(true); return; }
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleComposerSubmit(); }
     });
-
     sendActionBtn.addEventListener('click', () => {
-      if (!editState && msgInput.value.trim().length === 0) {
-        sendMessagePayload('❤️');
-      } else {
-        handleComposerSubmit();
-      }
+      if (!editState && msgInput.value.trim().length === 0) sendMessagePayload('❤️');
+      else handleComposerSubmit();
     });
 
     async function handleComposerSubmit() {
       const text = msgInput.value.trim();
       if (!text) return;
-
       if (editState) {
         const { id, originalText } = editState;
-        clearModeBar(true);
-        emojiTray.classList.remove('show');
+        clearModeBar(true); emojiTray.classList.remove('show');
         if (text === originalText.trim()) return;
-
         try {
-          await updateDoc(doc(db, 'messages', id), {
-            text,
-            edited: true,
-            editedAt: serverTimestamp()
-          });
-          window.playChime('send');
-          showToast('Message edited');
-        } catch (e) {
-          showToast('Could not save edit.');
-        }
+          await updateDoc(doc(db, 'messages', id), { text, edited: true, editedAt: serverTimestamp() });
+          window.playChime('send'); showToast('Message edited');
+        } catch (e) { showToast('Could not save edit.'); }
         return;
       }
-
-      msgInput.value = '';
-      updateComposerState();
-      emojiTray.classList.remove('show');
+      msgInput.value = ''; updateComposerState(); emojiTray.classList.remove('show');
       sendMessagePayload(text);
     }
 
@@ -2259,34 +1539,22 @@
       if (!currentUid) return;
       setTypingState(false);
       window.playChime('send');
-
       const fx = detectMagicFX(text);
       if (fx) window.launchMagicFX(fx);
 
-      const activeReply = replyState
-        ? { id: replyState.id, text: replyState.text, senderUid: replyState.senderUid }
-        : null;
+      const activeReply = replyState ? { id: replyState.id, text: replyState.text, senderUid: replyState.senderUid } : null;
       clearModeBar(false);
 
-      const payload = {
-        text,
-        senderUid: currentUid,
-        timestamp: serverTimestamp(),
-        reactions: {},
-        edited: false,
-        deleted: false,
-        replyTo: activeReply
-      };
-
       try {
-        await addDoc(collection(db, 'messages'), payload);
+        await addDoc(collection(db, 'messages'), {
+          text, senderUid: currentUid, timestamp: serverTimestamp(),
+          reactions: {}, edited: false, deleted: false, replyTo: activeReply
+        });
         markAsRead();
-      } catch (e) {
-        showToast('Could not send message. Check connection.');
-      }
+      } catch (e) { showToast('Could not send message. Check connection.'); }
     }
 
-    /* MANUAL SIGN OUT ONLY */
+    /* Manual Sign Out Only */
     document.getElementById('logoutBtn').addEventListener('click', async () => {
       if (!confirm('Sign out of this device?')) return;
       if (currentUid) {
