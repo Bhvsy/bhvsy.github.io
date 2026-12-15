@@ -30,8 +30,10 @@
       --bg-input:      rgba(5, 8, 19, 0.85);
       --border-subtle: rgba(255, 255, 255, 0.07);
       --border-cyan:   rgba(0, 240, 255, 0.22);
+      --border-violet: rgba(168, 85, 247, 0.26);
       --cyan:          #00f0ff;
       --purple:        #a855f7;
+      --pink:          #ec4899;
       --emerald:       #10b981;
       --crimson:       #f43f5e;
       --amber:         #fbbf24;
@@ -41,8 +43,6 @@
       --font-display:  'Space Grotesk', sans-serif;
       --font-body:     'Inter', sans-serif;
       --font-mono:     'JetBrains Mono', monospace;
-      --mouse-x:       50%;
-      --mouse-y:       50%;
     }
 
     html { scroll-behavior: smooth; }
@@ -75,8 +75,8 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle 650px at 50% 18%, rgba(0, 240, 255, 0.06), transparent 70%),
-        radial-gradient(circle 500px at 82% 82%, rgba(168, 85, 247, 0.05), transparent 70%),
+        radial-gradient(circle 650px at 28% 22%, rgba(0, 240, 255, 0.06), transparent 70%),
+        radial-gradient(circle 580px at 76% 78%, rgba(168, 85, 247, 0.06), transparent 70%),
         radial-gradient(ellipse at center, transparent 40%, rgba(3, 4, 10, 0.85) 100%);
     }
 
@@ -114,7 +114,6 @@
     }
 
     .tb-logo { width: 22px; height: 22px; border-radius: 5px; object-fit: contain; }
-
     .tb-title-group { display: flex; flex-direction: column; }
     .tb-name {
       font-family: var(--font-display);
@@ -151,7 +150,7 @@
       background: rgba(0, 240, 255, 0.05);
     }
 
-    /* ═══ CENTER STAGE ═══ */
+    /* ═══ CENTER STAGE & DUAL GRID ═══ */
     .login-center {
       flex: 1;
       display: flex;
@@ -163,25 +162,36 @@
       z-index: 2;
     }
 
+    .gateway-grid {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
     /* ═══ SPOTLIGHT GLASS MONOLITH ═══ */
     .login-card {
       width: 100%;
-      max-width: 468px;
       background: var(--bg-surface);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       border: 1px solid var(--border-subtle);
       border-radius: 24px;
-      padding: 40px 36px 34px;
+      padding: 38px 34px 32px;
       position: relative;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
       box-shadow:
         0 25px 70px -15px rgba(0, 0, 0, 0.85),
         0 0 1px 1px rgba(255, 255, 255, 0.04) inset;
       transition: transform 0.3s ease, border-color 0.3s ease;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
     }
 
-    /* Cursor-following radial border spotlight */
     .login-card::before {
       content: '';
       position: absolute;
@@ -200,7 +210,16 @@
       pointer-events: none;
     }
 
-    /* Architectural corner ticks */
+    /* Second Card Subtle Violet Variant */
+    .login-card.relay-card::before {
+      background: radial-gradient(
+        380px circle at var(--mouse-x) var(--mouse-y),
+        rgba(168, 85, 247, 0.52),
+        rgba(236, 72, 153, 0.22) 42%,
+        transparent 72%
+      );
+    }
+
     .corner-tick {
       position: absolute;
       width: 12px;
@@ -209,18 +228,19 @@
       border-style: solid;
       pointer-events: none;
     }
+    .relay-card .corner-tick { border-color: rgba(168, 85, 247, 0.42); }
     .ct-tl { top: 14px; left: 14px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 4px; }
     .ct-tr { top: 14px; right: 14px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 4px; }
     .ct-bl { bottom: 14px; left: 14px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 4px; }
     .ct-br { bottom: 14px; right: 14px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 4px; }
 
     /* ═══ BIOMETRIC CORE HEADER ═══ */
-    .lc-header { text-align: center; margin-bottom: 26px; }
+    .lc-header { text-align: center; margin-bottom: 24px; }
 
     .biometric-core {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 16px;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
       position: relative;
       display: flex;
       align-items: center;
@@ -234,6 +254,7 @@
       border: 1px dashed rgba(0, 240, 255, 0.35);
       animation: orbitSpin 18s linear infinite;
     }
+    .relay-card .core-ring-outer { border-color: rgba(168, 85, 247, 0.4); }
 
     .core-ring-inner {
       position: absolute;
@@ -244,18 +265,27 @@
       border-bottom-color: var(--purple);
       animation: orbitSpinReverse 7s linear infinite;
     }
+    .relay-card .core-ring-inner {
+      border-top-color: var(--purple);
+      border-bottom-color: var(--pink);
+    }
 
     .login-card.typing-active .core-ring-outer { animation-duration: 5s; border-color: rgba(0, 240, 255, 0.7); }
+    .relay-card.typing-active .core-ring-outer { border-color: rgba(236, 72, 153, 0.75); }
     .login-card.typing-active .core-ring-inner { animation-duration: 2.2s; }
 
     @keyframes orbitSpin { to { transform: rotate(360deg); } }
     @keyframes orbitSpinReverse { to { transform: rotate(-360deg); } }
 
     .shield-icon {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       color: var(--cyan);
       filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.45));
+    }
+    .relay-card .shield-icon {
+      color: #c084fc;
+      filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.5));
     }
 
     .lc-eyebrow {
@@ -267,10 +297,11 @@
       color: var(--cyan);
       margin-bottom: 6px;
     }
+    .relay-card .lc-eyebrow { color: #c084fc; }
 
     .lc-title {
       font-family: var(--font-display);
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       letter-spacing: -0.6px;
       background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
@@ -281,7 +312,7 @@
 
     .lc-sub {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
       letter-spacing: 0.4px;
     }
@@ -292,12 +323,16 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       background: rgba(0, 240, 255, 0.03);
       border: 1px solid rgba(0, 240, 255, 0.09);
       border-radius: 11px;
       font-family: var(--font-mono);
       font-size: 10px;
+    }
+    .relay-card .sec-bar {
+      background: rgba(168, 85, 247, 0.045);
+      border-color: rgba(168, 85, 247, 0.14);
     }
 
     .sec-enc {
@@ -308,6 +343,7 @@
       font-weight: 600;
       letter-spacing: 0.6px;
     }
+    .relay-card .sec-enc { color: #d8b4fe; }
 
     .sec-enc .dot {
       width: 6px;
@@ -317,16 +353,19 @@
       box-shadow: 0 0 8px var(--emerald);
       animation: pulseDot 2s ease-in-out infinite;
     }
+    .relay-card .sec-enc .dot {
+      background: #c084fc;
+      box-shadow: 0 0 8px #c084fc;
+    }
 
     @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
-
     .sec-clock { color: var(--text-muted); letter-spacing: 0.8px; font-weight: 500; }
 
     /* ═══ ALERT MESSAGE ═══ */
     .message {
       padding: 12px 14px;
       border-radius: 11px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       font-family: var(--font-mono);
       font-size: 11.5px;
       text-align: center;
@@ -334,7 +373,6 @@
       letter-spacing: 0.3px;
       animation: msgSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
     @keyframes msgSlide { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
     .message.show { display: block; }
     .message.error {
@@ -350,14 +388,12 @@
 
     /* ═══ FORM CONTROLS ═══ */
     .field { margin-bottom: 18px; }
-
     .field-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 7px;
     }
-
     .field-label {
       font-family: var(--font-mono);
       font-size: 10px;
@@ -366,7 +402,6 @@
       text-transform: uppercase;
       color: var(--text-muted);
     }
-
     .field-tag {
       font-family: var(--font-mono);
       font-size: 9px;
@@ -375,7 +410,6 @@
     }
 
     .input-wrap { position: relative; display: flex; align-items: center; }
-
     .input-icon {
       position: absolute;
       left: 14px;
@@ -393,20 +427,24 @@
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       color: #fff;
-      font-size: 14px;
+      font-size: 16px;
       font-family: var(--font-body);
       letter-spacing: 0.2px;
       transition: all 0.25s ease;
     }
-
-    .form-input::placeholder { color: var(--text-dim); }
+    .form-input::placeholder { color: var(--text-dim); font-size: 13.5px; }
     .form-input:focus {
       outline: none;
       border-color: var(--cyan);
       background: rgba(6, 11, 26, 0.98);
       box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.09);
     }
+    .relay-card .form-input:focus {
+      border-color: #c084fc;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.14);
+    }
     .input-wrap:focus-within .input-icon { color: var(--cyan); }
+    .relay-card .input-wrap:focus-within .input-icon { color: #c084fc; }
 
     .form-input.input-error {
       border-color: var(--crimson);
@@ -414,7 +452,6 @@
     }
 
     .field-pw .form-input { padding-right: 46px; }
-
     .pw-toggle {
       position: absolute;
       right: 13px;
@@ -430,9 +467,9 @@
       align-items: center;
     }
     .pw-toggle:hover { color: var(--cyan); }
+    .relay-card .pw-toggle:hover { color: #c084fc; }
     .pw-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* Passcode Entropy Bar */
     .entropy-track {
       height: 2px;
       width: 100%;
@@ -447,6 +484,9 @@
       background: linear-gradient(90deg, var(--crimson), var(--amber), var(--cyan), var(--emerald));
       transition: width 0.3s ease;
     }
+    .relay-card .entropy-fill {
+      background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+    }
 
     .caps-warn {
       display: none;
@@ -458,7 +498,7 @@
     }
     .caps-warn.show { display: flex; align-items: center; gap: 5px; }
 
-    /* ═══ PRIMARY ACTION BUTTON ═══ */
+    /* ═══ PRIMARY ACTION BUTTONS ═══ */
     .submit-btn {
       width: 100%;
       height: 52px;
@@ -481,11 +521,18 @@
       position: relative;
       overflow: hidden;
     }
+    .relay-card .submit-btn {
+      background: linear-gradient(135deg, #6366f1 0%, #a855f7 52%, #ec4899 100%);
+      color: #ffffff;
+    }
 
     .submit-btn:hover:not(:disabled) {
       transform: translateY(-2px);
       box-shadow: 0 12px 32px -6px rgba(0, 240, 255, 0.35);
       filter: brightness(1.06);
+    }
+    .relay-card .submit-btn:hover:not(:disabled) {
+      box-shadow: 0 12px 32px -6px rgba(168, 85, 247, 0.45);
     }
     .submit-btn:active:not(:disabled) { transform: translateY(0); }
     .submit-btn:disabled { opacity: 0.72; cursor: not-allowed; }
@@ -503,7 +550,6 @@
     .submit-btn:hover:not(:disabled)::after { left: 130%; }
 
     .btn-text { position: relative; z-index: 1; }
-
     .btn-spinner {
       display: none;
       width: 20px;
@@ -515,17 +561,20 @@
       position: relative;
       z-index: 1;
     }
+    .relay-card .btn-spinner {
+      border-color: rgba(255, 255, 255, 0.25);
+      border-top-color: #ffffff;
+    }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .submit-btn.loading .btn-text { display: none; }
     .submit-btn.loading .btn-spinner { display: block; }
     .submit-btn.loading::after { display: none; }
 
-    .submit-btn.success { background: var(--emerald); pointer-events: none; }
+    .submit-btn.success { background: var(--emerald); color: #02040a; pointer-events: none; }
     .submit-btn.success .btn-text,
     .submit-btn.success .btn-spinner { display: none; }
     .submit-btn.success .btn-check { display: block; }
-
     .btn-check { display: none; position: relative; z-index: 1; font-size: 20px; line-height: 1; }
 
     @keyframes shake {
@@ -537,7 +586,7 @@
     }
     .card-shake { animation: shake 0.4s ease-out; }
 
-    /* ═══ DIVIDER & GOOGLE OAUTH ═══ */
+    /* ═══ DIVIDER, GOOGLE OAUTH & RELAY SPEC BOX ═══ */
     .divider {
       display: flex;
       align-items: center;
@@ -582,15 +631,36 @@
     }
     .google-btn:active { transform: translateY(0); }
 
-    /* ═══ PROTOCOL BADGES ═══ */
+    .relay-info-box {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(168, 85, 247, 0.045);
+      border: 1px solid rgba(168, 85, 247, 0.14);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .relay-info-box svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: #c084fc;
+      margin-top: 1px;
+    }
+
     .protocols {
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
       gap: 7px;
-      margin-top: 24px;
-      padding-top: 18px;
+      margin-top: auto;
+      padding-top: 20px;
       border-top: 1px solid rgba(255, 255, 255, 0.04);
     }
     .proto-pill {
@@ -606,7 +676,7 @@
     }
 
     .back-link {
-      margin-top: 24px;
+      margin-top: 26px;
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--text-dim);
@@ -643,18 +713,28 @@
       animation: ringPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
       box-shadow: 0 0 50px rgba(16, 185, 129, 0.28), inset 0 0 20px rgba(16, 185, 129, 0.15);
     }
+    .granted-overlay.relay-mode .granted-ring {
+      border-color: #c084fc;
+      box-shadow: 0 0 55px rgba(168, 85, 247, 0.42), inset 0 0 24px rgba(236, 72, 153, 0.2);
+    }
     @keyframes ringPop {
       0%   { transform: scale(0.4); opacity: 0; }
       70%  { transform: scale(1.1); }
       100% { transform: scale(1); opacity: 1; }
     }
     .granted-check { font-size: 34px; color: var(--emerald); }
+    .granted-overlay.relay-mode .granted-check { color: #e879f9; }
     .granted-text {
       font-family: var(--font-display);
       font-size: 24px;
       font-weight: 700;
       color: var(--emerald);
       letter-spacing: 3.5px;
+    }
+    .granted-overlay.relay-mode .granted-text {
+      background: linear-gradient(135deg, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .granted-sub {
       font-family: var(--font-mono);
@@ -663,9 +743,17 @@
       letter-spacing: 1.2px;
     }
 
+    @media (max-width: 860px) {
+      .gateway-grid {
+        grid-template-columns: 1fr;
+        max-width: 468px;
+        gap: 22px;
+      }
+    }
+
     @media (max-width: 520px) {
-      .login-card { padding: 30px 22px 26px; border-radius: 20px; }
-      .lc-title { font-size: 23px; }
+      .login-card { padding: 28px 20px 24px; border-radius: 20px; }
+      .lc-title { font-size: 22px; }
       .top-bar { padding: 14px 16px; }
       .sec-bar { flex-direction: column; gap: 6px; text-align: center; }
     }
@@ -679,10 +767,10 @@
   <!-- ACCESS GRANTED OVERLAY -->
   <div class="granted-overlay" id="grantedOverlay">
     <div class="granted-ring">
-      <span class="granted-check">✓</span>
+      <span class="granted-check" id="grantedIcon">✓</span>
     </div>
-    <div class="granted-text">ACCESS GRANTED</div>
-    <div class="granted-sub">INITIALIZING EMPEROR_OS COMMAND...</div>
+    <div class="granted-text" id="grantedTitle">ACCESS GRANTED</div>
+    <div class="granted-sub" id="grantedSub">INITIALIZING EMPEROR_OS COMMAND...</div>
   </div>
 
   <!-- TOP BAR -->
@@ -699,107 +787,205 @@
     <a href="https://bhvsy.github.io" class="tb-home">← Portal</a>
   </header>
 
-  <!-- MAIN -->
+  <!-- MAIN DUAL GATEWAY -->
   <main class="login-center">
-    <div class="login-card" id="loginCard">
-      <span class="corner-tick ct-tl"></span>
-      <span class="corner-tick ct-tr"></span>
-      <span class="corner-tick ct-bl"></span>
-      <span class="corner-tick ct-br"></span>
+    <div class="gateway-grid">
 
-      <!-- BIOMETRIC CORE HEADER -->
-      <div class="lc-header">
-        <div class="biometric-core">
-          <div class="core-ring-outer"></div>
-          <div class="core-ring-inner"></div>
-          <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            <polyline points="9 12 11 14 15 10" />
+      <!-- ═══════════════════════════════════════════════ -->
+      <!-- CARD 1: EXISTING SOVEREIGN GATEWAY (UNCHANGED)  -->
+      <!-- ═══════════════════════════════════════════════ -->
+      <div class="login-card" id="loginCard">
+        <span class="corner-tick ct-tl"></span>
+        <span class="corner-tick ct-tr"></span>
+        <span class="corner-tick ct-bl"></span>
+        <span class="corner-tick ct-br"></span>
+
+        <div class="lc-header">
+          <div class="biometric-core">
+            <div class="core-ring-outer"></div>
+            <div class="core-ring-inner"></div>
+            <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+          </div>
+          <div class="lc-eyebrow">CLEARANCE VERIFICATION</div>
+          <h1 class="lc-title">Secure Access</h1>
+          <p class="lc-sub">Authenticate identity to unlock command console</p>
+        </div>
+
+        <div class="sec-bar">
+          <span class="sec-enc"><span class="dot"></span> TUNNEL · AES-256-GCM</span>
+          <span class="sec-clock secClock">--:--:-- UTC</span>
+        </div>
+
+        <div class="message" id="message"></div>
+
+        <form id="loginForm" autocomplete="on">
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="email">Identity Handle</label>
+              <span class="field-tag">EMAIL</span>
+            </div>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <input type="email" id="email" class="form-input" placeholder="operative@bhvsy.io" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="field field-pw">
+            <div class="field-header">
+              <label class="field-label" for="password">Security Passcode</label>
+              <span class="field-tag" id="entropyLabel">STANDBY</span>
+            </div>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <input type="password" id="password" class="form-input" placeholder="Enter encrypted passcode" autocomplete="current-password" required />
+              <button type="button" class="pw-toggle" id="pwToggle" aria-label="Toggle password visibility">
+                <svg id="eyeOpen" viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg id="eyeClosed" viewBox="0 0 24 24" style="display:none">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                  <path d="m14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              </button>
+            </div>
+            <div class="entropy-track"><div class="entropy-fill" id="entropyFill"></div></div>
+            <div class="caps-warn" id="capsWarn">⚠ CAPS LOCK ENGAGED</div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="loginBtn">
+            <span class="btn-text">Initiate Handshake →</span>
+            <span class="btn-spinner"></span>
+            <span class="btn-check">✓</span>
+          </button>
+        </form>
+
+        <div class="divider"><span>FEDERATED OAUTH</span></div>
+
+        <button type="button" class="google-btn" id="googleBtn">
+          <svg width="19" height="19" viewBox="0 0 18 18">
+            <path d="M17.64 9.2c0-.637-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
+            <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.715H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/>
+            <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+            <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.159 6.656 3.58 9 3.58z" fill="#EA4335"/>
           </svg>
-        </div>
-        <div class="lc-eyebrow">CLEARANCE VERIFICATION</div>
-        <h1 class="lc-title">Secure Access</h1>
-        <p class="lc-sub">Authenticate identity to unlock command console</p>
-      </div>
-
-      <!-- SECURITY TELEMETRY BAR -->
-      <div class="sec-bar">
-        <span class="sec-enc"><span class="dot"></span> TUNNEL · AES-256-GCM</span>
-        <span class="sec-clock" id="secClock">--:--:-- UTC</span>
-      </div>
-
-      <!-- STATUS MESSAGE -->
-      <div class="message" id="message"></div>
-
-      <!-- AUTH FORM -->
-      <form id="loginForm" autocomplete="on">
-        <div class="field">
-          <div class="field-header">
-            <label class="field-label" for="email">Identity Handle</label>
-            <span class="field-tag">EMAIL</span>
-          </div>
-          <div class="input-wrap">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="4" width="20" height="16" rx="3" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg>
-            <input type="email" id="email" class="form-input" placeholder="operative@bhvsy.io" autocomplete="email" required />
-          </div>
-        </div>
-
-        <div class="field field-pw">
-          <div class="field-header">
-            <label class="field-label" for="password">Security Passcode</label>
-            <span class="field-tag" id="entropyLabel">STANDBY</span>
-          </div>
-          <div class="input-wrap">
-            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-            </svg>
-            <input type="password" id="password" class="form-input" placeholder="Enter encrypted passcode" autocomplete="current-password" required />
-            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Toggle password visibility">
-              <svg id="eyeOpen" viewBox="0 0 24 24">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-              <svg id="eyeClosed" viewBox="0 0 24 24" style="display:none">
-                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
-                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
-                <path d="m14.12 14.12a3 3 0 1 1-4.24-4.24" />
-                <line x1="1" y1="1" x2="23" y2="23" />
-              </svg>
-            </button>
-          </div>
-          <div class="entropy-track"><div class="entropy-fill" id="entropyFill"></div></div>
-          <div class="caps-warn" id="capsWarn">⚠ CAPS LOCK ENGAGED</div>
-        </div>
-
-        <button type="submit" class="submit-btn" id="loginBtn">
-          <span class="btn-text">Initiate Handshake →</span>
-          <span class="btn-spinner"></span>
-          <span class="btn-check">✓</span>
+          Continue with Google
         </button>
-      </form>
 
-      <div class="divider"><span>FEDERATED OAUTH</span></div>
-
-      <button type="button" class="google-btn" id="googleBtn">
-        <svg width="19" height="19" viewBox="0 0 18 18">
-          <path d="M17.64 9.2c0-.637-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
-          <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.715H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/>
-          <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
-          <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.159 6.656 3.58 9 3.58z" fill="#EA4335"/>
-        </svg>
-        Continue with Google
-      </button>
-
-      <div class="protocols">
-        <span class="proto-pill">Firebase Auth</span>
-        <span class="proto-pill">TLS 1.3</span>
-        <span class="proto-pill">OAuth 2.0</span>
-        <span class="proto-pill">Zero-Trust</span>
+        <div class="protocols">
+          <span class="proto-pill">Firebase Auth</span>
+          <span class="proto-pill">TLS 1.3</span>
+          <span class="proto-pill">OAuth 2.0</span>
+          <span class="proto-pill">Zero-Trust</span>
+        </div>
       </div>
+
+      <!-- ═══════════════════════════════════════════════ -->
+      <!-- CARD 2: ISOLATED DIRECT NODE (USERNAME + PASS)  -->
+      <!-- ═══════════════════════════════════════════════ -->
+      <div class="login-card relay-card" id="relayCard">
+        <span class="corner-tick ct-tl"></span>
+        <span class="corner-tick ct-tr"></span>
+        <span class="corner-tick ct-bl"></span>
+        <span class="corner-tick ct-br"></span>
+
+        <div class="lc-header">
+          <div class="biometric-core">
+            <div class="core-ring-outer"></div>
+            <div class="core-ring-inner"></div>
+            <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </div>
+          <div class="lc-eyebrow">ISOLATED PEER CHANNEL</div>
+          <h2 class="lc-title">Direct Node</h2>
+          <p class="lc-sub">Point-to-point encrypted relay authentication</p>
+        </div>
+
+        <div class="sec-bar">
+          <span class="sec-enc"><span class="dot"></span> RELAY · P2P LOCKED</span>
+          <span class="sec-clock secClock">--:--:-- UTC</span>
+        </div>
+
+        <div class="message" id="relayMessage"></div>
+
+        <form id="relayForm" autocomplete="off">
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="relayUsername">Username</label>
+              <span class="field-tag">PEER ID</span>
+            </div>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <input type="text" id="relayUsername" class="form-input" placeholder="Enter assigned username" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+            </div>
+          </div>
+
+          <div class="field field-pw">
+            <div class="field-header">
+              <label class="field-label" for="relayPassword">Password</label>
+              <span class="field-tag" id="relayEntropyLabel">STANDBY</span>
+            </div>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <input type="password" id="relayPassword" class="form-input" placeholder="Enter private key" autocomplete="current-password" required />
+              <button type="button" class="pw-toggle" id="relayPwToggle" aria-label="Toggle password visibility">
+                <svg id="relayEyeOpen" viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg id="relayEyeClosed" viewBox="0 0 24 24" style="display:none">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                  <path d="m14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              </button>
+            </div>
+            <div class="entropy-track"><div class="entropy-fill" id="relayEntropyFill"></div></div>
+            <div class="caps-warn" id="relayCapsWarn">⚠ CAPS LOCK ENGAGED</div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="relayBtn">
+            <span class="btn-text">Connect Node →</span>
+            <span class="btn-spinner"></span>
+            <span class="btn-check">✓</span>
+          </button>
+        </form>
+
+        <div class="relay-info-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Closed two-node relay isolated from Sovereign Console. Pre-provisioned credentials only; external registration disabled.</span>
+        </div>
+
+        <div class="protocols">
+          <span class="proto-pill">Isolated Node</span>
+          <span class="proto-pill">2-Peer Lock</span>
+          <span class="proto-pill">E2E Sync</span>
+        </div>
+      </div>
+
     </div>
 
     <a href="https://bhvsy.github.io" class="back-link">← Return to Bhvsy OS Architecture</a>
@@ -818,7 +1004,7 @@
       function resize() {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
-        const count = Math.min(70, Math.floor((w * h) / 18000));
+        const count = Math.min(72, Math.floor((w * h) / 18000));
         nodes = Array.from({ length: count }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
@@ -832,12 +1018,11 @@
       window.addEventListener('mousemove', (e) => {
         mouse.x = e.clientX;
         mouse.y = e.clientY;
-        const card = document.getElementById('loginCard');
-        if (card) {
+        document.querySelectorAll('.login-card').forEach((card) => {
           const rect = card.getBoundingClientRect();
           card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
           card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
-        }
+        });
       });
 
       function animate() {
@@ -886,80 +1071,102 @@
       animate();
     })();
 
-    /* UTC CLOCK */
+    /* UTC CLOCKS */
     function tickClock() {
       const n = new Date();
-      const el = document.getElementById('secClock');
-      if (el) {
-        el.textContent =
-          n.getUTCHours().toString().padStart(2, '0') + ':' +
-          n.getUTCMinutes().toString().padStart(2, '0') + ':' +
-          n.getUTCSeconds().toString().padStart(2, '0') + ' UTC';
-      }
+      const str =
+        n.getUTCHours().toString().padStart(2, '0') + ':' +
+        n.getUTCMinutes().toString().padStart(2, '0') + ':' +
+        n.getUTCSeconds().toString().padStart(2, '0') + ' UTC';
+      document.querySelectorAll('.secClock').forEach(el => { el.textContent = str; });
     }
     tickClock();
     setInterval(tickClock, 1000);
 
-    /* TYPING BIOMETRIC REACTIVITY & SIGNAL METER */
-    const cardEl = document.getElementById('loginCard');
-    const emailField = document.getElementById('email');
-    const pwField = document.getElementById('password');
-    const entropyFill = document.getElementById('entropyFill');
-    const entropyLabel = document.getElementById('entropyLabel');
-    let typingTimer;
+    /* CARD INTERACTIVITY HELPER */
+    function bindCardUX(cfg) {
+      const card = document.getElementById(cfg.cardId);
+      const userField = document.getElementById(cfg.userId);
+      const pwField = document.getElementById(cfg.pwId);
+      const entropyFill = document.getElementById(cfg.entropyFillId);
+      const entropyLabel = document.getElementById(cfg.entropyLabelId);
+      const toggleBtn = document.getElementById(cfg.toggleId);
+      const eyeOpen = document.getElementById(cfg.eyeOpenId);
+      const eyeClosed = document.getElementById(cfg.eyeClosedId);
+      const capsWarn = document.getElementById(cfg.capsWarnId);
+      let timer;
 
-    function triggerBiometricPulse() {
-      cardEl.classList.add('typing-active');
-      clearTimeout(typingTimer);
-      typingTimer = setTimeout(() => cardEl.classList.remove('typing-active'), 600);
+      function pulse() {
+        card.classList.add('typing-active');
+        clearTimeout(timer);
+        timer = setTimeout(() => card.classList.remove('typing-active'), 600);
+      }
+
+      userField.addEventListener('input', pulse);
+      pwField.addEventListener('input', () => {
+        pulse();
+        const len = pwField.value.length;
+        entropyFill.style.width = Math.min(100, len * 10) + '%';
+        if (len === 0) entropyLabel.textContent = 'STANDBY';
+        else if (len < 6) entropyLabel.textContent = 'KEYING...';
+        else if (len < 10) entropyLabel.textContent = 'ACTIVE';
+        else entropyLabel.textContent = 'STRONG';
+      });
+
+      toggleBtn.addEventListener('click', () => {
+        const isPw = pwField.type === 'password';
+        pwField.type = isPw ? 'text' : 'password';
+        eyeOpen.style.display = isPw ? 'none' : 'block';
+        eyeClosed.style.display = isPw ? 'block' : 'none';
+        pwField.focus();
+      });
+
+      pwField.addEventListener('keyup', (e) => {
+        if (e.getModifierState && e.getModifierState('CapsLock')) capsWarn.classList.add('show');
+        else capsWarn.classList.remove('show');
+      });
     }
 
-    emailField.addEventListener('input', triggerBiometricPulse);
-    pwField.addEventListener('input', () => {
-      triggerBiometricPulse();
-      const len = pwField.value.length;
-      const pct = Math.min(100, len * 10);
-      entropyFill.style.width = pct + '%';
-      if (len === 0) entropyLabel.textContent = 'STANDBY';
-      else if (len < 6) entropyLabel.textContent = 'KEYING...';
-      else if (len < 10) entropyLabel.textContent = 'ACTIVE';
-      else entropyLabel.textContent = 'STRONG';
+    bindCardUX({
+      cardId: 'loginCard', userId: 'email', pwId: 'password',
+      entropyFillId: 'entropyFill', entropyLabelId: 'entropyLabel',
+      toggleId: 'pwToggle', eyeOpenId: 'eyeOpen', eyeClosedId: 'eyeClosed', capsWarnId: 'capsWarn'
     });
 
-    /* PASSWORD TOGGLE */
-    const pwToggle = document.getElementById('pwToggle');
-    const eyeOpen = document.getElementById('eyeOpen');
-    const eyeClosed = document.getElementById('eyeClosed');
-
-    pwToggle.addEventListener('click', function () {
-      const isPassword = pwField.type === 'password';
-      pwField.type = isPassword ? 'text' : 'password';
-      eyeOpen.style.display = isPassword ? 'none' : 'block';
-      eyeClosed.style.display = isPassword ? 'block' : 'none';
-      pwField.focus();
+    bindCardUX({
+      cardId: 'relayCard', userId: 'relayUsername', pwId: 'relayPassword',
+      entropyFillId: 'relayEntropyFill', entropyLabelId: 'relayEntropyLabel',
+      toggleId: 'relayPwToggle', eyeOpenId: 'relayEyeOpen', eyeClosedId: 'relayEyeClosed', capsWarnId: 'relayCapsWarn'
     });
 
-    /* CAPS LOCK DETECTION */
-    const capsWarn = document.getElementById('capsWarn');
-    pwField.addEventListener('keyup', function (e) {
-      if (e.getModifierState && e.getModifierState('CapsLock')) {
-        capsWarn.classList.add('show');
+    /* GLOBAL HELPERS */
+    window.showGrantedOverlay = function (mode = 'official') {
+      const overlay = document.getElementById('grantedOverlay');
+      const title = document.getElementById('grantedTitle');
+      const sub = document.getElementById('grantedSub');
+      const icon = document.getElementById('grantedIcon');
+      if (mode === 'relay') {
+        window.neuralThemeColor = '168, 85, 247';
+        overlay.classList.add('relay-mode');
+        icon.textContent = '✦';
+        title.textContent = 'NODE CONNECTED';
+        sub.textContent = 'OPENING DIRECT ENCRYPTED CHANNEL...';
       } else {
-        capsWarn.classList.remove('show');
+        window.neuralThemeColor = '16, 185, 129';
+        overlay.classList.remove('relay-mode');
+        icon.textContent = '✓';
+        title.textContent = 'ACCESS GRANTED';
+        sub.textContent = 'INITIALIZING EMPEROR_OS COMMAND...';
       }
-    });
-
-    /* GLOBAL HELPERS FOR AUTH MODULE */
-    window.showGrantedOverlay = function () {
-      window.neuralThemeColor = '16, 185, 129';
-      document.getElementById('grantedOverlay').classList.add('active');
+      overlay.classList.add('active');
     };
 
-    window.shakeCard = function () {
+    window.shakeCardById = function (cardId) {
+      const el = document.getElementById(cardId);
       window.neuralThemeColor = '244, 63, 94';
       setTimeout(() => { window.neuralThemeColor = '0, 240, 255'; }, 1600);
-      cardEl.classList.add('card-shake');
-      setTimeout(() => cardEl.classList.remove('card-shake'), 450);
+      el.classList.add('card-shake');
+      setTimeout(() => el.classList.remove('card-shake'), 450);
     };
 
     window.setBtnLoading = function (btn, loading) {
@@ -973,12 +1180,15 @@
     };
   </script>
 
-  <!-- ═══ FIREBASE AUTHENTICATION ═══ -->
+  <!-- ═══ DUAL ISOLATED FIREBASE AUTH ENGINE ═══ -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
     import { getAuth, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
 
-    const firebaseConfig = {
+    /* ──────────────────────────────────────────────────────────
+       1. EXISTING OFFICIAL PROJECT (UNCHANGED -> protected.html)
+       ────────────────────────────────────────────────────────── */
+    const officialFirebaseConfig = {
       apiKey: "AIzaSyA2W2IcHrs0WasQuBk2h4nqui3z7_P6OmU",
       authDomain: "bhavishya-auth.firebaseapp.com",
       projectId: "bhavishya-auth",
@@ -988,8 +1198,8 @@
       measurementId: "G-Q549BE9V0X"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
+    const officialApp = initializeApp(officialFirebaseConfig);
+    const officialAuth = getAuth(officialApp);
     const googleProvider = new GoogleAuthProvider();
 
     const loginForm = document.getElementById('loginForm');
@@ -997,14 +1207,14 @@
     const googleBtn = document.getElementById('googleBtn');
     const messageDiv = document.getElementById('message');
 
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(officialAuth, (user) => {
       if (user) window.location.href = 'protected.html';
     });
 
-    function showMessage(text, type) {
-      messageDiv.textContent = text;
-      messageDiv.className = `message ${type} show`;
-      setTimeout(() => messageDiv.classList.remove('show'), 5000);
+    function showMessage(el, text, type) {
+      el.textContent = text;
+      el.className = `message ${type} show`;
+      setTimeout(() => el.classList.remove('show'), 5000);
     }
 
     loginForm.addEventListener('submit', async (e) => {
@@ -1013,21 +1223,21 @@
       const password = document.getElementById('password').value;
 
       if (!email || !password) {
-        showMessage('All fields are required.', 'error');
-        window.shakeCard();
+        showMessage(messageDiv, 'All fields are required.', 'error');
+        window.shakeCardById('loginCard');
         return;
       }
 
       window.setBtnLoading(loginBtn, true);
 
       try {
-        await signInWithEmailAndPassword(auth, email, password);
+        await signInWithEmailAndPassword(officialAuth, email, password);
         window.setBtnSuccess(loginBtn);
-        showMessage('✓ Identity Verified', 'success');
+        showMessage(messageDiv, '✓ Identity Verified', 'success');
         setTimeout(() => {
-          window.showGrantedOverlay();
-          setTimeout(() => { window.location.href = 'protected.html'; }, 1600);
-        }, 400);
+          window.showGrantedOverlay('official');
+          setTimeout(() => { window.location.href = 'protected.html'; }, 1500);
+        }, 350);
       } catch (error) {
         let msg = 'Authentication failed.';
         if (error.code === 'auth/invalid-credential') msg = 'Invalid email or passcode.';
@@ -1035,32 +1245,92 @@
         if (error.code === 'auth/user-not-found') msg = 'No account found with this email.';
         if (error.code === 'auth/wrong-password') msg = 'Incorrect passcode.';
         if (error.code === 'auth/invalid-email') msg = 'Invalid email format.';
-        showMessage(msg, 'error');
-        window.shakeCard();
+        showMessage(messageDiv, msg, 'error');
+        window.shakeCardById('loginCard');
         window.setBtnLoading(loginBtn, false);
-
         document.getElementById('password').classList.add('input-error');
-        setTimeout(() => {
-          document.getElementById('password').classList.remove('input-error');
-        }, 3000);
+        setTimeout(() => document.getElementById('password').classList.remove('input-error'), 3000);
       }
     });
 
     googleBtn.addEventListener('click', async () => {
       try {
-        await signInWithPopup(auth, googleProvider);
-        showMessage('✓ Google Identity Verified', 'success');
+        await signInWithPopup(officialAuth, googleProvider);
+        showMessage(messageDiv, '✓ Google Identity Verified', 'success');
         setTimeout(() => {
-          window.showGrantedOverlay();
-          setTimeout(() => { window.location.href = 'protected.html'; }, 1600);
-        }, 400);
+          window.showGrantedOverlay('official');
+          setTimeout(() => { window.location.href = 'protected.html'; }, 1500);
+        }, 350);
       } catch (error) {
-        if (error.code === 'auth/popup-closed-by-user') {
-          showMessage('Sign-in popup was closed.', 'error');
-        } else {
-          showMessage('Google sign-in failed.', 'error');
-        }
-        window.shakeCard();
+        showMessage(
+          messageDiv,
+          error.code === 'auth/popup-closed-by-user' ? 'Sign-in popup was closed.' : 'Google sign-in failed.',
+          'error'
+        );
+        window.shakeCardById('loginCard');
+      }
+    });
+
+    /* ──────────────────────────────────────────────────────────
+       2. NEW ISOLATED RELAY PROJECT (REPLACE WITH YOUR NEW CONFIG)
+       ────────────────────────────────────────────────────────── */
+    const relayFirebaseConfig = {
+      apiKey: "PASTE_NEW_API_KEY",
+      authDomain: "PASTE_NEW_AUTH_DOMAIN",
+      projectId: "PASTE_NEW_PROJECT_ID",
+      storageBucket: "PASTE_NEW_STORAGE_BUCKET",
+      messagingSenderId: "PASTE_NEW_SENDER_ID",
+      appId: "PASTE_NEW_APP_ID"
+    };
+
+    const RELAY_DOMAIN_SUFFIX = "@relay.local";
+    const relayForm = document.getElementById('relayForm');
+    const relayBtn = document.getElementById('relayBtn');
+    const relayMessageDiv = document.getElementById('relayMessage');
+
+    let relayAuth = null;
+    if (relayFirebaseConfig.apiKey && !relayFirebaseConfig.apiKey.startsWith('PASTE_')) {
+      const relayApp = initializeApp(relayFirebaseConfig, 'relayNode');
+      relayAuth = getAuth(relayApp);
+    }
+
+    relayForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!relayAuth) {
+        showMessage(relayMessageDiv, 'Relay node configuration pending.', 'error');
+        window.shakeCardById('relayCard');
+        return;
+      }
+
+      const rawUser = document.getElementById('relayUsername').value.trim().toLowerCase();
+      const password = document.getElementById('relayPassword').value;
+
+      if (!rawUser || !password) {
+        showMessage(relayMessageDiv, 'Username and password required.', 'error');
+        window.shakeCardById('relayCard');
+        return;
+      }
+
+      const resolvedEmail = rawUser.includes('@') ? rawUser : `${rawUser}${RELAY_DOMAIN_SUFFIX}`;
+      window.setBtnLoading(relayBtn, true);
+
+      try {
+        await signInWithEmailAndPassword(relayAuth, resolvedEmail, password);
+        window.setBtnSuccess(relayBtn);
+        showMessage(relayMessageDiv, '✦ Peer Verified', 'success');
+        setTimeout(() => {
+          window.showGrantedOverlay('relay');
+          setTimeout(() => { window.location.href = 'relay.html'; }, 1400);
+        }, 300);
+      } catch (error) {
+        let msg = 'Access denied. Invalid credentials.';
+        if (error.code === 'auth/too-many-requests') msg = 'Too many attempts. Wait a moment.';
+        showMessage(relayMessageDiv, msg, 'error');
+        window.shakeCardById('relayCard');
+        window.setBtnLoading(relayBtn, false);
+        document.getElementById('relayPassword').classList.add('input-error');
+        setTimeout(() => document.getElementById('relayPassword').classList.remove('input-error'), 3000);
       }
     });
   </script>
