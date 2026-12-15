@@ -24,13 +24,13 @@
     :root,
     [data-theme="dark"] {
       --bg-app:          #000000;
-      --bg-shell:        rgba(12, 12, 16, 0.84);
-      --bg-header:       rgba(10, 10, 14, 0.86);
-      --bg-composer:     rgba(16, 16, 22, 0.92);
+      --bg-shell:        rgba(12, 12, 16, 0.9);
+      --bg-header:       rgba(10, 10, 14, 0.92);
+      --bg-composer:     rgba(16, 16, 22, 0.95);
       --bg-input:        #16161e;
       --bg-received:     #26262e;
       --bg-deleted:      rgba(255, 255, 255, 0.04);
-      --bg-pill:         rgba(30, 30, 40, 0.96);
+      --bg-pill:         rgba(28, 28, 38, 0.98);
       --bg-hover:        rgba(255, 255, 255, 0.08);
       --border:          rgba(255, 255, 255, 0.09);
       --border-strong:   rgba(255, 255, 255, 0.16);
@@ -38,26 +38,25 @@
       --text-secondary:  #a1a1aa;
       --text-dim:        #71717a;
       --sent-grad:       linear-gradient(135deg, #5b51d8 0%, #9b30ff 48%, #e1306c 100%);
-      --sent-glow:       rgba(168, 85, 247, 0.28);
+      --sent-glow:       rgba(168, 85, 247, 0.26);
       --accent:          #c084fc;
       --accent-pink:     #f472b6;
       --accent-edit:     #38bdf8;
       --online-green:    #22c55e;
       --shadow-float:    0 14px 36px rgba(0, 0, 0, 0.65);
-      --star-rgb:        232, 196, 255;
       --aurora-1:        rgba(139, 92, 246, 0.14);
       --aurora-2:        rgba(236, 72, 153, 0.11);
     }
 
     [data-theme="light"] {
       --bg-app:          #f5f5f7;
-      --bg-shell:        rgba(255, 255, 255, 0.92);
-      --bg-header:       rgba(255, 255, 255, 0.9);
-      --bg-composer:     rgba(255, 255, 255, 0.94);
+      --bg-shell:        rgba(255, 255, 255, 0.95);
+      --bg-header:       rgba(255, 255, 255, 0.94);
+      --bg-composer:     rgba(255, 255, 255, 0.96);
       --bg-input:        #f1f1f4;
       --bg-received:     #efefef;
       --bg-deleted:      rgba(0, 0, 0, 0.035);
-      --bg-pill:         rgba(255, 255, 255, 0.98);
+      --bg-pill:         rgba(255, 255, 255, 0.99);
       --bg-hover:        rgba(0, 0, 0, 0.06);
       --border:          rgba(0, 0, 0, 0.08);
       --border-strong:   rgba(0, 0, 0, 0.14);
@@ -71,7 +70,6 @@
       --accent-edit:     #0284c7;
       --online-green:    #16a34a;
       --shadow-float:    0 12px 32px rgba(0, 0, 0, 0.14);
-      --star-rgb:        168, 85, 247;
       --aurora-1:        rgba(168, 85, 247, 0.09);
       --aurora-2:        rgba(244, 114, 182, 0.09);
     }
@@ -84,19 +82,18 @@
       color: var(--text-primary);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      transition: background 0.4s ease, color 0.3s ease;
+      transition: background 0.35s ease, color 0.25s ease;
     }
 
-    /* ═══ AMBIENT STARLIGHT & FX CANVASES ═══ */
-    #starCanvas, #fxCanvas {
+    /* ═══ AMBIENT STARLIGHT & GPU FX LAYER ═══ */
+    #starCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
+      z-index: 0;
       pointer-events: none;
     }
-    #starCanvas { z-index: 0; }
-    #fxCanvas   { z-index: 80; }
 
     .aurora-bg {
       position: fixed;
@@ -106,7 +103,58 @@
       background:
         radial-gradient(circle 520px at 18% 12%, var(--aurora-1), transparent 70%),
         radial-gradient(circle 500px at 84% 86%, var(--aurora-2), transparent 70%);
-      transition: opacity 0.6s ease;
+    }
+
+    /* GPU-Accelerated Particle Layer (Zero PC Canvas Lag) */
+    #fxLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      pointer-events: none;
+      overflow: hidden;
+      contain: strict;
+    }
+
+    .fx-particle {
+      position: absolute;
+      left: 0;
+      top: 0;
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+      font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+    }
+
+    .fx-particle.float-up {
+      animation: fxFloatUp var(--dur, 1.8s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+    @keyframes fxFloatUp {
+      0% {
+        transform: translate3d(var(--x0), var(--y0), 0) scale(0.55) rotate(0deg);
+        opacity: 0;
+      }
+      14% { opacity: 1; }
+      78% { opacity: 0.92; }
+      100% {
+        transform: translate3d(var(--x1), var(--y1), 0) scale(1.15) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    .fx-particle.burst-out {
+      animation: fxBurstOut var(--dur, 1.4s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fxBurstOut {
+      0% {
+        transform: translate3d(var(--x0), var(--y0), 0) scale(0.35) rotate(0deg);
+        opacity: 0;
+      }
+      18% { opacity: 1; }
+      100% {
+        transform: translate3d(var(--x1), var(--y1), 0) scale(1.2) rotate(var(--rot));
+        opacity: 0;
+      }
     }
 
     /* ═══ HEARTBEAT FULL-SCREEN PULSE WAVE ═══ */
@@ -119,29 +167,30 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at center, rgba(236, 72, 153, 0.24), rgba(139, 92, 246, 0.14) 45%, transparent 75%);
+      background: radial-gradient(circle at center, rgba(236, 72, 153, 0.22), rgba(139, 92, 246, 0.12) 45%, transparent 72%);
+      will-change: opacity, transform;
     }
     .pulse-wave-overlay.active {
-      animation: pulseWash 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: pulseWash 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes pulseWash {
-      0%   { opacity: 0; transform: scale(0.85); }
-      22%  { opacity: 1; transform: scale(1.02); }
-      45%  { opacity: 0.7; transform: scale(0.98); }
-      65%  { opacity: 1; transform: scale(1.04); }
-      100% { opacity: 0; transform: scale(1.12); }
+      0%   { opacity: 0; transform: scale(0.9); }
+      25%  { opacity: 1; transform: scale(1.02); }
+      55%  { opacity: 0.75; transform: scale(0.99); }
+      100% { opacity: 0; transform: scale(1.08); }
     }
     .pulse-ring {
-      width: 120px;
-      height: 120px;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
       border: 2px solid rgba(244, 114, 182, 0.65);
-      box-shadow: 0 0 60px rgba(236, 72, 153, 0.55);
-      animation: ringExpand 1.6s ease-out infinite;
+      box-shadow: 0 0 42px rgba(236, 72, 153, 0.45);
+      will-change: transform, opacity;
+      animation: ringExpand 1.4s ease-out infinite;
     }
     @keyframes ringExpand {
       0%   { transform: scale(0.5); opacity: 0.9; }
-      100% { transform: scale(4.2); opacity: 0; }
+      100% { transform: scale(3.6); opacity: 0; }
     }
 
     /* ═══ AUTH GATE & POST-LOGIN WELCOME VEIL ═══ */
@@ -157,7 +206,7 @@
       gap: 16px;
       text-align: center;
       padding: 24px;
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
     }
     .gate-screen.hidden {
       opacity: 0;
@@ -175,12 +224,12 @@
       justify-content: center;
       font-size: 28px;
       color: #fff;
-      box-shadow: 0 0 50px rgba(168, 85, 247, 0.55);
+      box-shadow: 0 0 44px rgba(168, 85, 247, 0.5);
       animation: orbBreath 2.4s ease-in-out infinite;
     }
     @keyframes orbBreath {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 42px rgba(168, 85, 247, 0.45); }
-      50%      { transform: scale(1.08); box-shadow: 0 0 70px rgba(236, 72, 153, 0.65); }
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.07); }
     }
 
     .gate-title {
@@ -193,7 +242,7 @@
       -webkit-text-fill-color: transparent;
       opacity: 0;
       transform: translateY(10px);
-      transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .gate-title.show { opacity: 1; transform: translateY(0); }
 
@@ -220,23 +269,22 @@
       max-width: 780px;
       height: 100%;
       background: var(--bg-shell);
-      backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 26px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
-      transition: background 0.4s ease, border-color 0.3s ease;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      transition: background 0.35s ease, border-color 0.25s ease;
     }
 
     /* ═══ HEADER ═══ */
     .chat-header {
       padding: 14px 20px;
       background: var(--bg-header);
-      backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -260,7 +308,7 @@
       background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
       position: relative;
       flex-shrink: 0;
-      box-shadow: 0 0 18px rgba(225, 48, 108, 0.25);
+      box-shadow: 0 0 16px rgba(225, 48, 108, 0.25);
     }
 
     .avatar-inner {
@@ -345,7 +393,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
     .icon-btn:hover {
       background: var(--bg-hover);
@@ -390,7 +438,7 @@
       text-overflow: ellipsis;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.38s cubic-bezier(0.22, 1.28, 0.36, 1);
+      transition: transform 0.34s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.3s ease;
     }
     .live-toast.show {
       opacity: 1;
@@ -435,7 +483,7 @@
       font-size: 26px;
       font-weight: 800;
       color: #fff;
-      box-shadow: 0 10px 30px var(--sent-glow);
+      box-shadow: 0 10px 28px var(--sent-glow);
     }
     .feed-intro h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -472,20 +520,19 @@
     .msg-row.theirs { align-items: flex-start; }
 
     .msg-row.animate-in {
-      animation: msgPopIn 0.36s cubic-bezier(0.22, 1.28, 0.36, 1) both;
+      animation: msgPopIn 0.32s cubic-bezier(0.22, 1.28, 0.36, 1) both;
     }
     @keyframes msgPopIn {
-      0%   { opacity: 0; transform: translateY(14px) scale(0.92); }
+      0%   { opacity: 0; transform: translateY(12px) scale(0.94); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .msg-row.highlight-flash .msg-bubble {
-      box-shadow: 0 0 0 3px var(--accent-pink), 0 0 28px rgba(236, 72, 153, 0.45);
-      transition: box-shadow 0.3s ease;
+      box-shadow: 0 0 0 3px var(--accent-pink), 0 0 24px rgba(236, 72, 153, 0.45);
     }
 
     .msg-row.is-editing-target .msg-bubble {
-      box-shadow: 0 0 0 2.5px var(--accent-edit), 0 0 22px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 0 2.5px var(--accent-edit), 0 0 20px rgba(56, 189, 248, 0.35);
     }
 
     /* Quoted Reply Snippet */
@@ -502,9 +549,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: opacity 0.2s ease;
     }
-    .reply-quote:hover { opacity: 0.85; }
     .reply-quote strong { color: var(--text-primary); font-weight: 600; margin-right: 4px; }
 
     .bubble-line {
@@ -527,14 +572,14 @@
       cursor: pointer;
       user-select: text;
       touch-action: manipulation;
-      transition: transform 0.18s cubic-bezier(0.22, 1.28, 0.36, 1), box-shadow 0.25s ease;
+      transition: transform 0.16s ease, box-shadow 0.22s ease;
     }
     .msg-bubble:active { transform: scale(0.97); }
 
     .msg-row.mine .msg-bubble {
       background: var(--sent-grad);
       color: #ffffff;
-      box-shadow: 0 6px 22px -6px var(--sent-glow);
+      box-shadow: 0 6px 20px -6px var(--sent-glow);
       border-bottom-right-radius: 6px;
     }
     .msg-row.mine.grouped .msg-bubble { border-top-right-radius: 6px; }
@@ -581,11 +626,11 @@
       padding: 4px 6px;
       font-size: 38px;
       line-height: 1.15;
-      animation: jumboBounce 0.48s cubic-bezier(0.22, 1.4, 0.36, 1);
+      animation: jumboBounce 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
     @keyframes jumboBounce {
-      0%   { transform: scale(0.5) rotate(-6deg); }
-      60%  { transform: scale(1.18) rotate(3deg); }
+      0%   { transform: scale(0.55) rotate(-5deg); }
+      60%  { transform: scale(1.14) rotate(2deg); }
       100% { transform: scale(1) rotate(0); }
     }
 
@@ -595,17 +640,16 @@
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%) scale(0);
-      font-size: 42px;
+      font-size: 40px;
       pointer-events: none;
       z-index: 25;
-      filter: drop-shadow(0 6px 16px rgba(236, 72, 153, 0.7));
-      animation: heartBurstPop 0.72s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+      will-change: transform, opacity;
+      animation: heartBurstPop 0.65s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
     }
     @keyframes heartBurstPop {
-      0%   { transform: translate(-50%, -50%) scale(0) rotate(-14deg); opacity: 0; }
-      35%  { transform: translate(-50%, -65%) scale(1.35) rotate(6deg); opacity: 1; }
-      70%  { transform: translate(-50%, -85%) scale(1.05) rotate(-4deg); opacity: 0.95; }
-      100% { transform: translate(-50%, -120%) scale(0.7); opacity: 0; }
+      0%   { transform: translate(-50%, -50%) scale(0) rotate(-12deg); opacity: 0; }
+      35%  { transform: translate(-50%, -65%) scale(1.3) rotate(6deg); opacity: 1; }
+      100% { transform: translate(-50%, -115%) scale(0.75); opacity: 0; }
     }
 
     /* Hover / Quick Action Buttons beside Bubble */
@@ -614,8 +658,8 @@
       align-items: center;
       gap: 2px;
       opacity: 0;
-      transform: scale(0.9);
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transform: scale(0.92);
+      transition: opacity 0.18s ease, transform 0.18s ease;
       flex-shrink: 0;
     }
     .msg-row:hover .msg-actions,
@@ -636,7 +680,7 @@
       align-items: center;
       justify-content: center;
       font-size: 14px;
-      transition: all 0.18s ease;
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
     }
     .act-btn:hover {
       background: var(--bg-hover);
@@ -655,27 +699,50 @@
       stroke-linejoin: round;
     }
 
-    /* Floating Instagram Reaction Picker Pill */
+    /* ═══ EXPANDABLE INSTAGRAM REACTION PICKER PILL ═══ */
     .react-picker {
       position: absolute;
       bottom: calc(100% + 8px);
-      z-index: 40;
+      z-index: 50;
       display: flex;
-      align-items: center;
-      gap: 4px;
+      flex-direction: column;
+      gap: 6px;
       padding: 6px 10px;
-      border-radius: 999px;
+      border-radius: 22px;
       background: var(--bg-pill);
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow-float);
-      animation: pickerSpring 0.26s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+      max-width: min(336px, calc(100vw - 24px));
+      animation: pickerSpring 0.24s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+    }
+    .react-picker.open-below {
+      bottom: auto;
+      top: calc(100% + 8px);
     }
     .msg-row.mine .react-picker { right: 0; }
     .msg-row.theirs .react-picker { left: 0; }
     @keyframes pickerSpring {
-      0%   { opacity: 0; transform: translateY(8px) scale(0.78); }
+      0%   { opacity: 0; transform: translateY(6px) scale(0.84); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
+
+    .react-quick-row {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .react-more-grid {
+      display: none;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 3px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      max-height: 168px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    .react-picker.expanded .react-more-grid { display: grid; }
 
     .react-opt {
       width: 34px;
@@ -683,20 +750,30 @@
       border-radius: 50%;
       border: none;
       background: transparent;
-      font-size: 20px;
+      font-size: 19px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.2s cubic-bezier(0.22, 1.5, 0.36, 1), background 0.15s;
+      transition: transform 0.16s cubic-bezier(0.22, 1.5, 0.36, 1), background 0.14s;
     }
     .react-opt:hover {
-      transform: scale(1.42) translateY(-5px);
+      transform: scale(1.36) translateY(-3px);
       background: var(--bg-hover);
     }
     .react-opt.selected {
-      background: rgba(168, 85, 247, 0.24);
+      background: rgba(168, 85, 247, 0.25);
+      transform: scale(1.1);
+    }
+    .react-opt.more-toggle {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-hover);
+    }
+    .react-opt.more-toggle:hover {
       transform: scale(1.12);
+      color: var(--text-primary);
     }
 
     /* Attached Reaction Badges on Corner of Bubble */
@@ -722,10 +799,10 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
       font-size: 13px;
       cursor: pointer;
-      animation: badgePop 0.34s cubic-bezier(0.22, 1.5, 0.36, 1);
-      transition: transform 0.16s ease;
+      animation: badgePop 0.3s cubic-bezier(0.22, 1.5, 0.36, 1);
+      transition: transform 0.15s ease;
     }
-    .reaction-badge:hover { transform: scale(1.16); }
+    .reaction-badge:hover { transform: scale(1.15); }
     .reaction-badge .r-who {
       font-size: 10px;
       font-weight: 600;
@@ -733,7 +810,7 @@
     }
     @keyframes badgePop {
       0%   { transform: scale(0); }
-      70%  { transform: scale(1.25); }
+      70%  { transform: scale(1.22); }
       100% { transform: scale(1); }
     }
 
@@ -752,7 +829,6 @@
     .edited-badge {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
       font-size: 10px;
       font-weight: 600;
       color: var(--accent-edit);
@@ -765,9 +841,7 @@
     .seen-label {
       font-weight: 600;
       color: var(--accent);
-      animation: fadeIn 0.35s ease;
     }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     /* ═══ TYPING INDICATOR ═══ */
     .typing-row {
@@ -775,7 +849,6 @@
       align-items: center;
       gap: 8px;
       margin: 4px 0 8px;
-      animation: msgPopIn 0.3s ease;
     }
     .typing-row.show { display: flex; }
 
@@ -820,7 +893,7 @@
       box-shadow: var(--shadow-float);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.22s ease, opacity 0.22s ease;
     }
     .scroll-pill.show {
       opacity: 1;
@@ -837,10 +910,8 @@
       padding: 10px 18px;
       background: var(--bg-header);
       border-top: 1px solid var(--border);
-      animation: slideUp 0.22s ease;
     }
     .mode-bar.show { display: flex; }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     .mode-bar-info {
       min-width: 0;
@@ -863,28 +934,29 @@
     /* Quick Emoji Tray */
     .emoji-tray {
       display: none;
-      padding: 10px 16px;
+      padding: 10px 14px;
       background: var(--bg-header);
       border-top: 1px solid var(--border);
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
       justify-content: center;
-      animation: slideUp 0.22s ease;
+      max-height: 132px;
+      overflow-y: auto;
     }
     .emoji-tray.show { display: flex; }
     .tray-emoji {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       border: none;
       background: transparent;
-      font-size: 22px;
+      font-size: 21px;
       cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.22, 1.4, 0.36, 1), background 0.15s;
+      transition: transform 0.15s ease, background 0.14s;
     }
     .tray-emoji:hover {
       background: var(--bg-hover);
-      transform: scale(1.28);
+      transform: scale(1.24);
     }
 
     /* ═══ COMPOSER BAR ═══ */
@@ -903,7 +975,7 @@
       border-radius: 28px;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .composer-pill:focus-within {
       border-color: rgba(168, 85, 247, 0.55);
@@ -926,7 +998,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: all 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
     }
     .comp-btn:hover {
       color: var(--text-primary);
@@ -936,7 +1008,7 @@
     .comp-btn.pulse-btn { color: var(--accent-pink); }
     .comp-btn.pulse-btn:hover {
       background: rgba(236, 72, 153, 0.14);
-      transform: scale(1.18);
+      transform: scale(1.16);
     }
     .comp-btn svg {
       width: 20px;
@@ -963,7 +1035,6 @@
     }
     #msgInput::placeholder { color: var(--text-dim); font-size: 14.5px; }
 
-    /* Dynamic Morphing Send / Save / Quick-Heart Button */
     .send-action {
       height: 36px;
       min-width: 36px;
@@ -978,9 +1049,9 @@
       background: transparent;
       color: var(--accent-pink);
       flex-shrink: 0;
-      transition: all 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .send-action:hover { transform: scale(1.14); }
+    .send-action:hover { transform: scale(1.12); }
     .send-action:active { transform: scale(0.92); }
     .send-action.has-text {
       background: var(--sent-grad);
@@ -988,7 +1059,7 @@
       padding: 0 16px;
       font-size: 13.5px;
       font-weight: 700;
-      box-shadow: 0 6px 18px var(--sent-glow);
+      box-shadow: 0 6px 16px var(--sent-glow);
     }
     .send-action.save-mode {
       background: linear-gradient(135deg, #0284c7, #38bdf8);
@@ -996,7 +1067,7 @@
       padding: 0 16px;
       font-size: 13.5px;
       font-weight: 700;
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.3);
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.3);
     }
 
     /* ═══ MOBILE FULL-BLEED APP FEEL ═══ */
@@ -1011,6 +1082,7 @@
       .chat-feed { padding: 14px 12px 18px; }
       .bubble-line { max-width: 90%; }
       .msg-actions { opacity: 0.72; transform: scale(1); }
+      .react-more-grid { grid-template-columns: repeat(7, 1fr); }
     }
   </style>
 </head>
@@ -1018,7 +1090,7 @@
   <canvas id="starCanvas"></canvas>
   <div class="aurora-bg"></div>
   <div class="pulse-wave-overlay" id="pulseOverlay"><div class="pulse-ring"></div></div>
-  <canvas id="fxCanvas"></canvas>
+  <div id="fxLayer"></div>
 
   <!-- POST-LOGIN WELCOME / AUTH GATE -->
   <div class="gate-screen" id="gateScreen">
@@ -1152,27 +1224,29 @@
     </div>
   </div>
 
-  <!-- ═══ STARFIELD, PARTICLE FX, AUDIO & THEME ENGINE ═══ -->
+  <!-- ═══ OPTIMIZED STARFIELD, GPU PARTICLE FX, AUDIO & THEME ENGINE ═══ -->
   <script>
     /* 1. THEME SYSTEM (DARK DEFAULT) */
     const htmlEl = document.documentElement;
     const themeMeta = document.getElementById('themeMeta');
     const sunIcon = document.getElementById('sunIcon');
     const moonIcon = document.getElementById('moonIcon');
+    let cachedStarRGB = '232, 196, 255';
+    let cachedIsDark = true;
 
     function applyTheme(theme) {
       htmlEl.setAttribute('data-theme', theme);
       localStorage.setItem('relay_theme', theme);
-      const isDark = theme === 'dark';
-      sunIcon.style.display = isDark ? 'block' : 'none';
-      moonIcon.style.display = isDark ? 'none' : 'block';
-      themeMeta.setAttribute('content', isDark ? '#000000' : '#ffffff');
+      cachedIsDark = theme === 'dark';
+      cachedStarRGB = cachedIsDark ? '232, 196, 255' : '168, 85, 247';
+      sunIcon.style.display = cachedIsDark ? 'block' : 'none';
+      moonIcon.style.display = cachedIsDark ? 'none' : 'block';
+      themeMeta.setAttribute('content', cachedIsDark ? '#000000' : '#ffffff');
     }
     applyTheme(localStorage.getItem('relay_theme') || 'dark');
 
     document.getElementById('themeToggle').addEventListener('click', () => {
-      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
+      applyTheme(cachedIsDark ? 'light' : 'dark');
     });
 
     /* 2. SUBTLE WEB AUDIO CHIMES */
@@ -1236,158 +1310,153 @@
       } catch (e) {}
     };
 
-    /* 3. AMBIENT TWINKLING STARFIELD */
+    /* 3. LOW-CPU TWINKLING STARFIELD (CACHED COLOR + 28FPS CAP + TAB-PAUSE) */
     (function () {
       const cvs = document.getElementById('starCanvas');
       const ctx = cvs.getContext('2d');
-      let w, h, stars = [];
+      let w, h, stars = [], lastDraw = 0;
 
       function init() {
         w = cvs.width = window.innerWidth;
         h = cvs.height = window.innerHeight;
-        const count = Math.min(75, Math.floor((w * h) / 17000));
+        const count = Math.min(40, Math.floor((w * h) / 28000));
         stars = Array.from({ length: count }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 1.45 + 0.35,
+          r: Math.random() * 1.35 + 0.35,
           phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.02 + 0.007,
-          dy: -(Math.random() * 0.15 + 0.04)
+          speed: Math.random() * 0.035 + 0.014,
+          dy: -(Math.random() * 0.22 + 0.06)
         }));
       }
       window.addEventListener('resize', init);
 
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
-        const rgb = getComputedStyle(htmlEl).getPropertyValue('--star-rgb').trim() || '232, 196, 255';
-        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+      function draw(ts) {
+        requestAnimationFrame(draw);
+        if (document.hidden || ts - lastDraw < 36) return;
+        lastDraw = ts;
 
-        for (const s of stars) {
+        ctx.clearRect(0, 0, w, h);
+        const mult = cachedIsDark ? 0.68 : 0.28;
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
           s.phase += s.speed;
           s.y += s.dy;
           if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
-          const alpha = (0.18 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase))) * (isDark ? 0.72 : 0.32);
+          const alpha = (0.18 + 0.52 * (0.5 + 0.5 * Math.sin(s.phase))) * mult;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+          ctx.fillStyle = `rgba(${cachedStarRGB}, ${alpha.toFixed(2)})`;
           ctx.fill();
         }
-        requestAnimationFrame(draw);
       }
       init();
-      draw();
+      requestAnimationFrame(draw);
     })();
 
-    /* 4. MAGIC EMOJI & INTIMACY PARTICLE ENGINE */
+    /* 4. SILKY 60FPS GPU-ACCELERATED CSS PARTICLE ENGINE (NO PC LAG) */
     (function () {
-      const cvs = document.getElementById('fxCanvas');
-      const ctx = cvs.getContext('2d');
-      let w, h;
-      const particles = [];
-
-      function resize() {
-        w = cvs.width = window.innerWidth;
-        h = cvs.height = window.innerHeight;
-      }
-      window.addEventListener('resize', resize);
-      resize();
+      const fxLayer = document.getElementById('fxLayer');
+      let lastBurstMs = 0;
 
       window.launchMagicFX = function (kind) {
+        const now = Date.now();
+        if (now - lastBurstMs < 240) return;
+        lastBurstMs = now;
+
         const sets = {
           hearts: ['❤️', '💖', '✨', '💕', '🫀', '💝'],
+          kiss:   ['💋', '😘', '💖', '🩷', '✨'],
           stars:  ['✨', '🌟', '💫', '✦', '🌙'],
-          fire:   ['🔥', '✨', '💛', '🧡'],
-          pulse:  ['💖', '✨', '💫', '🫀', '✦']
+          fire:   ['🔥', '✨', '💛'],
+          pulse:  ['💖', '💋', '✨', '🫀', '✦']
         };
         const glyphs = sets[kind] || sets.hearts;
-        const count = kind === 'pulse' ? 34 : 24;
+        const isPulse = kind === 'pulse';
+        const count = isPulse ? 16 : 12;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const frag = document.createDocumentFragment();
 
         for (let i = 0; i < count; i++) {
-          const fromCenter = kind === 'pulse';
-          const angle = Math.random() * Math.PI * 2;
-          const speed = fromCenter ? (Math.random() * 5 + 2.2) : (Math.random() * 2.5 + 1.8);
-          particles.push({
-            x: fromCenter ? w / 2 : (Math.random() * w * 0.8 + w * 0.1),
-            y: fromCenter ? h / 2 : (h + 20 + Math.random() * 60),
-            vx: fromCenter ? Math.cos(angle) * speed : (Math.random() - 0.5) * 2.2,
-            vy: fromCenter ? Math.sin(angle) * speed - 1.2 : -(Math.random() * 4.4 + 2.8),
-            size: Math.random() * 18 + 16,
-            glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
-            alpha: 1,
-            decay: Math.random() * 0.008 + 0.009,
-            rot: (Math.random() - 0.5) * 0.5,
-            vrot: (Math.random() - 0.5) * 0.04,
-            wobble: Math.random() * Math.PI * 2
-          });
-        }
-      };
+          const el = document.createElement('span');
+          el.className = 'fx-particle ' + (isPulse ? 'burst-out' : 'float-up');
+          el.textContent = glyphs[i % glyphs.length];
+          el.style.fontSize = (Math.random() * 12 + 19).toFixed(0) + 'px';
 
-      function loop() {
-        ctx.clearRect(0, 0, w, h);
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.wobble += 0.06;
-          p.x += p.vx + Math.sin(p.wobble) * 0.55;
-          p.y += p.vy;
-          p.rot += p.vrot;
-          p.alpha -= p.decay;
-
-          if (p.alpha <= 0) {
-            particles.splice(i, 1);
-            continue;
+          if (isPulse) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+            const dist = Math.min(w, h) * (0.28 + Math.random() * 0.22);
+            el.style.setProperty('--x0', (w / 2) + 'px');
+            el.style.setProperty('--y0', (h / 2) + 'px');
+            el.style.setProperty('--x1', (w / 2 + Math.cos(angle) * dist).toFixed(0) + 'px');
+            el.style.setProperty('--y1', (h / 2 + Math.sin(angle) * dist).toFixed(0) + 'px');
+            el.style.setProperty('--dur', (1.1 + Math.random() * 0.45).toFixed(2) + 's');
+          } else {
+            const startX = w * (0.14 + Math.random() * 0.72);
+            const driftX = (Math.random() - 0.5) * 110;
+            const startY = h - 30 + Math.random() * 45;
+            const endY = h * (0.12 + Math.random() * 0.3);
+            el.style.setProperty('--x0', startX.toFixed(0) + 'px');
+            el.style.setProperty('--y0', startY.toFixed(0) + 'px');
+            el.style.setProperty('--x1', (startX + driftX).toFixed(0) + 'px');
+            el.style.setProperty('--y1', endY.toFixed(0) + 'px');
+            el.style.setProperty('--dur', (1.45 + Math.random() * 0.55).toFixed(2) + 's');
           }
 
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.font = `${p.size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(p.glyph, 0, 0);
-          ctx.restore();
+          el.style.setProperty('--rot', ((Math.random() - 0.5) * 34).toFixed(0) + 'deg');
+          el.style.animationDelay = (i * 0.035).toFixed(2) + 's';
+          el.addEventListener('animationend', () => el.remove(), { once: true });
+          frag.appendChild(el);
         }
-        requestAnimationFrame(loop);
-      }
-      loop();
+
+        fxLayer.appendChild(frag);
+      };
     })();
   </script>
 
   <!-- ═══ ISOLATED FIREBASE CHAT ENGINE ═══ -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
-    import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+    import {
+      getAuth, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence
+    } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
     import {
       getFirestore, collection, doc, getDoc, addDoc, setDoc, updateDoc, deleteField,
       onSnapshot, query, orderBy, limitToLast, serverTimestamp
     } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 
-    /* ──────────────────────────────────────────────────────────
-       PASTE YOUR NEW FIREBASE PROJECT CONFIG HERE (SAME AS CARD 2)
-       ────────────────────────────────────────────────────────── */
-   const relayFirebaseConfig = {
-
-  apiKey: "AIzaSyAGD6NeSxKpy6dABm0LUOXsFwaXv8fxmco",
-  authDomain: "bhvsy-relay-node.firebaseapp.com",
-  projectId: "bhvsy-relay-node",
-  storageBucket: "bhvsy-relay-node.firebasestorage.app",
-  messagingSenderId: "336463317198",
-  appId: "1:336463317198:web:357ef0c9a0b6f24e20e89f"
-};
-
-
-    if (!relayFirebaseConfig.apiKey || relayFirebaseConfig.apiKey.startsWith('PASTE_')) {
-      document.getElementById('gateSub').textContent = 'Configuration required. Returning to gateway...';
-      setTimeout(() => { window.location.href = 'login.html'; }, 1800);
-      throw new Error('Relay config not set.');
-    }
+    const relayFirebaseConfig = {
+      apiKey: "AIzaSyAGD6NeSxKpy6dABm0LUOXsFwaXv8fxmco",
+      authDomain: "bhvsy-relay-node.firebaseapp.com",
+      projectId: "bhvsy-relay-node",
+      storageBucket: "bhvsy-relay-node.firebasestorage.app",
+      messagingSenderId: "336463317198",
+      appId: "1:336463317198:web:357ef0c9a0b6f24e20e89f"
+    };
 
     const app = initializeApp(relayFirebaseConfig, 'relayNode');
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const REACTION_SET = ['❤️', '😂', '😮', '😢', '🔥', '✨'];
-    const QUICK_EMOJIS = ['❤️', '🫀', '💝', '😘', '✨', '🌙', '🥺', '😂', '🔥', '🥰', '💫', '🤍', '🦋', '🫶'];
+    /* Ensure permanent local persistence until manual Sign Out */
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+    /* EXPANDED INTIMATE & EXPRESSIVE REACTIONS */
+    const QUICK_REACTIONS = ['❤️', '😘', '💋', '🥰', '🥺', '😂', '🔥'];
+    const EXTRA_REACTIONS = [
+      '😍', '🫀', '💖', '💕', '💝', '🫶', '🫂', '🤗',
+      '🫠', '🤭', '😳', '🥹', '😭', '😮', '😢', '✨',
+      '🌙', '🌹', '🦋', '🤍', '💘', '😈', '👀', '🙌',
+      '👍', '🎀', '💫', '❤️‍🔥', '💞', '💓', '😘', '💋'
+    ];
+
+    const QUICK_EMOJIS = [
+      '❤️', '😘', '💋', '🫀', '💝', '🥰', '😍', '🥺',
+      '🫂', '🫶', '🫠', '🥹', '✨', '🌙', '😂', '🔥',
+      '💖', '🌹', '🦋', '🤍', '❤️‍🔥', '🤭', '💫', '😈'
+    ];
 
     let currentUid = null;
     let peerUid = null;
@@ -1396,6 +1465,7 @@
     let editState = null;
     let openPickerMsgId = null;
     let initialLoaded = false;
+    let bootStarted = false;
     let prevMsgs = new Map();
     let peerLastReadMs = 0;
     let typingTimeout = null;
@@ -1457,7 +1527,8 @@
     }
 
     function detectMagicFX(text) {
-      if (/[❤️💖💕💘😘🩷🫶🌹🫀💝]/.test(text)) return 'hearts';
+      if (/[💋😘]/.test(text)) return 'kiss';
+      if (/[❤️💖💕💘🩷🫶🌹🫀💝🫂🥰😍💞💓]/.test(text)) return 'hearts';
       if (/[✨🌟💫🌙⭐✦]/.test(text)) return 'stars';
       if (/[🔥]/.test(text)) return 'fire';
       return null;
@@ -1510,69 +1581,88 @@
     });
     scrollPill.addEventListener('click', () => scrollToBottom(false));
 
-    /* ═══ AUTH VERIFICATION & PRIVATE CONFIG LOAD ═══ */
+    function applyConfigToUI(cfg) {
+      let welcomeLine = 'Welcome back ✨';
+      let roomSubtitle = 'Our quiet space ✨';
+
+      if (cfg) {
+        usersMap = cfg.users || {};
+        if (cfg.roomSubtitle) roomSubtitle = cfg.roomSubtitle;
+
+        const allUids = Object.keys(usersMap);
+        peerUid = allUids.find((u) => u !== currentUid) || null;
+
+        const myProfile = usersMap[currentUid] || {};
+        const peerProfile = peerUid ? (usersMap[peerUid] || {}) : {};
+
+        if (myProfile.welcome) welcomeLine = myProfile.welcome;
+
+        const pName = peerProfile.name || 'Connected';
+        document.title = `✦ ${pName}`;
+        document.getElementById('peerName').textContent = pName;
+        document.getElementById('peerInitial').textContent = pName.charAt(0).toUpperCase();
+        document.getElementById('introAvatar').textContent = pName.charAt(0).toUpperCase();
+        document.getElementById('introName').textContent = pName;
+        document.getElementById('introSubtitle').textContent = roomSubtitle;
+
+        if (peerProfile.tag) {
+          const tagEl = document.getElementById('peerTag');
+          tagEl.textContent = peerProfile.tag;
+          tagEl.style.display = 'inline-block';
+        }
+      } else {
+        const fallbackName = getName(currentUid);
+        welcomeLine = `Welcome, ${fallbackName} ✨`;
+        document.getElementById('peerName').textContent = 'Direct Channel';
+      }
+
+      gateTitle.textContent = welcomeLine;
+      gateSub.textContent = roomSubtitle;
+      requestAnimationFrame(() => gateTitle.classList.add('show'));
+    }
+
+    /* ═══ PERSISTENT AUTH VERIFICATION (NO AUTO-LOGOUT ON NETWORK HICCUP) ═══ */
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
         window.location.href = 'login.html';
         return;
       }
 
+      if (bootStarted && currentUid === user.uid) return;
+      bootStarted = true;
       currentUid = user.uid;
 
+      let cfg = null;
       try {
         const cfgSnap = await getDoc(doc(db, 'meta', 'config'));
-        let welcomeLine = `Welcome back ✨`;
-        let roomSubtitle = 'Our quiet space ✨';
-
         if (cfgSnap.exists()) {
-          const cfg = cfgSnap.data();
-          usersMap = cfg.users || {};
-          if (cfg.roomSubtitle) roomSubtitle = cfg.roomSubtitle;
-
-          const allUids = Object.keys(usersMap);
-          peerUid = allUids.find((u) => u !== currentUid) || null;
-
-          const myProfile = usersMap[currentUid] || {};
-          const peerProfile = peerUid ? (usersMap[peerUid] || {}) : {};
-
-          if (myProfile.welcome) welcomeLine = myProfile.welcome;
-
-          const pName = peerProfile.name || 'Connected';
-          document.title = `✦ ${pName}`;
-          document.getElementById('peerName').textContent = pName;
-          document.getElementById('peerInitial').textContent = pName.charAt(0).toUpperCase();
-          document.getElementById('introAvatar').textContent = pName.charAt(0).toUpperCase();
-          document.getElementById('introName').textContent = pName;
-          document.getElementById('introSubtitle').textContent = roomSubtitle;
-
-          if (peerProfile.tag) {
-            const tagEl = document.getElementById('peerTag');
-            tagEl.textContent = peerProfile.tag;
-            tagEl.style.display = 'inline-block';
-          }
-        } else {
-          const fallbackName = getName(currentUid);
-          welcomeLine = `Welcome, ${fallbackName} ✨`;
-          document.getElementById('peerName').textContent = 'Direct Channel';
+          cfg = cfgSnap.data();
+          localStorage.setItem('relay_cfg_cache', JSON.stringify(cfg));
         }
-
-        /* Cinematic Post-Login Starlight Welcome */
-        gateTitle.textContent = welcomeLine;
-        gateSub.textContent = roomSubtitle;
-        requestAnimationFrame(() => gateTitle.classList.add('show'));
-        window.launchMagicFX('stars');
-
-        setTimeout(() => {
-          gateScreen.classList.add('hidden');
-        }, 1650);
-
-        initPresence();
-        initPulseListener();
-        initMessages();
       } catch (err) {
-        await signOut(auth);
-        window.location.href = 'login.html';
+        /* ONLY sign out if Firestore rules explicitly reject this UID */
+        if (err && err.code === 'permission-denied') {
+          await signOut(auth);
+          window.location.href = 'login.html';
+          return;
+        }
+        /* Network blip? Use cached config and stay logged in! */
+        try {
+          const cached = localStorage.getItem('relay_cfg_cache');
+          if (cached) cfg = JSON.parse(cached);
+        } catch (e) {}
       }
+
+      applyConfigToUI(cfg);
+      window.launchMagicFX('stars');
+
+      setTimeout(() => {
+        gateScreen.classList.add('hidden');
+      }, 1350);
+
+      initPresence();
+      initPulseListener();
+      initMessages();
     });
 
     /* ═══ PRESENCE, TYPING & SEEN RECEIPTS ═══ */
@@ -1715,8 +1805,8 @@
             : newPartnerReaction.text;
           showToast(`${getName(newPartnerReaction.uid)} reacted ${newPartnerReaction.emoji} to "${preview}"`);
           window.playChime('react');
-          if (newPartnerReaction.emoji === '❤️') window.launchMagicFX('hearts');
-          if (newPartnerReaction.emoji === '✨') window.launchMagicFX('stars');
+          const fx = detectMagicFX(newPartnerReaction.emoji);
+          if (fx) window.launchMagicFX(fx);
         }
 
         renderMessages(docs, !initialLoaded);
@@ -1772,7 +1862,6 @@
           row.dataset.ts = data.timestamp.toMillis();
         }
 
-        /* Quoted Reply Snippet (hidden on deleted messages) */
         if (!isDeleted && data.replyTo && data.replyTo.text) {
           const qDiv = document.createElement('div');
           qDiv.className = 'reply-quote';
@@ -1785,7 +1874,6 @@
         const line = document.createElement('div');
         line.className = 'bubble-line';
 
-        /* Message Bubble */
         const bubble = document.createElement('div');
 
         if (isDeleted) {
@@ -1804,7 +1892,6 @@
           bubble.className = 'msg-bubble' + (jumbo ? ' jumbo-emoji' : '');
           bubble.innerHTML = escapeHTML(data.text || '');
 
-          /* Double-Tap (Mobile) & Double-Click (Desktop) Heart Burst */
           let lastTap = 0;
           bubble.addEventListener('touchend', (e) => {
             const now = Date.now();
@@ -1820,7 +1907,6 @@
             toggleReaction(id, '❤️', reactions);
           });
 
-          /* Attached Reaction Badges */
           if (reactionEntries.length) {
             const strip = document.createElement('div');
             strip.className = 'reaction-strip';
@@ -1840,7 +1926,6 @@
             bubble.appendChild(strip);
           }
 
-          /* Floating Action Icons (React, Reply, Edit, Soft-Delete) */
           const actions = document.createElement('div');
           actions.className = 'msg-actions';
 
@@ -1907,7 +1992,6 @@
 
         row.appendChild(line);
 
-        /* Always render meta row at group end, OR whenever a message is edited or deleted */
         const nextDoc = docs[idx + 1];
         const isEndOfGroup = !nextDoc || nextDoc.data.senderUid !== data.senderUid || formatDateGroup(nextDoc.data.timestamp) !== dateLabel;
         if (isEndOfGroup || isEdited || isDeleted) {
@@ -1955,7 +2039,7 @@
       heart.textContent = '❤️';
       bubbleEl.appendChild(heart);
       window.playChime('react');
-      setTimeout(() => heart.remove(), 760);
+      setTimeout(() => heart.remove(), 680);
     }
 
     function closeOpenPickers() {
@@ -1977,9 +2061,16 @@
 
       const picker = document.createElement('div');
       picker.className = 'react-picker';
-      const myCurrent = currentReactions[currentUid] || null;
 
-      REACTION_SET.forEach((em) => {
+      /* Open downward if bubble is close to the top of the viewport */
+      const rect = row.getBoundingClientRect();
+      if (rect.top < 210) picker.classList.add('open-below');
+
+      const myCurrent = currentReactions[currentUid] || null;
+      const quickRow = document.createElement('div');
+      quickRow.className = 'react-quick-row';
+
+      const makeOptBtn = (em) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'react-opt' + (myCurrent === em ? ' selected' : '');
@@ -1989,9 +2080,35 @@
           closeOpenPickers();
           toggleReaction(msgId, em, currentReactions);
         });
-        picker.appendChild(b);
-      });
+        return b;
+      };
 
+      QUICK_REACTIONS.forEach((em) => quickRow.appendChild(makeOptBtn(em)));
+
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'react-opt more-toggle';
+      moreBtn.title = 'More reactions';
+      moreBtn.textContent = '+';
+      moreBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const isExp = picker.classList.toggle('expanded');
+        moreBtn.textContent = isExp ? '−' : '+';
+      });
+      quickRow.appendChild(moreBtn);
+      picker.appendChild(quickRow);
+
+      const moreGrid = document.createElement('div');
+      moreGrid.className = 'react-more-grid';
+      const seen = new Set(QUICK_REACTIONS);
+      EXTRA_REACTIONS.forEach((em) => {
+        if (seen.has(em)) return;
+        seen.add(em);
+        moreGrid.appendChild(makeOptBtn(em));
+      });
+      picker.appendChild(moreGrid);
+
+      picker.addEventListener('click', (ev) => ev.stopPropagation());
       row.querySelector('.bubble-line').appendChild(picker);
     }
 
@@ -2003,8 +2120,8 @@
           await updateDoc(msgRef, { [`reactions.${currentUid}`]: deleteField() });
         } else {
           window.playChime('react');
-          if (emoji === '❤️') window.launchMagicFX('hearts');
-          if (emoji === '✨') window.launchMagicFX('stars');
+          const fx = detectMagicFX(emoji);
+          if (fx) window.launchMagicFX(fx);
           await updateDoc(msgRef, { [`reactions.${currentUid}`]: emoji });
         }
       } catch (e) {}
@@ -2169,11 +2286,13 @@
       }
     }
 
-    /* SIGN OUT */
+    /* MANUAL SIGN OUT ONLY */
     document.getElementById('logoutBtn').addEventListener('click', async () => {
+      if (!confirm('Sign out of this device?')) return;
       if (currentUid) {
         await setDoc(doc(db, 'presence', currentUid), { online: false, isTyping: false, lastSeen: serverTimestamp() }, { merge: true }).catch(() => {});
       }
+      localStorage.removeItem('relay_cfg_cache');
       await signOut(auth);
       window.location.href = 'login.html';
     });
