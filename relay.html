@@ -1597,5 +1597,22 @@
       window.location.href = 'login.html';
     });
   </script>
+    <script>
+    (function () {
+      function syncAppHeight() {
+        const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        document.documentElement.style.setProperty('--app-h', h + 'px');
+        window.scrollTo(0, 0);
+      }
+      syncAppHeight();
+      window.addEventListener('resize', syncAppHeight);
+      window.addEventListener('orientationchange', syncAppHeight);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncAppHeight);
+        window.visualViewport.addEventListener('scroll', syncAppHeight);
+      }
+    })();
+  </script>
+
 </body>
 </html>
