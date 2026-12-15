@@ -15,6 +15,38 @@
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+        /* ═══ MOBILE FULLSCREEN COMPOSER FIX ═══ */
+    html, body {
+      width: 100%;
+      height: var(--app-h, 100dvh);
+      overflow: hidden;
+    }
+    .app-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--app-h, 100dvh);
+      min-height: 0;
+      overflow: hidden;
+    }
+    .chat-shell {
+      height: 100%;
+      max-height: 100%;
+      min-height: 0;
+    }
+    .chat-header, .alert-banner, .mode-bar, .emoji-tray, .composer-wrap {
+      flex-shrink: 0;
+    }
+    .chat-feed {
+      flex: 1 1 0;
+      min-height: 0;
+    }
+    .composer-wrap {
+      padding: 10px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+
+
     :root, [data-theme="dark"] {
       --bg-app: #000000;
       --bg-shell: rgba(12, 12, 16, 0.9);
