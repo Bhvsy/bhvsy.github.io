@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#000000" id="themeMeta" />
+  <title>Direct Node</title>
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ═══ INSTAGRAM-INSPIRED THEME TOKENS ═══ */
+    :root,
+    [data-theme="dark"] {
+      --bg-app:          #000000;
+      --bg-shell:        rgba(12, 12, 16, 0.84);
+      --bg-header:       rgba(10, 10, 14, 0.86);
+      --bg-composer:     rgba(16, 16, 22, 0.92);
+      --bg-input:        #16161e;
+      --bg-received:     #26262e;
+      --bg-pill:         rgba(30, 30, 40, 0.96);
+      --bg-hover:        rgba(255, 255, 255, 0.08);
+      --border:          rgba(255, 255, 255, 0.09);
+      --border-strong:   rgba(255, 255, 255, 0.16);
+      --text-primary:    #fafafa;
+      --text-secondary:  #a1a1aa;
+      --text-dim:        #71717a;
+      --sent-grad:       linear-gradient(135deg, #5b51d8 0%, #9b30ff 48%, #e1306c 100%);
+      --sent-glow:       rgba(168, 85, 247, 0.28);
+      --accent:          #c084fc;
+      --accent-pink:     #f472b6;
+      --online-green:    #22c55e;
+      --shadow-float:    0 14px 36px rgba(0, 0, 0, 0.65);
+      --star-rgb:        232, 196, 255;
+      --aurora-1:        rgba(139, 92, 246, 0.14);
+      --aurora-2:        rgba(236, 72, 153, 0.11);
+    }
+
+    [data-theme="light"] {
+      --bg-app:          #f5f5f7;
+      --bg-shell:        rgba(255, 255, 255, 0.92);
+      --bg-header:       rgba(255, 255, 255, 0.9);
+      --bg-composer:     rgba(255, 255, 255, 0.94);
+      --bg-input:        #f1f1f4;
+      --bg-received:     #efefef;
+      --bg-pill:         rgba(255, 255, 255, 0.98);
+      --bg-hover:        rgba(0, 0, 0, 0.06);
+      --border:          rgba(0, 0, 0, 0.08);
+      --border-strong:   rgba(0, 0, 0, 0.14);
+      --text-primary:    #111114;
+      --text-secondary:  #65676b;
+      --text-dim:        #8e8e93;
+      --sent-grad:       linear-gradient(135deg, #5b51d8 0%, #8b5cf6 50%, #e1306c 100%);
+      --sent-glow:       rgba(139, 92, 246, 0.22);
+      --accent:          #7c3aed;
+      --accent-pink:     #db2777;
+      --online-green:    #16a34a;
+      --shadow-float:    0 12px 32px rgba(0, 0, 0, 0.14);
+      --star-rgb:        168, 85, 247;
+      --aurora-1:        rgba(168, 85, 247, 0.09);
+      --aurora-2:        rgba(244, 114, 182, 0.09);
+    }
+
+    html, body {
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    /* ═══ AMBIENT STARLIGHT & FX CANVASES ═══ */
+    #starCanvas, #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #starCanvas { z-index: 0; }
+    #fxCanvas   { z-index: 80; }
+
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle 520px at 18% 12%, var(--aurora-1), transparent 70%),
+        radial-gradient(circle 500px at 84% 86%, var(--aurora-2), transparent 70%);
+      transition: opacity 0.6s ease;
+    }
+
+    /* ═══ HEARTBEAT FULL-SCREEN PULSE WAVE ═══ */
+    .pulse-wave-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      pointer-events: none;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(236, 72, 153, 0.24), rgba(139, 92, 246, 0.14) 45%, transparent 75%);
+    }
+    .pulse-wave-overlay.active {
+      animation: pulseWash 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pulseWash {
+      0%   { opacity: 0; transform: scale(0.85); }
+      22%  { opacity: 1; transform: scale(1.02); }
+      45%  { opacity: 0.7; transform: scale(0.98); }
+      65%  { opacity: 1; transform: scale(1.04); }
+      100% { opacity: 0; transform: scale(1.12); }
+    }
+    .pulse-ring {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 2px solid rgba(244, 114, 182, 0.65);
+      box-shadow: 0 0 60px rgba(236, 72, 153, 0.55);
+      animation: ringExpand 1.6s ease-out infinite;
+    }
+    @keyframes ringExpand {
+      0%   { transform: scale(0.5); opacity: 0.9; }
+      100% { transform: scale(4.2); opacity: 0; }
+    }
+
+    /* ═══ AUTH GATE & POST-LOGIN WELCOME VEIL ═══ */
+    .gate-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s;
+    }
+    .gate-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-orb {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #fff;
+      box-shadow: 0 0 50px rgba(168, 85, 247, 0.55);
+      animation: orbBreath 2.4s ease-in-out infinite;
+    }
+    @keyframes orbBreath {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 42px rgba(168, 85, 247, 0.45); }
+      50%      { transform: scale(1.08); box-shadow: 0 0 70px rgba(236, 72, 153, 0.65); }
+    }
+
+    .gate-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      background: linear-gradient(135deg, #ffffff 15%, #e9d5ff 60%, #fbcfe8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gate-title.show { opacity: 1; transform: translateY(0); }
+
+    .gate-sub {
+      font-size: 13px;
+      color: #a1a1aa;
+      letter-spacing: 0.4px;
+    }
+
+    /* ═══ APP SHELL ═══ */
+    .app-wrap {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .chat-shell {
+      width: 100%;
+      max-width: 780px;
+      height: 100%;
+      background: var(--bg-shell);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      transition: background 0.4s ease, border-color 0.3s ease;
+    }
+
+    /* ═══ HEADER ═══ */
+    .chat-header {
+      padding: 14px 20px;
+      background: var(--bg-header);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 20;
+    }
+
+    .peer-profile {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .avatar-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(225, 48, 108, 0.25);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-app);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      border: 2px solid var(--bg-app);
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      border: 2.5px solid var(--bg-app);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .status-dot.online {
+      background: var(--online-green);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+    }
+
+    .peer-info { min-width: 0; }
+    .peer-name-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .peer-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .peer-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(236, 72, 153, 0.16));
+      color: var(--accent-pink);
+      white-space: nowrap;
+    }
+    .peer-status {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      transform: scale(1.07);
+    }
+    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-btn.danger:hover {
+      color: #f43f5e;
+      background: rgba(244, 63, 94, 0.12);
+    }
+
+    /* ═══ LIVE REACTION / PULSE NOTIFICATION TOAST ═══ */
+    .live-toast {
+      position: absolute;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px) scale(0.92);
+      z-index: 45;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-float);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100% - 32px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.38s cubic-bezier(0.22, 1.28, 0.36, 1);
+    }
+    .live-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    /* ═══ MESSAGE FEED ═══ */
+    .chat-feed {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(168, 85, 247, 0.28) transparent;
+    }
+    .chat-feed::-webkit-scrollbar { width: 5px; }
+    .chat-feed::-webkit-scrollbar-thumb {
+      background: rgba(168, 85, 247, 0.25);
+      border-radius: 999px;
+    }
+
+    /* Intro Hero inside Empty/Top Feed */
+    .feed-intro {
+      text-align: center;
+      padding: 22px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .feed-intro-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--sent-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 10px 30px var(--sent-glow);
+    }
+    .feed-intro h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .feed-intro p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      max-width: 280px;
+      line-height: 1.45;
+    }
+
+    .date-divider {
+      text-align: center;
+      margin: 16px 0 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dim);
+      letter-spacing: 0.4px;
+    }
+
+    /* ═══ MESSAGE ROWS & INSTAGRAM BUBBLE GROUPING ═══ */
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 10px;
+      position: relative;
+      max-width: 100%;
+    }
+    .msg-row.grouped { margin-top: -6px; }
+    .msg-row.has-reactions { margin-bottom: 22px; }
+    .msg-row.mine { align-items: flex-end; }
+    .msg-row.theirs { align-items: flex-start; }
+
+    .msg-row.animate-in {
+      animation: msgPopIn 0.36s cubic-bezier(0.22, 1.28, 0.36, 1) both;
+    }
+    @keyframes msgPopIn {
+      0%   { opacity: 0; transform: translateY(14px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .msg-row.highlight-flash .msg-bubble {
+      box-shadow: 0 0 0 3px var(--accent-pink), 0 0 28px rgba(236, 72, 153, 0.45);
+      transition: box-shadow 0.3s ease;
+    }
+
+    /* Quoted Reply Snippet */
+    .reply-quote {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      margin-bottom: 4px;
+      border-radius: 14px;
+      background: var(--bg-hover);
+      border-left: 2.5px solid var(--accent);
+      max-width: 72%;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.2s ease;
+    }
+    .reply-quote:hover { opacity: 0.85; }
+    .reply-quote strong { color: var(--text-primary); font-weight: 600; margin-right: 4px; }
+
+    .bubble-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 82%;
+      position: relative;
+    }
+    .msg-row.mine .bubble-line { flex-direction: row-reverse; }
+
+    .msg-bubble {
+      position: relative;
+      padding: 10px 15px;
+      border-radius: 22px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      user-select: text;
+      touch-action: manipulation;
+      transition: transform 0.18s cubic-bezier(0.22, 1.28, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .msg-bubble:active { transform: scale(0.97); }
+
+    .msg-row.mine .msg-bubble {
+      background: var(--sent-grad);
+      color: #ffffff;
+      box-shadow: 0 6px 22px -6px var(--sent-glow);
+      border-bottom-right-radius: 6px;
+    }
+    .msg-row.mine.grouped .msg-bubble { border-top-right-radius: 6px; }
+
+    .msg-row.theirs .msg-bubble {
+      background: var(--bg-received);
+      color: var(--text-primary);
+      border-bottom-left-radius: 6px;
+    }
+    .msg-row.theirs.grouped .msg-bubble { border-top-left-radius: 6px; }
+
+    /* Jumbo Emoji-Only Bubble */
+    .msg-bubble.jumbo-emoji {
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 4px 6px;
+      font-size: 38px;
+      line-height: 1.15;
+      animation: jumboBounce 0.48s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    @keyframes jumboBounce {
+      0%   { transform: scale(0.5) rotate(-6deg); }
+      60%  { transform: scale(1.18) rotate(3deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    /* Double-Tap Burst Heart on Bubble */
+    .burst-heart {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 42px;
+      pointer-events: none;
+      z-index: 25;
+      filter: drop-shadow(0 6px 16px rgba(236, 72, 153, 0.7));
+      animation: heartBurstPop 0.72s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+    }
+    @keyframes heartBurstPop {
+      0%   { transform: translate(-50%, -50%) scale(0) rotate(-14deg); opacity: 0; }
+      35%  { transform: translate(-50%, -65%) scale(1.35) rotate(6deg); opacity: 1; }
+      70%  { transform: translate(-50%, -85%) scale(1.05) rotate(-4deg); opacity: 0.95; }
+      100% { transform: translate(-50%, -120%) scale(0.7); opacity: 0; }
+    }
+
+    /* Hover / Quick Action Buttons beside Bubble */
+    .msg-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .msg-row:hover .msg-actions,
+    .msg-row.actions-open .msg-actions {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .act-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.18s ease;
+    }
+    .act-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      transform: scale(1.12);
+    }
+    .act-btn.del:hover { color: #f43f5e; }
+    .act-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Floating Instagram Reaction Picker Pill */
+    .react-picker {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-float);
+      animation: pickerSpring 0.26s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+    }
+    .msg-row.mine .react-picker { right: 0; }
+    .msg-row.theirs .react-picker { left: 0; }
+    @keyframes pickerSpring {
+      0%   { opacity: 0; transform: translateY(8px) scale(0.78); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .react-opt {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s cubic-bezier(0.22, 1.5, 0.36, 1), background 0.15s;
+    }
+    .react-opt:hover {
+      transform: scale(1.42) translateY(-5px);
+      background: var(--bg-hover);
+    }
+    .react-opt.selected {
+      background: rgba(168, 85, 247, 0.24);
+      transform: scale(1.12);
+    }
+
+    /* Attached Reaction Badges on Corner of Bubble */
+    .reaction-strip {
+      position: absolute;
+      bottom: -15px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 5;
+    }
+    .msg-row.mine .reaction-strip { right: 10px; }
+    .msg-row.theirs .reaction-strip { left: 10px; }
+
+    .reaction-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      border: 1.5px solid var(--bg-app);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+      font-size: 13px;
+      cursor: pointer;
+      animation: badgePop 0.34s cubic-bezier(0.22, 1.5, 0.36, 1);
+      transition: transform 0.16s ease;
+    }
+    .reaction-badge:hover { transform: scale(1.16); }
+    .reaction-badge .r-who {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    @keyframes badgePop {
+      0%   { transform: scale(0); }
+      70%  { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    /* Meta Footer under Bubble (Time + Reacted Note + Seen) */
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 0 4px;
+      font-size: 10.5px;
+      color: var(--text-dim);
+    }
+    .msg-row.has-reactions .msg-meta { margin-top: 16px; }
+    .seen-label {
+      font-weight: 600;
+      color: var(--accent);
+      animation: fadeIn 0.35s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ═══ TYPING INDICATOR ═══ */
+    .typing-row {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0 8px;
+      animation: msgPopIn 0.3s ease;
+    }
+    .typing-row.show { display: flex; }
+
+    .typing-bubble {
+      padding: 12px 16px;
+      border-radius: 22px;
+      border-bottom-left-radius: 6px;
+      background: var(--bg-received);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .typing-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-secondary);
+      animation: igDotBounce 1.3s ease-in-out infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes igDotBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30%           { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* Scroll-to-Bottom Pill */
+    .scroll-pill {
+      position: absolute;
+      bottom: 92px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 30;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-pill);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-pill.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ═══ REPLY BANNER & QUICK EMOJI TRAY ═══ */
+    .reply-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: var(--bg-header);
+      border-top: 1px solid var(--border);
+      animation: slideUp 0.22s ease;
+    }
+    .reply-bar.show { display: flex; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .reply-bar-info {
+      min-width: 0;
+      border-left: 3px solid var(--accent-pink);
+      padding-left: 10px;
+    }
+    .reply-bar-title { font-size: 11.5px; font-weight: 600; color: var(--accent-pink); }
+    .reply-bar-text {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .emoji-tray {
+      display: none;
+      padding: 10px 16px;
+      background: var(--bg-header);
+      border-top: 1px solid var(--border);
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: slideUp 0.22s ease;
+    }
+    .emoji-tray.show { display: flex; }
+    .tray-emoji {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      font-size: 22px;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.22, 1.4, 0.36, 1), background 0.15s;
+    }
+    .tray-emoji:hover {
+      background: var(--bg-hover);
+      transform: scale(1.28);
+    }
+
+    /* ═══ COMPOSER BAR ═══ */
+    .composer-wrap {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: var(--bg-composer);
+      border-top: 1px solid var(--border);
+      z-index: 20;
+    }
+
+    .composer-pill {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 6px 8px 6px 10px;
+      border-radius: 28px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .composer-pill:focus-within {
+      border-color: rgba(168, 85, 247, 0.55);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.14);
+    }
+
+    .comp-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    .comp-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+      transform: scale(1.1);
+    }
+    .comp-btn.pulse-btn { color: var(--accent-pink); }
+    .comp-btn.pulse-btn:hover {
+      background: rgba(236, 72, 153, 0.14);
+      transform: scale(1.18);
+    }
+    .comp-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #msgInput {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.4;
+      padding: 7px 4px;
+      max-height: 112px;
+      resize: none;
+      outline: none;
+    }
+    #msgInput::placeholder { color: var(--text-dim); font-size: 14.5px; }
+
+    /* Dynamic Morphing Send / Quick-Heart Button */
+    .send-action {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: transparent;
+      color: var(--accent-pink);
+      flex-shrink: 0;
+      transition: all 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    .send-action:hover { transform: scale(1.14); }
+    .send-action:active { transform: scale(0.92); }
+    .send-action.has-text {
+      background: var(--sent-grad);
+      color: #ffffff;
+      padding: 0 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px var(--sent-glow);
+    }
+
+    /* ═══ MOBILE FULL-BLEED APP FEEL ═══ */
+    @media (max-width: 640px) {
+      .app-wrap { padding: 0; }
+      .chat-shell {
+        max-width: 100%;
+        border-radius: 0;
+        border: none;
+      }
+      .chat-header { padding: 12px 14px; }
+      .chat-feed { padding: 14px 12px 18px; }
+      .bubble-line { max-width: 88%; }
+      .msg-actions { opacity: 0.7; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+  <div class="aurora-bg"></div>
+  <div class="pulse-wave-overlay" id="pulseOverlay"><div class="pulse-ring"></div></div>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- POST-LOGIN WELCOME / AUTH GATE -->
+  <div class="gate-screen" id="gateScreen">
+    <div class="gate-orb" id="gateOrb">✦</div>
+    <div class="gate-title" id="gateTitle"></div>
+    <div class="gate-sub" id="gateSub">Verifying encrypted session...</div>
+  </div>
+
+  <!-- MAIN CHAT APPLICATION -->
+  <div class="app-wrap">
+    <div class="chat-shell">
+
+      <!-- HEADER -->
+      <header class="chat-header">
+        <div class="peer-profile">
+          <div class="avatar-ring">
+            <div class="avatar-inner" id="peerInitial">✦</div>
+            <span class="status-dot" id="peerStatusDot"></span>
+          </div>
+          <div class="peer-info">
+            <div class="peer-name-row">
+              <span class="peer-name" id="peerName">...</span>
+              <span class="peer-tag" id="peerTag" style="display:none;"></span>
+            </div>
+            <div class="peer-status" id="peerStatusText">Connecting...</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" id="soundToggle" title="Toggle subtle chimes" aria-label="Toggle sound">
+            <svg id="soundOnIcon" viewBox="0 0 24 24">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="soundOffIcon" viewBox="0 0 24 24" style="display:none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+
+          <button class="icon-btn" id="themeToggle" title="Switch Dark / Light theme" aria-label="Toggle theme">
+            <svg id="sunIcon" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg id="moonIcon" viewBox="0 0 24 24" style="display:none;">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+
+          <button class="icon-btn danger" id="logoutBtn" title="Sign out" aria-label="Sign out">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- LIVE REACTION / PULSE TOAST -->
+      <div class="live-toast" id="liveToast"></div>
+
+      <!-- MESSAGE FEED -->
+      <main class="chat-feed" id="chatFeed">
+        <div class="feed-intro" id="feedIntro">
+          <div class="feed-intro-avatar" id="introAvatar">✦</div>
+          <h3 id="introName">Private Space</h3>
+          <p id="introSubtitle">End-to-end private channel</p>
+        </div>
+        <div id="messagesList"></div>
+        <div class="typing-row" id="typingRow">
+          <div class="typing-bubble">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+        </div>
+      </main>
+
+      <!-- SCROLL TO LATEST -->
+      <button class="scroll-pill" id="scrollPill">↓ New messages</button>
+
+      <!-- REPLY PREVIEW BAR -->
+      <div class="reply-bar" id="replyBar">
+        <div class="reply-bar-info">
+          <div class="reply-bar-title" id="replyBarTitle">Replying</div>
+          <div class="reply-bar-text" id="replyBarText"></div>
+        </div>
+        <button class="icon-btn" id="cancelReplyBtn" aria-label="Cancel reply">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <!-- QUICK EMOJI TRAY -->
+      <div class="emoji-tray" id="emojiTray"></div>
+
+      <!-- COMPOSER -->
+      <footer class="composer-wrap">
+        <div class="composer-pill">
+          <button class="comp-btn" id="emojiToggleBtn" title="Emojis" aria-label="Open emoji tray">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+              <line x1="9" y1="9" x2="9.01" y2="9" />
+              <line x1="15" y1="9" x2="15.01" y2="9" />
+            </svg>
+          </button>
+
+          <button class="comp-btn pulse-btn" id="pulseBtn" title="Send a live heartbeat wave" aria-label="Send pulse">
+            <svg viewBox="0 0 24 24">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          </button>
+
+          <textarea id="msgInput" rows="1" placeholder="Message..." autocomplete="off"></textarea>
+
+          <button class="send-action" id="sendActionBtn" aria-label="Send">❤️</button>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ═══ STARFIELD, PARTICLE FX, AUDIO & THEME ENGINE ═══ -->
+  <script>
+    /* 1. THEME SYSTEM (DARK DEFAULT) */
+    const htmlEl = document.documentElement;
+    const themeMeta = document.getElementById('themeMeta');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('relay_theme', theme);
+      const isDark = theme === 'dark';
+      sunIcon.style.display = isDark ? 'block' : 'none';
+      moonIcon.style.display = isDark ? 'none' : 'block';
+      themeMeta.setAttribute('content', isDark ? '#000000' : '#ffffff');
+    }
+    applyTheme(localStorage.getItem('relay_theme') || 'dark');
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    /* 2. SUBTLE WEB AUDIO CHIMES (ZERO EXTERNAL FILES) */
+    let soundEnabled = localStorage.getItem('relay_sound') !== 'off';
+    const soundOnIcon = document.getElementById('soundOnIcon');
+    const soundOffIcon = document.getElementById('soundOffIcon');
+    let audioCtx = null;
+
+    function syncSoundIcon() {
+      soundOnIcon.style.display = soundEnabled ? 'block' : 'none';
+      soundOffIcon.style.display = soundEnabled ? 'none' : 'block';
+    }
+    syncSoundIcon();
+
+    document.getElementById('soundToggle').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('relay_sound', soundEnabled ? 'on' : 'off');
+      syncSoundIcon();
+    });
+
+    window.playChime = function (type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'send') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.start(now); osc.stop(now + 0.12);
+        } else if (type === 'receive') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.19);
+        } else if (type === 'react') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(820, now);
+          osc.frequency.exponentialRampToValueAtTime(1180, now + 0.09);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now); osc.stop(now + 0.15);
+        } else if (type === 'pulse') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(150, now + 0.25);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now); osc.stop(now + 0.36);
+        }
+      } catch (e) {}
+    };
+
+    /* 3. AMBIENT TWINKLING STARFIELD */
+    (function () {
+      const cvs = document.getElementById('starCanvas');
+      const ctx = cvs.getContext('2d');
+      let w, h, stars = [];
+
+      function init() {
+        w = cvs.width = window.innerWidth;
+        h = cvs.height = window.innerHeight;
+        const count = Math.min(75, Math.floor((w * h) / 17000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.45 + 0.35,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.02 + 0.007,
+          dy: -(Math.random() * 0.15 + 0.04)
+        }));
+      }
+      window.addEventListener('resize', init);
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const rgb = getComputedStyle(htmlEl).getPropertyValue('--star-rgb').trim() || '232, 196, 255';
+        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+
+        for (const s of stars) {
+          s.phase += s.speed;
+          s.y += s.dy;
+          if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
+          const alpha = (0.18 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase))) * (isDark ? 0.72 : 0.32);
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      init();
+      draw();
+    })();
+
+    /* 4. MAGIC EMOJI & INTIMACY PARTICLE ENGINE */
+    (function () {
+      const cvs = document.getElementById('fxCanvas');
+      const ctx = cvs.getContext('2d');
+      let w, h;
+      const particles = [];
+
+      function resize() {
+        w = cvs.width = window.innerWidth;
+        h = cvs.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      window.launchMagicFX = function (kind) {
+        const sets = {
+          hearts: ['❤️', '💖', '✨', '💕', '🩷'],
+          stars:  ['✨', '🌟', '💫', '✦', '🌙'],
+          fire:   ['🔥', '✨', '💛', '🧡'],
+          pulse:  ['💖', '✨', '💫', '🩷', '✦']
+        };
+        const glyphs = sets[kind] || sets.hearts;
+        const count = kind === 'pulse' ? 34 : 24;
+
+        for (let i = 0; i < count; i++) {
+          const fromCenter = kind === 'pulse';
+          const angle = Math.random() * Math.PI * 2;
+          const speed = fromCenter ? (Math.random() * 5 + 2.2) : (Math.random() * 2.5 + 1.8);
+          particles.push({
+            x: fromCenter ? w / 2 : (Math.random() * w * 0.8 + w * 0.1),
+            y: fromCenter ? h / 2 : (h + 20 + Math.random() * 60),
+            vx: fromCenter ? Math.cos(angle) * speed : (Math.random() - 0.5) * 2.2,
+            vy: fromCenter ? Math.sin(angle) * speed - 1.2 : -(Math.random() * 4.4 + 2.8),
+            size: Math.random() * 18 + 16,
+            glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
+            alpha: 1,
+            decay: Math.random() * 0.008 + 0.009,
+            rot: (Math.random() - 0.5) * 0.5,
+            vrot: (Math.random() - 0.5) * 0.04,
+            wobble: Math.random() * Math.PI * 2
+          });
+        }
+      };
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.wobble += 0.06;
+          p.x += p.vx + Math.sin(p.wobble) * 0.55;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.font = `${p.size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(p.glyph, 0, 0);
+          ctx.restore();
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+  </script>
+
+  <!-- ═══ ISOLATED FIREBASE CHAT ENGINE ═══ -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+    import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+    import {
+      getFirestore, collection, doc, getDoc, addDoc, setDoc, updateDoc, deleteDoc, deleteField,
+      onSnapshot, query, orderBy, limitToLast, serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+    /* ──────────────────────────────────────────────────────────
+       PASTE YOUR NEW FIREBASE PROJECT CONFIG HERE (SAME AS CARD 2)
+       ────────────────────────────────────────────────────────── */
+    const relayFirebaseConfig = {
+      apiKey: "PASTE_NEW_API_KEY",
+      authDomain: "PASTE_NEW_AUTH_DOMAIN",
+      projectId: "PASTE_NEW_PROJECT_ID",
+      storageBucket: "PASTE_NEW_STORAGE_BUCKET",
+      messagingSenderId: "PASTE_NEW_SENDER_ID",
+      appId: "PASTE_NEW_APP_ID"
+    };
+
+    if (!relayFirebaseConfig.apiKey || relayFirebaseConfig.apiKey.startsWith('PASTE_')) {
+      document.getElementById('gateSub').textContent = 'Configuration required. Returning to gateway...';
+      setTimeout(() => { window.location.href = 'login.html'; }, 1800);
+      throw new Error('Relay config not set.');
+    }
+
+    const app = initializeApp(relayFirebaseConfig, 'relayNode');
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const REACTION_SET = ['❤️', '😂', '😮', '😢', '🔥', '✨'];
+    const QUICK_EMOJIS = ['❤️', '😘', '✨', '🌙', '🥺', '😂', '🔥', '🥰', '💫', '🤍', '🦋', '🌹', '🫶', '💖'];
+
+    let currentUid = null;
+    let peerUid = null;
+    let usersMap = {};
+    let replyState = null;
+    let openPickerMsgId = null;
+    let initialLoaded = false;
+    let prevMsgs = new Map();
+    let peerLastReadMs = 0;
+    let typingTimeout = null;
+    let isCurrentlyTyping = false;
+    const pageBootTime = Date.now();
+    let lastPulseHandled = 0;
+
+    /* DOM REFS */
+    const gateScreen = document.getElementById('gateScreen');
+    const gateTitle = document.getElementById('gateTitle');
+    const gateSub = document.getElementById('gateSub');
+    const chatFeed = document.getElementById('chatFeed');
+    const messagesList = document.getElementById('messagesList');
+    const typingRow = document.getElementById('typingRow');
+    const msgInput = document.getElementById('msgInput');
+    const sendActionBtn = document.getElementById('sendActionBtn');
+    const liveToast = document.getElementById('liveToast');
+    const scrollPill = document.getElementById('scrollPill');
+    const replyBar = document.getElementById('replyBar');
+    const replyBarTitle = document.getElementById('replyBarTitle');
+    const replyBarText = document.getElementById('replyBarText');
+    const emojiTray = document.getElementById('emojiTray');
+    const pulseOverlay = document.getElementById('pulseOverlay');
+
+    /* BUILD QUICK EMOJI TRAY */
+    QUICK_EMOJIS.forEach((em) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tray-emoji';
+      b.textContent = em;
+      b.addEventListener('click', () => {
+        msgInput.value += em;
+        updateComposerState();
+        msgInput.focus();
+      });
+      emojiTray.appendChild(b);
+    });
+
+    document.getElementById('emojiToggleBtn').addEventListener('click', () => {
+      emojiTray.classList.toggle('show');
+    });
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;')
+        .replace(/\n/g, '<br>');
+    }
+
+    function isOnlyEmojis(str) {
+      const stripped = str.trim();
+      if (!stripped || stripped.length > 14) return false;
+      const withoutEmoji = stripped.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s]/gu, '');
+      return withoutEmoji.length === 0;
+    }
+
+    function detectMagicFX(text) {
+      if (/[❤️💖💕💘😘🩷🫶🌹]/.test(text)) return 'hearts';
+      if (/[✨🌟💫🌙⭐✦]/.test(text)) return 'stars';
+      if (/[🔥]/.test(text)) return 'fire';
+      return null;
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      liveToast.textContent = text;
+      liveToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => liveToast.classList.remove('show'), 3200);
+    }
+
+    function getName(uid) {
+      if (usersMap[uid] && usersMap[uid].name) return usersMap[uid].name;
+      if (uid === currentUid && auth.currentUser?.email) {
+        const raw = auth.currentUser.email.split('@')[0];
+        return raw.charAt(0).toUpperCase() + raw.slice(1);
+      }
+      return 'Peer';
+    }
+
+    function formatTime(ts) {
+      if (!ts || !ts.toDate) return '';
+      return ts.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formatDateGroup(ts) {
+      if (!ts || !ts.toDate) return 'Today';
+      const d = ts.toDate();
+      const today = new Date();
+      const yest = new Date();
+      yest.setDate(today.getDate() - 1);
+      if (d.toDateString() === today.toDateString()) return 'Today';
+      if (d.toDateString() === yest.toDateString()) return 'Yesterday';
+      return d.toLocaleDateString([], { day: 'numeric', month: 'short', year: d.getFullYear() !== today.getFullYear() ? 'numeric' : undefined });
+    }
+
+    function isNearBottom() {
+      return chatFeed.scrollHeight - chatFeed.scrollTop - chatFeed.clientHeight < 130;
+    }
+
+    function scrollToBottom(instant = false) {
+      chatFeed.scrollTo({ top: chatFeed.scrollHeight, behavior: instant ? 'auto' : 'smooth' });
+      scrollPill.classList.remove('show');
+    }
+
+    chatFeed.addEventListener('scroll', () => {
+      if (isNearBottom()) scrollPill.classList.remove('show');
+    });
+    scrollPill.addEventListener('click', () => scrollToBottom(false));
+
+    /* ═══ AUTH VERIFICATION & PRIVATE CONFIG LOAD ═══ */
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      currentUid = user.uid;
+
+      try {
+        const cfgSnap = await getDoc(doc(db, 'meta', 'config'));
+        let welcomeLine = `Welcome back ✨`;
+        let roomSubtitle = 'Our quiet space ✨';
+
+        if (cfgSnap.exists()) {
+          const cfg = cfgSnap.data();
+          usersMap = cfg.users || {};
+          if (cfg.roomSubtitle) roomSubtitle = cfg.roomSubtitle;
+
+          const allUids = Object.keys(usersMap);
+          peerUid = allUids.find((u) => u !== currentUid) || null;
+
+          const myProfile = usersMap[currentUid] || {};
+          const peerProfile = peerUid ? (usersMap[peerUid] || {}) : {};
+
+          if (myProfile.welcome) welcomeLine = myProfile.welcome;
+
+          const pName = peerProfile.name || 'Connected';
+          document.title = `✦ ${pName}`;
+          document.getElementById('peerName').textContent = pName;
+          document.getElementById('peerInitial').textContent = pName.charAt(0).toUpperCase();
+          document.getElementById('introAvatar').textContent = pName.charAt(0).toUpperCase();
+          document.getElementById('introName').textContent = pName;
+          document.getElementById('introSubtitle').textContent = roomSubtitle;
+
+          if (peerProfile.tag) {
+            const tagEl = document.getElementById('peerTag');
+            tagEl.textContent = peerProfile.tag;
+            tagEl.style.display = 'inline-block';
+          }
+        } else {
+          const fallbackName = getName(currentUid);
+          welcomeLine = `Welcome, ${fallbackName} ✨`;
+          document.getElementById('peerName').textContent = 'Direct Channel';
+        }
+
+        /* Cinematic Post-Login Starlight Welcome */
+        gateTitle.textContent = welcomeLine;
+        gateSub.textContent = roomSubtitle;
+        requestAnimationFrame(() => gateTitle.classList.add('show'));
+        window.launchMagicFX('stars');
+
+        setTimeout(() => {
+          gateScreen.classList.add('hidden');
+        }, 1650);
+
+        initPresence();
+        initPulseListener();
+        initMessages();
+      } catch (err) {
+        /* If Firestore rules deny this UID, immediately kick back */
+        await signOut(auth);
+        window.location.href = 'login.html';
+      }
+    });
+
+    /* ═══ PRESENCE, TYPING & SEEN RECEIPTS ═══ */
+    function initPresence() {
+      const myPresRef = doc(db, 'presence', currentUid);
+
+      const updateMyPresence = (fields) => {
+        setDoc(myPresRef, { ...fields, lastSeen: serverTimestamp() }, { merge: true }).catch(() => {});
+      };
+
+      updateMyPresence({ online: true, isTyping: false, lastReadAt: serverTimestamp() });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          updateMyPresence({ online: true, lastReadAt: serverTimestamp() });
+        } else {
+          updateMyPresence({ online: false, isTyping: false });
+        }
+      });
+
+      window.addEventListener('beforeunload', () => {
+        updateMyPresence({ online: false, isTyping: false });
+      });
+
+      /* Watch Peer Presence (either known peerUid or collection scan of the 2 docs) */
+      onSnapshot(collection(db, 'presence'), (snap) => {
+        snap.forEach((docSnap) => {
+          if (docSnap.id === currentUid) return;
+          if (!peerUid) peerUid = docSnap.id;
+          const p = docSnap.data();
+
+          const dot = document.getElementById('peerStatusDot');
+          const statusTxt = document.getElementById('peerStatusText');
+
+          if (p.isTyping) {
+            dot.classList.add('online');
+            statusTxt.textContent = 'Typing...';
+            typingRow.classList.add('show');
+            if (isNearBottom()) scrollToBottom(false);
+          } else {
+            typingRow.classList.remove('show');
+            if (p.online) {
+              dot.classList.add('online');
+              statusTxt.textContent = 'Active now';
+            } else {
+              dot.classList.remove('online');
+              statusTxt.textContent = p.lastSeen ? `Last seen ${formatTime(p.lastSeen)}` : 'Offline';
+            }
+          }
+
+          if (p.lastReadAt && p.lastReadAt.toMillis) {
+            peerLastReadMs = p.lastReadAt.toMillis();
+            updateSeenMarker();
+          }
+        });
+      });
+    }
+
+    function markAsRead() {
+      if (!currentUid || document.visibilityState !== 'visible') return;
+      setDoc(doc(db, 'presence', currentUid), { lastReadAt: serverTimestamp() }, { merge: true }).catch(() => {});
+    }
+
+    function setTypingState(active) {
+      if (!currentUid || isCurrentlyTyping === active) return;
+      isCurrentlyTyping = active;
+      setDoc(doc(db, 'presence', currentUid), { isTyping: active, online: true }, { merge: true }).catch(() => {});
+    }
+
+    /* ═══ LIVE SYNCHRONIZED HEARTBEAT PULSE ═══ */
+    function triggerVisualPulse(senderName) {
+      pulseOverlay.classList.remove('active');
+      void pulseOverlay.offsetWidth;
+      pulseOverlay.classList.add('active');
+      window.launchMagicFX('pulse');
+      window.playChime('pulse');
+      showToast(`💖 ${senderName} sent you a heartbeat`);
+    }
+
+    function initPulseListener() {
+      onSnapshot(doc(db, 'meta', 'pulse'), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (!data.sentAt || data.sentAt <= pageBootTime || data.sentAt === lastPulseHandled) return;
+        lastPulseHandled = data.sentAt;
+        const senderLabel = data.senderUid === currentUid ? 'You' : getName(data.senderUid);
+        triggerVisualPulse(senderLabel);
+      });
+    }
+
+    document.getElementById('pulseBtn').addEventListener('click', async () => {
+      const now = Date.now();
+      lastPulseHandled = now;
+      triggerVisualPulse('You');
+      try {
+        await setDoc(doc(db, 'meta', 'pulse'), {
+          senderUid: currentUid,
+          sentAt: now
+        });
+      } catch (e) {}
+    });
+
+    /* ═══ MESSAGES & LIVE REACTION ENGINE ═══ */
+    function initMessages() {
+      const q = query(collection(db, 'messages'), orderBy('timestamp', 'asc'), limitToLast(160));
+
+      onSnapshot(q, (snapshot) => {
+        const wasNearBottom = isNearBottom();
+        const docs = [];
+        let incomingAdded = false;
+        let newPartnerReaction = null;
+
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          docs.push({ id: docSnap.id, data });
+
+          if (initialLoaded) {
+            const old = prevMsgs.get(docSnap.id);
+            if (!old) {
+              if (data.senderUid !== currentUid) {
+                incomingAdded = true;
+                window.playChime('receive');
+                const fx = detectMagicFX(data.text || '');
+                if (fx) window.launchMagicFX(fx);
+              }
+            } else {
+              const oldR = old.reactions || {};
+              const newR = data.reactions || {};
+              for (const [uid, em] of Object.entries(newR)) {
+                if (uid !== currentUid && oldR[uid] !== em) {
+                  newPartnerReaction = { uid, emoji: em, text: data.text || '' };
+                }
+              }
+            }
+          }
+        });
+
+        if (newPartnerReaction) {
+          const preview = newPartnerReaction.text.length > 26
+            ? newPartnerReaction.text.slice(0, 26) + '…'
+            : newPartnerReaction.text;
+          showToast(`${getName(newPartnerReaction.uid)} reacted ${newPartnerReaction.emoji} to "${preview}"`);
+          window.playChime('react');
+          if (newPartnerReaction.emoji === '❤️') window.launchMagicFX('hearts');
+          if (newPartnerReaction.emoji === '✨') window.launchMagicFX('stars');
+        }
+
+        renderMessages(docs, !initialLoaded);
+
+        prevMsgs = new Map(docs.map((d) => [d.id, d.data]));
+
+        if (!initialLoaded) {
+          initialLoaded = true;
+          scrollToBottom(true);
+          markAsRead();
+        } else {
+          if (incomingAdded) markAsRead();
+          if (wasNearBottom || !incomingAdded) {
+            scrollToBottom(false);
+          } else if (incomingAdded) {
+            scrollPill.classList.add('show');
+          }
+        }
+      });
+    }
+
+    function renderMessages(docs, isFirstRender) {
+      messagesList.innerHTML = '';
+      let lastDateLabel = '';
+      let lastSender = null;
+
+      docs.forEach((item, idx) => {
+        const { id, data } = item;
+        const isMine = data.senderUid === currentUid;
+        const dateLabel = formatDateGroup(data.timestamp);
+
+        if (dateLabel !== lastDateLabel) {
+          const div = document.createElement('div');
+          div.className = 'date-divider';
+          div.textContent = dateLabel;
+          messagesList.appendChild(div);
+          lastDateLabel = dateLabel;
+          lastSender = null;
+        }
+
+        const reactions = data.reactions || {};
+        const reactionEntries = Object.entries(reactions).filter(([, em]) => Boolean(em));
+        const grouped = lastSender === data.senderUid;
+        const isBrandNew = !isFirstRender && !prevMsgs.has(id);
+
+        const row = document.createElement('div');
+        row.className = `msg-row ${isMine ? 'mine' : 'theirs'}${grouped ? ' grouped' : ''}${reactionEntries.length ? ' has-reactions' : ''}${isBrandNew ? ' animate-in' : ''}`;
+        row.dataset.id = id;
+        if (data.timestamp && data.timestamp.toMillis) {
+          row.dataset.ts = data.timestamp.toMillis();
+        }
+
+        /* Quoted Reply Snippet */
+        if (data.replyTo && data.replyTo.text) {
+          const qDiv = document.createElement('div');
+          qDiv.className = 'reply-quote';
+          const qAuthor = data.replyTo.senderUid === currentUid ? 'You' : getName(data.replyTo.senderUid);
+          qDiv.innerHTML = `<strong>${escapeHTML(qAuthor)}</strong>${escapeHTML(data.replyTo.text)}`;
+          qDiv.addEventListener('click', () => jumpToMessage(data.replyTo.id));
+          row.appendChild(qDiv);
+        }
+
+        const line = document.createElement('div');
+        line.className = 'bubble-line';
+
+        /* Message Bubble */
+        const bubble = document.createElement('div');
+        const jumbo = isOnlyEmojis(data.text || '');
+        bubble.className = 'msg-bubble' + (jumbo ? ' jumbo-emoji' : '');
+        bubble.innerHTML = escapeHTML(data.text || '');
+
+        /* Double-Tap (Mobile) & Double-Click (Desktop) Heart Burst */
+        let lastTap = 0;
+        bubble.addEventListener('touchend', (e) => {
+          const now = Date.now();
+          if (now - lastTap < 300 && now - lastTap > 0) {
+            e.preventDefault();
+            triggerHeartBurstOnBubble(bubble);
+            toggleReaction(id, '❤️', reactions);
+          }
+          lastTap = now;
+        });
+        bubble.addEventListener('dblclick', () => {
+          triggerHeartBurstOnBubble(bubble);
+          toggleReaction(id, '❤️', reactions);
+        });
+
+        /* Attached Reaction Badges */
+        if (reactionEntries.length) {
+          const strip = document.createElement('div');
+          strip.className = 'reaction-strip';
+          reactionEntries.forEach(([rUid, emoji]) => {
+            const badge = document.createElement('span');
+            badge.className = 'reaction-badge';
+            const who = rUid === currentUid ? 'You' : getName(rUid);
+            badge.title = `${who} reacted ${emoji}`;
+            badge.innerHTML = `<span>${emoji}</span>${rUid !== currentUid ? `<span class="r-who">${escapeHTML(who)}</span>` : ''}`;
+            badge.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              if (rUid === currentUid) toggleReaction(id, emoji, reactions);
+              else showToast(`${who} reacted ${emoji} to this message`);
+            });
+            strip.appendChild(badge);
+          });
+          bubble.appendChild(strip);
+        }
+
+        /* Floating Action Icons (React, Reply, Unsend) */
+        const actions = document.createElement('div');
+        actions.className = 'msg-actions';
+
+        const reactBtn = document.createElement('button');
+        reactBtn.className = 'act-btn';
+        reactBtn.title = 'React to message';
+        reactBtn.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
+        reactBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          openReactionPicker(row, id, reactions);
+        });
+
+        const replyBtn = document.createElement('button');
+        replyBtn.className = 'act-btn';
+        replyBtn.title = 'Reply';
+        replyBtn.innerHTML = `<svg viewBox="0 0 24 24"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>`;
+        replyBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          startReply(id, data.text, data.senderUid);
+        });
+
+        actions.appendChild(reactBtn);
+        actions.appendChild(replyBtn);
+
+        if (isMine) {
+          const delBtn = document.createElement('button');
+          delBtn.className = 'act-btn del';
+          delBtn.title = 'Unsend';
+          delBtn.innerHTML = `<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`;
+          delBtn.addEventListener('click', async (ev) => {
+            ev.stopPropagation();
+            if (!confirm('Unsend this message?')) return;
+            try { await deleteDoc(doc(db, 'messages', id)); } catch (e) {}
+          });
+          actions.appendChild(delBtn);
+        }
+
+        line.appendChild(bubble);
+        line.appendChild(actions);
+        row.appendChild(line);
+
+        /* Show timestamp on last message of a sender's streak or if reacted */
+        const nextDoc = docs[idx + 1];
+        const isEndOfGroup = !nextDoc || nextDoc.data.senderUid !== data.senderUid || formatDateGroup(nextDoc.data.timestamp) !== dateLabel;
+        if (isEndOfGroup) {
+          const meta = document.createElement('div');
+          meta.className = 'msg-meta';
+          meta.innerHTML = `<span>${formatTime(data.timestamp)}</span>`;
+          row.appendChild(meta);
+        }
+
+        messagesList.appendChild(row);
+        lastSender = data.senderUid;
+      });
+
+      updateSeenMarker();
+    }
+
+    function updateSeenMarker() {
+      document.querySelectorAll('.seen-label').forEach((el) => el.remove());
+      if (!peerLastReadMs) return;
+      const myRows = Array.from(messagesList.querySelectorAll('.msg-row.mine'));
+      if (!myRows.length) return;
+      const lastMine = myRows[myRows.length - 1];
+      const msgTs = Number(lastMine.dataset.ts || 0);
+      if (msgTs && peerLastReadMs >= msgTs) {
+        let meta = lastMine.querySelector('.msg-meta');
+        if (!meta) {
+          meta = document.createElement('div');
+          meta.className = 'msg-meta';
+          lastMine.appendChild(meta);
+        }
+        const seen = document.createElement('span');
+        seen.className = 'seen-label';
+        seen.textContent = '· Seen';
+        meta.appendChild(seen);
+      }
+    }
+
+    function triggerHeartBurstOnBubble(bubbleEl) {
+      const heart = document.createElement('span');
+      heart.className = 'burst-heart';
+      heart.textContent = '❤️';
+      bubbleEl.appendChild(heart);
+      window.playChime('react');
+      setTimeout(() => heart.remove(), 760);
+    }
+
+    function closeOpenPickers() {
+      document.querySelectorAll('.react-picker').forEach((p) => p.remove());
+      document.querySelectorAll('.msg-row.actions-open').forEach((r) => r.classList.remove('actions-open'));
+      openPickerMsgId = null;
+    }
+
+    document.addEventListener('click', closeOpenPickers);
+
+    function openReactionPicker(row, msgId, currentReactions) {
+      if (openPickerMsgId === msgId) {
+        closeOpenPickers();
+        return;
+      }
+      closeOpenPickers();
+      openPickerMsgId = msgId;
+      row.classList.add('actions-open');
+
+      const picker = document.createElement('div');
+      picker.className = 'react-picker';
+      const myCurrent = currentReactions[currentUid] || null;
+
+      REACTION_SET.forEach((em) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'react-opt' + (myCurrent === em ? ' selected' : '');
+        b.textContent = em;
+        b.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          closeOpenPickers();
+          toggleReaction(msgId, em, currentReactions);
+        });
+        picker.appendChild(b);
+      });
+
+      row.querySelector('.bubble-line').appendChild(picker);
+    }
+
+    async function toggleReaction(msgId, emoji, currentReactions) {
+      const myCurrent = currentReactions[currentUid];
+      const msgRef = doc(db, 'messages', msgId);
+      try {
+        if (myCurrent === emoji) {
+          await updateDoc(msgRef, { [`reactions.${currentUid}`]: deleteField() });
+        } else {
+          window.playChime('react');
+          if (emoji === '❤️') window.launchMagicFX('hearts');
+          if (emoji === '✨') window.launchMagicFX('stars');
+          await updateDoc(msgRef, { [`reactions.${currentUid}`]: emoji });
+        }
+      } catch (e) {}
+    }
+
+    function startReply(id, text, senderUid) {
+      replyState = { id, text, senderUid };
+      const who = senderUid === currentUid ? 'yourself' : getName(senderUid);
+      replyBarTitle.textContent = `Replying to ${who}`;
+      replyBarText.textContent = text;
+      replyBar.classList.add('show');
+      msgInput.focus();
+    }
+
+    function cancelReply() {
+      replyState = null;
+      replyBar.classList.remove('show');
+    }
+    document.getElementById('cancelReplyBtn').addEventListener('click', cancelReply);
+
+    function jumpToMessage(id) {
+      const target = messagesList.querySelector(`.msg-row[data-id="${id}"]`);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.classList.add('highlight-flash');
+      setTimeout(() => target.classList.remove('highlight-flash'), 1200);
+    }
+
+    /* ═══ COMPOSER & SENDING ═══ */
+    function updateComposerState() {
+      msgInput.style.height = 'auto';
+      msgInput.style.height = Math.min(112, msgInput.scrollHeight) + 'px';
+
+      const hasText = msgInput.value.trim().length > 0;
+      if (hasText) {
+        sendActionBtn.classList.add('has-text');
+        sendActionBtn.textContent = 'Send';
+      } else {
+        sendActionBtn.classList.remove('has-text');
+        sendActionBtn.textContent = '❤️';
+      }
+    }
+
+    msgInput.addEventListener('input', () => {
+      updateComposerState();
+      setTypingState(msgInput.value.trim().length > 0);
+      clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(() => setTypingState(false), 2400);
+    });
+
+    msgInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendCurrentMessage();
+      }
+    });
+
+    sendActionBtn.addEventListener('click', () => {
+      if (msgInput.value.trim().length === 0) {
+        sendMessagePayload('❤️');
+      } else {
+        sendCurrentMessage();
+      }
+    });
+
+    function sendCurrentMessage() {
+      const text = msgInput.value.trim();
+      if (!text) return;
+      msgInput.value = '';
+      updateComposerState();
+      emojiTray.classList.remove('show');
+      sendMessagePayload(text);
+    }
+
+    async function sendMessagePayload(text) {
+      if (!currentUid) return;
+      setTypingState(false);
+      window.playChime('send');
+
+      const fx = detectMagicFX(text);
+      if (fx) window.launchMagicFX(fx);
+
+      const payload = {
+        text,
+        senderUid: currentUid,
+        timestamp: serverTimestamp(),
+        reactions: {},
+        replyTo: replyState ? { id: replyState.id, text: replyState.text, senderUid: replyState.senderUid } : null
+      };
+      cancelReply();
+
+      try {
+        await addDoc(collection(db, 'messages'), payload);
+        markAsRead();
+      } catch (e) {
+        showToast('Could not send message. Check connection.');
+      }
+    }
+
+    /* SIGN OUT */
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      if (currentUid) {
+        await setDoc(doc(db, 'presence', currentUid), { online: false, isTyping: false, lastSeen: serverTimestamp() }, { merge: true }).catch(() => {});
+      }
+      await signOut(auth);
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>
