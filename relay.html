@@ -1296,15 +1296,16 @@
     /* ──────────────────────────────────────────────────────────
        PASTE YOUR NEW FIREBASE PROJECT CONFIG HERE (SAME AS CARD 2)
        ────────────────────────────────────────────────────────── */
-    const relayFirebaseConfig = {
-      apiKey: "PASTE_NEW_API_KEY",
-      authDomain: "PASTE_NEW_AUTH_DOMAIN",
-      projectId: "PASTE_NEW_PROJECT_ID",
-      storageBucket: "PASTE_NEW_STORAGE_BUCKET",
-      messagingSenderId: "PASTE_NEW_SENDER_ID",
-      appId: "PASTE_NEW_APP_ID"
+    const firebaseConfig = {
+    apiKey: "AIzaSyAGD6NeSxKpy6dABm0LUOXsFwaXv8fxmco",
+    authDomain: "bhvsy-relay-node.firebaseapp.com",
+    projectId: "bhvsy-relay-node",
+    storageBucket: "bhvsy-relay-node.firebasestorage.app",
+    messagingSenderId: "336463317198",
+    appId: "1:336463317198:web:357ef0c9a0b6f24e20e89f"
     };
 
+    
     if (!relayFirebaseConfig.apiKey || relayFirebaseConfig.apiKey.startsWith('PASTE_')) {
       document.getElementById('gateSub').textContent = 'Configuration required. Returning to gateway...';
       setTimeout(() => { window.location.href = 'login.html'; }, 1800);
