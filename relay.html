@@ -29,6 +29,7 @@
       --bg-composer:     rgba(16, 16, 22, 0.92);
       --bg-input:        #16161e;
       --bg-received:     #26262e;
+      --bg-deleted:      rgba(255, 255, 255, 0.04);
       --bg-pill:         rgba(30, 30, 40, 0.96);
       --bg-hover:        rgba(255, 255, 255, 0.08);
       --border:          rgba(255, 255, 255, 0.09);
@@ -40,6 +41,7 @@
       --sent-glow:       rgba(168, 85, 247, 0.28);
       --accent:          #c084fc;
       --accent-pink:     #f472b6;
+      --accent-edit:     #38bdf8;
       --online-green:    #22c55e;
       --shadow-float:    0 14px 36px rgba(0, 0, 0, 0.65);
       --star-rgb:        232, 196, 255;
@@ -54,6 +56,7 @@
       --bg-composer:     rgba(255, 255, 255, 0.94);
       --bg-input:        #f1f1f4;
       --bg-received:     #efefef;
+      --bg-deleted:      rgba(0, 0, 0, 0.035);
       --bg-pill:         rgba(255, 255, 255, 0.98);
       --bg-hover:        rgba(0, 0, 0, 0.06);
       --border:          rgba(0, 0, 0, 0.08);
@@ -65,6 +68,7 @@
       --sent-glow:       rgba(139, 92, 246, 0.22);
       --accent:          #7c3aed;
       --accent-pink:     #db2777;
+      --accent-edit:     #0284c7;
       --online-green:    #16a34a;
       --shadow-float:    0 12px 32px rgba(0, 0, 0, 0.14);
       --star-rgb:        168, 85, 247;
@@ -411,7 +415,6 @@
       border-radius: 999px;
     }
 
-    /* Intro Hero inside Empty/Top Feed */
     .feed-intro {
       text-align: center;
       padding: 22px 16px 28px;
@@ -481,6 +484,10 @@
       transition: box-shadow 0.3s ease;
     }
 
+    .msg-row.is-editing-target .msg-bubble {
+      box-shadow: 0 0 0 2.5px var(--accent-edit), 0 0 22px rgba(56, 189, 248, 0.35);
+    }
+
     /* Quoted Reply Snippet */
     .reply-quote {
       font-size: 11.5px;
@@ -504,7 +511,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      max-width: 82%;
+      max-width: 84%;
       position: relative;
     }
     .msg-row.mine .bubble-line { flex-direction: row-reverse; }
@@ -538,6 +545,34 @@
       border-bottom-left-radius: 6px;
     }
     .msg-row.theirs.grouped .msg-bubble { border-top-left-radius: 6px; }
+
+    /* Soft-Deleted Message Trace Bubble */
+    .msg-bubble.deleted-bubble {
+      background: var(--bg-deleted) !important;
+      color: var(--text-dim) !important;
+      border: 1px dashed var(--border-strong);
+      box-shadow: none !important;
+      font-style: italic;
+      font-size: 13px;
+      padding: 9px 14px;
+      cursor: default;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      user-select: none;
+    }
+    .msg-bubble.deleted-bubble:active { transform: none; }
+    .msg-bubble.deleted-bubble svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      opacity: 0.7;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
 
     /* Jumbo Emoji-Only Bubble */
     .msg-bubble.jumbo-emoji {
@@ -581,6 +616,7 @@
       opacity: 0;
       transform: scale(0.9);
       transition: opacity 0.2s ease, transform 0.2s ease;
+      flex-shrink: 0;
     }
     .msg-row:hover .msg-actions,
     .msg-row.actions-open .msg-actions {
@@ -607,7 +643,8 @@
       color: var(--text-primary);
       transform: scale(1.12);
     }
-    .act-btn.del:hover { color: #f43f5e; }
+    .act-btn.edit:hover { color: var(--accent-edit); }
+    .act-btn.del:hover  { color: #f43f5e; }
     .act-btn svg {
       width: 15px;
       height: 15px;
@@ -700,7 +737,7 @@
       100% { transform: scale(1); }
     }
 
-    /* Meta Footer under Bubble (Time + Reacted Note + Seen) */
+    /* Meta Footer under Bubble (Edited Sign + Time + Seen) */
     .msg-meta {
       display: flex;
       align-items: center;
@@ -711,6 +748,20 @@
       color: var(--text-dim);
     }
     .msg-row.has-reactions .msg-meta { margin-top: 16px; }
+
+    .edited-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent-edit);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 1px 6px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
     .seen-label {
       font-weight: 600;
       color: var(--accent);
@@ -777,8 +828,8 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* ═══ REPLY BANNER & QUICK EMOJI TRAY ═══ */
-    .reply-bar {
+    /* ═══ REPLY & EDIT MODE BANNER ═══ */
+    .mode-bar {
       display: none;
       align-items: center;
       justify-content: space-between;
@@ -788,15 +839,20 @@
       border-top: 1px solid var(--border);
       animation: slideUp 0.22s ease;
     }
-    .reply-bar.show { display: flex; }
+    .mode-bar.show { display: flex; }
     @keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .reply-bar-info {
+
+    .mode-bar-info {
       min-width: 0;
       border-left: 3px solid var(--accent-pink);
       padding-left: 10px;
     }
-    .reply-bar-title { font-size: 11.5px; font-weight: 600; color: var(--accent-pink); }
-    .reply-bar-text {
+    .mode-bar.edit-mode .mode-bar-info { border-left-color: var(--accent-edit); }
+
+    .mode-bar-title { font-size: 11.5px; font-weight: 600; color: var(--accent-pink); }
+    .mode-bar.edit-mode .mode-bar-title { color: var(--accent-edit); }
+
+    .mode-bar-text {
       font-size: 12.5px;
       color: var(--text-secondary);
       white-space: nowrap;
@@ -804,6 +860,7 @@
       text-overflow: ellipsis;
     }
 
+    /* Quick Emoji Tray */
     .emoji-tray {
       display: none;
       padding: 10px 16px;
@@ -851,6 +908,10 @@
     .composer-pill:focus-within {
       border-color: rgba(168, 85, 247, 0.55);
       box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.14);
+    }
+    .composer-pill.editing {
+      border-color: rgba(56, 189, 248, 0.6);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
     }
 
     .comp-btn {
@@ -902,7 +963,7 @@
     }
     #msgInput::placeholder { color: var(--text-dim); font-size: 14.5px; }
 
-    /* Dynamic Morphing Send / Quick-Heart Button */
+    /* Dynamic Morphing Send / Save / Quick-Heart Button */
     .send-action {
       height: 36px;
       min-width: 36px;
@@ -929,6 +990,14 @@
       font-weight: 700;
       box-shadow: 0 6px 18px var(--sent-glow);
     }
+    .send-action.save-mode {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #ffffff;
+      padding: 0 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.3);
+    }
 
     /* ═══ MOBILE FULL-BLEED APP FEEL ═══ */
     @media (max-width: 640px) {
@@ -940,8 +1009,8 @@
       }
       .chat-header { padding: 12px 14px; }
       .chat-feed { padding: 14px 12px 18px; }
-      .bubble-line { max-width: 88%; }
-      .msg-actions { opacity: 0.7; transform: scale(1); }
+      .bubble-line { max-width: 90%; }
+      .msg-actions { opacity: 0.72; transform: scale(1); }
     }
   </style>
 </head>
@@ -1019,7 +1088,7 @@
         </div>
       </header>
 
-      <!-- LIVE REACTION / PULSE TOAST -->
+      <!-- LIVE REACTION / PULSE NOTIFICATION TOAST -->
       <div class="live-toast" id="liveToast"></div>
 
       <!-- MESSAGE FEED -->
@@ -1042,13 +1111,13 @@
       <!-- SCROLL TO LATEST -->
       <button class="scroll-pill" id="scrollPill">↓ New messages</button>
 
-      <!-- REPLY PREVIEW BAR -->
-      <div class="reply-bar" id="replyBar">
-        <div class="reply-bar-info">
-          <div class="reply-bar-title" id="replyBarTitle">Replying</div>
-          <div class="reply-bar-text" id="replyBarText"></div>
+      <!-- REPLY / EDIT MODE PREVIEW BAR -->
+      <div class="mode-bar" id="modeBar">
+        <div class="mode-bar-info">
+          <div class="mode-bar-title" id="modeBarTitle">Replying</div>
+          <div class="mode-bar-text" id="modeBarText"></div>
         </div>
-        <button class="icon-btn" id="cancelReplyBtn" aria-label="Cancel reply">
+        <button class="icon-btn" id="cancelModeBtn" aria-label="Cancel">
           <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
         </button>
       </div>
@@ -1058,7 +1127,7 @@
 
       <!-- COMPOSER -->
       <footer class="composer-wrap">
-        <div class="composer-pill">
+        <div class="composer-pill" id="composerPill">
           <button class="comp-btn" id="emojiToggleBtn" title="Emojis" aria-label="Open emoji tray">
             <svg viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" />
@@ -1106,7 +1175,7 @@
       applyTheme(next);
     });
 
-    /* 2. SUBTLE WEB AUDIO CHIMES (ZERO EXTERNAL FILES) */
+    /* 2. SUBTLE WEB AUDIO CHIMES */
     let soundEnabled = localStorage.getItem('relay_sound') !== 'off';
     const soundOnIcon = document.getElementById('soundOnIcon');
     const soundOffIcon = document.getElementById('soundOffIcon');
@@ -1225,10 +1294,10 @@
 
       window.launchMagicFX = function (kind) {
         const sets = {
-          hearts: ['❤️', '💖', '✨', '💕', '🩷'],
+          hearts: ['❤️', '💖', '✨', '💕', '🫀', '💝'],
           stars:  ['✨', '🌟', '💫', '✦', '🌙'],
           fire:   ['🔥', '✨', '💛', '🧡'],
-          pulse:  ['💖', '✨', '💫', '🩷', '✦']
+          pulse:  ['💖', '✨', '💫', '🫀', '✦']
         };
         const glyphs = sets[kind] || sets.hearts;
         const count = kind === 'pulse' ? 34 : 24;
@@ -1289,23 +1358,23 @@
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
     import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
     import {
-      getFirestore, collection, doc, getDoc, addDoc, setDoc, updateDoc, deleteDoc, deleteField,
+      getFirestore, collection, doc, getDoc, addDoc, setDoc, updateDoc, deleteField,
       onSnapshot, query, orderBy, limitToLast, serverTimestamp
     } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 
     /* ──────────────────────────────────────────────────────────
        PASTE YOUR NEW FIREBASE PROJECT CONFIG HERE (SAME AS CARD 2)
        ────────────────────────────────────────────────────────── */
-    const firebaseConfig = {
-    apiKey: "AIzaSyAGD6NeSxKpy6dABm0LUOXsFwaXv8fxmco",
-    authDomain: "bhvsy-relay-node.firebaseapp.com",
-    projectId: "bhvsy-relay-node",
-    storageBucket: "bhvsy-relay-node.firebasestorage.app",
-    messagingSenderId: "336463317198",
-    appId: "1:336463317198:web:357ef0c9a0b6f24e20e89f"
-    };
+   const firebaseConfig = {
+  apiKey: "AIzaSyAGD6NeSxKpy6dABm0LUOXsFwaXv8fxmco",
+  authDomain: "bhvsy-relay-node.firebaseapp.com",
+  projectId: "bhvsy-relay-node",
+  storageBucket: "bhvsy-relay-node.firebasestorage.app",
+  messagingSenderId: "336463317198",
+  appId: "1:336463317198:web:357ef0c9a0b6f24e20e89f"
+};
 
-    
+
     if (!relayFirebaseConfig.apiKey || relayFirebaseConfig.apiKey.startsWith('PASTE_')) {
       document.getElementById('gateSub').textContent = 'Configuration required. Returning to gateway...';
       setTimeout(() => { window.location.href = 'login.html'; }, 1800);
@@ -1317,12 +1386,13 @@
     const db = getFirestore(app);
 
     const REACTION_SET = ['❤️', '😂', '😮', '😢', '🔥', '✨'];
-    const QUICK_EMOJIS = ['❤️', '😘', '✨', '🌙', '🥺', '😂', '🔥', '🥰', '💫', '🤍', '🦋', '🌹', '🫶', '💖'];
+    const QUICK_EMOJIS = ['❤️', '🫀', '💝', '😘', '✨', '🌙', '🥺', '😂', '🔥', '🥰', '💫', '🤍', '🦋', '🫶'];
 
     let currentUid = null;
     let peerUid = null;
     let usersMap = {};
     let replyState = null;
+    let editState = null;
     let openPickerMsgId = null;
     let initialLoaded = false;
     let prevMsgs = new Map();
@@ -1340,12 +1410,13 @@
     const messagesList = document.getElementById('messagesList');
     const typingRow = document.getElementById('typingRow');
     const msgInput = document.getElementById('msgInput');
+    const composerPill = document.getElementById('composerPill');
     const sendActionBtn = document.getElementById('sendActionBtn');
     const liveToast = document.getElementById('liveToast');
     const scrollPill = document.getElementById('scrollPill');
-    const replyBar = document.getElementById('replyBar');
-    const replyBarTitle = document.getElementById('replyBarTitle');
-    const replyBarText = document.getElementById('replyBarText');
+    const modeBar = document.getElementById('modeBar');
+    const modeBarTitle = document.getElementById('modeBarTitle');
+    const modeBarText = document.getElementById('modeBarText');
     const emojiTray = document.getElementById('emojiTray');
     const pulseOverlay = document.getElementById('pulseOverlay');
 
@@ -1385,7 +1456,7 @@
     }
 
     function detectMagicFX(text) {
-      if (/[❤️💖💕💘😘🩷🫶🌹]/.test(text)) return 'hearts';
+      if (/[❤️💖💕💘😘🩷🫶🌹🫀💝]/.test(text)) return 'hearts';
       if (/[✨🌟💫🌙⭐✦]/.test(text)) return 'stars';
       if (/[🔥]/.test(text)) return 'fire';
       return null;
@@ -1498,7 +1569,6 @@
         initPulseListener();
         initMessages();
       } catch (err) {
-        /* If Firestore rules deny this UID, immediately kick back */
         await signOut(auth);
         window.location.href = 'login.html';
       }
@@ -1526,7 +1596,6 @@
         updateMyPresence({ online: false, isTyping: false });
       });
 
-      /* Watch Peer Presence (either known peerUid or collection scan of the 2 docs) */
       onSnapshot(collection(db, 'presence'), (snap) => {
         snap.forEach((docSnap) => {
           if (docSnap.id === currentUid) return;
@@ -1604,7 +1673,7 @@
       } catch (e) {}
     });
 
-    /* ═══ MESSAGES & LIVE REACTION ENGINE ═══ */
+    /* ═══ MESSAGES, EDITS, SOFT-DELETES & LIVE REACTIONS ═══ */
     function initMessages() {
       const q = query(collection(db, 'messages'), orderBy('timestamp', 'asc'), limitToLast(160));
 
@@ -1621,13 +1690,13 @@
           if (initialLoaded) {
             const old = prevMsgs.get(docSnap.id);
             if (!old) {
-              if (data.senderUid !== currentUid) {
+              if (data.senderUid !== currentUid && !data.deleted) {
                 incomingAdded = true;
                 window.playChime('receive');
                 const fx = detectMagicFX(data.text || '');
                 if (fx) window.launchMagicFX(fx);
               }
-            } else {
+            } else if (!data.deleted) {
               const oldR = old.reactions || {};
               const newR = data.reactions || {};
               for (const [uid, em] of Object.entries(newR)) {
@@ -1676,6 +1745,8 @@
       docs.forEach((item, idx) => {
         const { id, data } = item;
         const isMine = data.senderUid === currentUid;
+        const isDeleted = Boolean(data.deleted);
+        const isEdited = Boolean(data.edited) && !isDeleted;
         const dateLabel = formatDateGroup(data.timestamp);
 
         if (dateLabel !== lastDateLabel) {
@@ -1687,20 +1758,21 @@
           lastSender = null;
         }
 
-        const reactions = data.reactions || {};
+        const reactions = isDeleted ? {} : (data.reactions || {});
         const reactionEntries = Object.entries(reactions).filter(([, em]) => Boolean(em));
         const grouped = lastSender === data.senderUid;
         const isBrandNew = !isFirstRender && !prevMsgs.has(id);
+        const isEditingThis = editState && editState.id === id;
 
         const row = document.createElement('div');
-        row.className = `msg-row ${isMine ? 'mine' : 'theirs'}${grouped ? ' grouped' : ''}${reactionEntries.length ? ' has-reactions' : ''}${isBrandNew ? ' animate-in' : ''}`;
+        row.className = `msg-row ${isMine ? 'mine' : 'theirs'}${grouped ? ' grouped' : ''}${reactionEntries.length ? ' has-reactions' : ''}${isBrandNew ? ' animate-in' : ''}${isEditingThis ? ' is-editing-target' : ''}`;
         row.dataset.id = id;
         if (data.timestamp && data.timestamp.toMillis) {
           row.dataset.ts = data.timestamp.toMillis();
         }
 
-        /* Quoted Reply Snippet */
-        if (data.replyTo && data.replyTo.text) {
+        /* Quoted Reply Snippet (hidden on deleted messages) */
+        if (!isDeleted && data.replyTo && data.replyTo.text) {
           const qDiv = document.createElement('div');
           qDiv.className = 'reply-quote';
           const qAuthor = data.replyTo.senderUid === currentUid ? 'You' : getName(data.replyTo.senderUid);
@@ -1714,95 +1786,137 @@
 
         /* Message Bubble */
         const bubble = document.createElement('div');
-        const jumbo = isOnlyEmojis(data.text || '');
-        bubble.className = 'msg-bubble' + (jumbo ? ' jumbo-emoji' : '');
-        bubble.innerHTML = escapeHTML(data.text || '');
 
-        /* Double-Tap (Mobile) & Double-Click (Desktop) Heart Burst */
-        let lastTap = 0;
-        bubble.addEventListener('touchend', (e) => {
-          const now = Date.now();
-          if (now - lastTap < 300 && now - lastTap > 0) {
-            e.preventDefault();
+        if (isDeleted) {
+          bubble.className = 'msg-bubble deleted-bubble';
+          const whoDeleted = isMine ? 'You' : getName(data.senderUid);
+          bubble.innerHTML = `
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+            </svg>
+            <span>${escapeHTML(whoDeleted)} deleted this message</span>
+          `;
+          line.appendChild(bubble);
+        } else {
+          const jumbo = isOnlyEmojis(data.text || '');
+          bubble.className = 'msg-bubble' + (jumbo ? ' jumbo-emoji' : '');
+          bubble.innerHTML = escapeHTML(data.text || '');
+
+          /* Double-Tap (Mobile) & Double-Click (Desktop) Heart Burst */
+          let lastTap = 0;
+          bubble.addEventListener('touchend', (e) => {
+            const now = Date.now();
+            if (now - lastTap < 300 && now - lastTap > 0) {
+              e.preventDefault();
+              triggerHeartBurstOnBubble(bubble);
+              toggleReaction(id, '❤️', reactions);
+            }
+            lastTap = now;
+          });
+          bubble.addEventListener('dblclick', () => {
             triggerHeartBurstOnBubble(bubble);
             toggleReaction(id, '❤️', reactions);
-          }
-          lastTap = now;
-        });
-        bubble.addEventListener('dblclick', () => {
-          triggerHeartBurstOnBubble(bubble);
-          toggleReaction(id, '❤️', reactions);
-        });
+          });
 
-        /* Attached Reaction Badges */
-        if (reactionEntries.length) {
-          const strip = document.createElement('div');
-          strip.className = 'reaction-strip';
-          reactionEntries.forEach(([rUid, emoji]) => {
-            const badge = document.createElement('span');
-            badge.className = 'reaction-badge';
-            const who = rUid === currentUid ? 'You' : getName(rUid);
-            badge.title = `${who} reacted ${emoji}`;
-            badge.innerHTML = `<span>${emoji}</span>${rUid !== currentUid ? `<span class="r-who">${escapeHTML(who)}</span>` : ''}`;
-            badge.addEventListener('click', (ev) => {
-              ev.stopPropagation();
-              if (rUid === currentUid) toggleReaction(id, emoji, reactions);
-              else showToast(`${who} reacted ${emoji} to this message`);
+          /* Attached Reaction Badges */
+          if (reactionEntries.length) {
+            const strip = document.createElement('div');
+            strip.className = 'reaction-strip';
+            reactionEntries.forEach(([rUid, emoji]) => {
+              const badge = document.createElement('span');
+              badge.className = 'reaction-badge';
+              const who = rUid === currentUid ? 'You' : getName(rUid);
+              badge.title = `${who} reacted ${emoji}`;
+              badge.innerHTML = `<span>${emoji}</span>${rUid !== currentUid ? `<span class="r-who">${escapeHTML(who)}</span>` : ''}`;
+              badge.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                if (rUid === currentUid) toggleReaction(id, emoji, reactions);
+                else showToast(`${who} reacted ${emoji} to this message`);
+              });
+              strip.appendChild(badge);
             });
-            strip.appendChild(badge);
-          });
-          bubble.appendChild(strip);
-        }
+            bubble.appendChild(strip);
+          }
 
-        /* Floating Action Icons (React, Reply, Unsend) */
-        const actions = document.createElement('div');
-        actions.className = 'msg-actions';
+          /* Floating Action Icons (React, Reply, Edit, Soft-Delete) */
+          const actions = document.createElement('div');
+          actions.className = 'msg-actions';
 
-        const reactBtn = document.createElement('button');
-        reactBtn.className = 'act-btn';
-        reactBtn.title = 'React to message';
-        reactBtn.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
-        reactBtn.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          openReactionPicker(row, id, reactions);
-        });
-
-        const replyBtn = document.createElement('button');
-        replyBtn.className = 'act-btn';
-        replyBtn.title = 'Reply';
-        replyBtn.innerHTML = `<svg viewBox="0 0 24 24"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>`;
-        replyBtn.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          startReply(id, data.text, data.senderUid);
-        });
-
-        actions.appendChild(reactBtn);
-        actions.appendChild(replyBtn);
-
-        if (isMine) {
-          const delBtn = document.createElement('button');
-          delBtn.className = 'act-btn del';
-          delBtn.title = 'Unsend';
-          delBtn.innerHTML = `<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`;
-          delBtn.addEventListener('click', async (ev) => {
+          const reactBtn = document.createElement('button');
+          reactBtn.className = 'act-btn';
+          reactBtn.title = 'React to message';
+          reactBtn.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
+          reactBtn.addEventListener('click', (ev) => {
             ev.stopPropagation();
-            if (!confirm('Unsend this message?')) return;
-            try { await deleteDoc(doc(db, 'messages', id)); } catch (e) {}
+            openReactionPicker(row, id, reactions);
           });
-          actions.appendChild(delBtn);
+
+          const replyBtn = document.createElement('button');
+          replyBtn.className = 'act-btn';
+          replyBtn.title = 'Reply';
+          replyBtn.innerHTML = `<svg viewBox="0 0 24 24"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>`;
+          replyBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            startReply(id, data.text, data.senderUid);
+          });
+
+          actions.appendChild(reactBtn);
+          actions.appendChild(replyBtn);
+
+          if (isMine) {
+            const editBtn = document.createElement('button');
+            editBtn.className = 'act-btn edit';
+            editBtn.title = 'Edit message';
+            editBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+            editBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              startEdit(id, data.text || '');
+            });
+
+            const delBtn = document.createElement('button');
+            delBtn.className = 'act-btn del';
+            delBtn.title = 'Delete message';
+            delBtn.innerHTML = `<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`;
+            delBtn.addEventListener('click', async (ev) => {
+              ev.stopPropagation();
+              if (!confirm('Delete this message? A deleted notice will remain in the chat.')) return;
+              if (editState && editState.id === id) clearModeBar();
+              try {
+                await updateDoc(doc(db, 'messages', id), {
+                  deleted: true,
+                  deletedAt: serverTimestamp(),
+                  deletedBy: currentUid,
+                  text: '',
+                  reactions: {},
+                  replyTo: null
+                });
+              } catch (e) {
+                showToast('Could not delete message.');
+              }
+            });
+
+            actions.appendChild(editBtn);
+            actions.appendChild(delBtn);
+          }
+
+          line.appendChild(bubble);
+          line.appendChild(actions);
         }
 
-        line.appendChild(bubble);
-        line.appendChild(actions);
         row.appendChild(line);
 
-        /* Show timestamp on last message of a sender's streak or if reacted */
+        /* Always render meta row at group end, OR whenever a message is edited or deleted */
         const nextDoc = docs[idx + 1];
         const isEndOfGroup = !nextDoc || nextDoc.data.senderUid !== data.senderUid || formatDateGroup(nextDoc.data.timestamp) !== dateLabel;
-        if (isEndOfGroup) {
+        if (isEndOfGroup || isEdited || isDeleted) {
           const meta = document.createElement('div');
           meta.className = 'msg-meta';
-          meta.innerHTML = `<span>${formatTime(data.timestamp)}</span>`;
+          const parts = [];
+          if (isEdited) parts.push(`<span class="edited-badge">Edited</span>`);
+          const timeStr = formatTime(data.timestamp);
+          if (timeStr) parts.push(`<span>${timeStr}</span>`);
+          meta.innerHTML = parts.join('');
           row.appendChild(meta);
         }
 
@@ -1895,20 +2009,47 @@
       } catch (e) {}
     }
 
+    /* ═══ REPLY & EDIT MODE CONTROLS ═══ */
+    function clearModeBar(clearInputIfEditing = true) {
+      const wasEditing = Boolean(editState);
+      replyState = null;
+      editState = null;
+      modeBar.classList.remove('show', 'edit-mode');
+      composerPill.classList.remove('editing');
+      document.querySelectorAll('.msg-row.is-editing-target').forEach((r) => r.classList.remove('is-editing-target'));
+      if (wasEditing && clearInputIfEditing) {
+        msgInput.value = '';
+      }
+      updateComposerState();
+    }
+
     function startReply(id, text, senderUid) {
+      clearModeBar(true);
       replyState = { id, text, senderUid };
       const who = senderUid === currentUid ? 'yourself' : getName(senderUid);
-      replyBarTitle.textContent = `Replying to ${who}`;
-      replyBarText.textContent = text;
-      replyBar.classList.add('show');
+      modeBarTitle.textContent = `Replying to ${who}`;
+      modeBarText.textContent = text;
+      modeBar.classList.remove('edit-mode');
+      modeBar.classList.add('show');
       msgInput.focus();
     }
 
-    function cancelReply() {
-      replyState = null;
-      replyBar.classList.remove('show');
+    function startEdit(id, text) {
+      clearModeBar(false);
+      editState = { id, originalText: text };
+      modeBarTitle.textContent = 'Editing message';
+      modeBarText.textContent = text;
+      modeBar.classList.add('edit-mode', 'show');
+      composerPill.classList.add('editing');
+      const targetRow = messagesList.querySelector(`.msg-row[data-id="${id}"]`);
+      if (targetRow) targetRow.classList.add('is-editing-target');
+      msgInput.value = text;
+      updateComposerState();
+      msgInput.focus();
+      msgInput.setSelectionRange(msgInput.value.length, msgInput.value.length);
     }
-    document.getElementById('cancelReplyBtn').addEventListener('click', cancelReply);
+
+    document.getElementById('cancelModeBtn').addEventListener('click', () => clearModeBar(true));
 
     function jumpToMessage(id) {
       const target = messagesList.querySelector(`.msg-row[data-id="${id}"]`);
@@ -1918,46 +2059,78 @@
       setTimeout(() => target.classList.remove('highlight-flash'), 1200);
     }
 
-    /* ═══ COMPOSER & SENDING ═══ */
+    /* ═══ COMPOSER, SENDING & SAVING EDITS ═══ */
     function updateComposerState() {
       msgInput.style.height = 'auto';
       msgInput.style.height = Math.min(112, msgInput.scrollHeight) + 'px';
 
       const hasText = msgInput.value.trim().length > 0;
-      if (hasText) {
+      sendActionBtn.classList.remove('has-text', 'save-mode');
+
+      if (editState) {
+        sendActionBtn.classList.add('save-mode');
+        sendActionBtn.textContent = 'Save';
+      } else if (hasText) {
         sendActionBtn.classList.add('has-text');
         sendActionBtn.textContent = 'Send';
       } else {
-        sendActionBtn.classList.remove('has-text');
         sendActionBtn.textContent = '❤️';
       }
     }
 
     msgInput.addEventListener('input', () => {
       updateComposerState();
-      setTypingState(msgInput.value.trim().length > 0);
-      clearTimeout(typingTimeout);
-      typingTimeout = setTimeout(() => setTypingState(false), 2400);
+      if (!editState) {
+        setTypingState(msgInput.value.trim().length > 0);
+        clearTimeout(typingTimeout);
+        typingTimeout = setTimeout(() => setTypingState(false), 2400);
+      }
     });
 
     msgInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && (editState || replyState)) {
+        e.preventDefault();
+        clearModeBar(true);
+        return;
+      }
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
-        sendCurrentMessage();
+        handleComposerSubmit();
       }
     });
 
     sendActionBtn.addEventListener('click', () => {
-      if (msgInput.value.trim().length === 0) {
+      if (!editState && msgInput.value.trim().length === 0) {
         sendMessagePayload('❤️');
       } else {
-        sendCurrentMessage();
+        handleComposerSubmit();
       }
     });
 
-    function sendCurrentMessage() {
+    async function handleComposerSubmit() {
       const text = msgInput.value.trim();
       if (!text) return;
+
+      if (editState) {
+        const { id, originalText } = editState;
+        clearModeBar(true);
+        emojiTray.classList.remove('show');
+        if (text === originalText.trim()) return;
+
+        try {
+          await updateDoc(doc(db, 'messages', id), {
+            text,
+            edited: true,
+            editedAt: serverTimestamp()
+          });
+          window.playChime('send');
+          showToast('Message edited');
+        } catch (e) {
+          showToast('Could not save edit.');
+        }
+        return;
+      }
+
       msgInput.value = '';
       updateComposerState();
       emojiTray.classList.remove('show');
@@ -1972,14 +2145,20 @@
       const fx = detectMagicFX(text);
       if (fx) window.launchMagicFX(fx);
 
+      const activeReply = replyState
+        ? { id: replyState.id, text: replyState.text, senderUid: replyState.senderUid }
+        : null;
+      clearModeBar(false);
+
       const payload = {
         text,
         senderUid: currentUid,
         timestamp: serverTimestamp(),
         reactions: {},
-        replyTo: replyState ? { id: replyState.id, text: replyState.text, senderUid: replyState.senderUid } : null
+        edited: false,
+        deleted: false,
+        replyTo: activeReply
       };
-      cancelReply();
 
       try {
         await addDoc(collection(db, 'messages'), payload);
